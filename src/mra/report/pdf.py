@@ -508,6 +508,15 @@ def _changes(model: dict[str, Any], limits: dict[str, int]) -> list[Any]:
     ]
     if (hidden := len(changes) - limits.get("change_rows", len(changes))) > 0:
         flow.append(_p(f"+{hidden} more file(s) — see migration.patch", SMALL))
+    updates = model.get("docstring_updates") or []
+    named = ", ".join(f"{u['name']} in {u['file']}" for u in updates[:5])
+    more = f", +{len(updates) - 5} more in report.json" if len(updates) > 5 else ""
+    flow.append(
+        _p(
+            f"Docstrings updated: {len(updates)}"
+            + (f" ({named}{more}). Not counted as call-site edits in M1." if updates else ".")
+        )
+    )
     excerpted = changes[: limits.get("diff_files", len(changes))]
     for change in excerpted:
         flow.append(

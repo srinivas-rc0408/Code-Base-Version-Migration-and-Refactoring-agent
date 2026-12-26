@@ -19,6 +19,7 @@ whatever evidence can be gathered.
 
 from __future__ import annotations
 
+import ast
 import codecs
 import io
 import json
@@ -261,6 +262,47 @@ def semantic_checks(
     return checks
 
 
+# -- docstrings ---------------------------------------------------------------
+
+
+def _docstrings(path: Path) -> dict[str, tuple[int, str]]:
+    """``{qualified name: (line, docstring)}`` for the module, its classes and functions."""
+    found: dict[str, tuple[int, str]] = {}
+
+    def walk(node: ast.AST, name: str) -> None:
+        if isinstance(node, ast.Module | ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef):
+            text = ast.get_docstring(node, clean=False)
+            if text is not None:
+                found.setdefault(name or "<module>", (node.body[0].lineno, text))
+        for child in ast.iter_child_nodes(node):
+            inner = getattr(child, "name", None) if isinstance(child, ast.stmt) else None
+            walk(child, ".".join(filter(None, (name, inner))))
+
+    walk(ast.parse(path.read_bytes()), "")
+    return found
+
+
+def docstring_updates(base: Path, repo: Path, files: list[str]) -> list[dict[str, Any]]:
+    """Every docstring the run changed. Prose, so it is listed here and never counted in M1."""
+    updates = []
+    for file in files:
+        if not (base / file).is_file() or not (repo / file).is_file():
+            continue
+        old, new = _docstrings(base / file), _docstrings(repo / file)
+        updates += [
+            {
+                "file": file,
+                "name": name,
+                "line": new[name][0],
+                "before": old[name][1],
+                "after": text,
+            }
+            for name, (_, text) in new.items()
+            if name in old and old[name][1] != text
+        ]
+    return updates
+
+
 # -- the fresh checkout, apply-check, sandbox runs ----------------------------
 
 
@@ -402,6 +444,8 @@ def collect(out_dir: Path, target: str, task_id: str, run_id: str) -> dict[str, 
     if fresh_path and patch_path.is_file():
         _step(evidence, "apply_check", lambda: apply_check(fresh_path, patch_path))
     edited = sorted(f for f in patch_files if not is_test_path(f) and f.endswith(".py"))
+    if fresh_path:
+        _step(evidence, "docstring_updates", lambda: docstring_updates(fresh_path, repo, edited))
     _step(evidence, "semantic", lambda: semantic_checks(fresh_path, repo, edited, target))
 
     sandbox = SandboxRunner(runs_dir=verify_dir)

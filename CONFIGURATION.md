@@ -101,6 +101,7 @@ These tune the agent and mirror the non-functional constraints in `docs/03_SRS.m
 | `MRA_CONFIG` | Path to the provider/role config | `mra.toml` |
 | `MRA_PRIVACY` | `local-only` to forbid every non-local provider (§5) | unset |
 | `MRA_MAX_FIX_ATTEMPTS` | Recovery retry ceiling per failure signature | `3` |
+| `MRA_SYNC_DOCSTRINGS` | Update a migrated function's docstring when it says the returned datetime is naive; `0` leaves docstrings alone, as v0.4.2 did | `1` |
 | `MRA_TOKEN_BUDGET` | Per-task token ceiling; a run over it is reported RED (recorded in `run_meta.json`; the run is not aborted) | `2000000` |
 | `MRA_RUN_TIMEOUT_SEC` | Per-run wall-clock limit; a run over it is reported RED (not aborted) | `1800` |
 | `MRA_PYTEST_TIMEOUT_SEC` | Per-`pytest` invocation timeout (in sandbox) | `120` |
