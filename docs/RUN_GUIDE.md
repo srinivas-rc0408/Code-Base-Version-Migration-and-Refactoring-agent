@@ -103,7 +103,7 @@ Running `--run-id demo` again replaces the earlier demo.
 |---|---|
 | `ruff check` | `All checks passed!` |
 | `ruff format --check` | every file already formatted |
-| `pytest` | @@DEFAULT@@ passed, none failed, skipped or xfailed |
+| `pytest` | 512 passed, none failed, skipped or xfailed |
 | `pytest -m slow` | 21 passed |
 | `verify_paper.py` | `50/50 checks passed.` |
 | `dataset_stats.py --check` | `docs/DATASET.md is current` |
@@ -125,7 +125,8 @@ git diff --stat runs/benchmark
 
 Expected: 165 benchmark rows, 30 rows in each ablation, and 39 of 39 edge cases. The files in
 `runs/benchmark` change only in dates, run IDs and wall-clock times. The rows that need a live model
-are listed as not run.@@TIMES@@
+are listed as not run. On the
+development laptop the four runs took about 5½ minutes, 2½ minutes, 2½ minutes and 1 minute.
 
 `verify_paper.py` compares every figure in the paper with these files, so it also reports a changed
 commit or date. `git restore runs/benchmark` brings the published files back.

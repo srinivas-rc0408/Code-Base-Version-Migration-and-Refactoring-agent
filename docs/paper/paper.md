@@ -16,7 +16,7 @@ date: "set to the build date by scripts/build_paper.sh"
   introduces share one pointer. That rule is what makes the coverage check
   mechanical: no numeric line in §7 may sit in a span that ends without one.
   The two sources are:
-    - runs/benchmark/results.md          (generated 2026-12-26T06:24:37Z)
+    - runs/benchmark/results.md          (generated 2026-12-26T10:07:06Z)
     - runs/benchmark/RESULTS_SUMMARY.md  (same source results.json)
   Regenerate with `python -m mra.benchmark` and re-check §7 if either moves.
 
@@ -709,10 +709,10 @@ with 10 (task, config) pairs skipped for want of a key.
 
 All figures in this section are drawn from `runs/benchmark/results.md` and
 `runs/benchmark/RESULTS_SUMMARY.md`, both generated from `results.json` at
-**2026-12-26T06:24:37Z**. In the Markdown source of this paper,
+**2026-12-26T10:07:06Z**. In the Markdown source of this paper,
 each claim carries a comment that names its source table.
 
-<!-- SOURCE: runs/benchmark/results.md line 3, "Generated 2026-12-26T06:24:37.406220+00:00 · 3 repeat(s) per (task, config)". -->
+<!-- SOURCE: runs/benchmark/results.md line 3, "Generated 2026-12-26T10:07:06.370738+00:00 · 3 repeat(s) per (task, config)". -->
 
 Three columns are constant across all 55 offline rows and are stated once
 rather than repeated: **M1 precision = 100.0**, **tokens = 0**, **cost =
@@ -732,61 +732,61 @@ verbatim from `runs/benchmark/results.md` §1.
 
 | task / config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `task01_datetime / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.02 |
-| `task01_datetime / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.02 |
-| `task01_datetime / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.01 |
-| `task01_datetime / no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.01 |
-| `task01_datetime / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.91 ±0.38 |
-| `task01_datetime / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.81 ±0.03 |
-| `task01_datetime / order-alphabetical-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.91 ±0.27 |
-| `task01_datetime / order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.95 ±0.33 |
-| `task01_datetime / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.01 |
-| `task01_datetime / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.01 |
-| `task01_datetime / order-fr3-violating-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.01 |
-| `task02_datetime_aliased / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.61 ±0.04 |
-| `task02_datetime_aliased / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.63 ±0.04 |
-| `task02_datetime_aliased / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.69 ±0.12 |
-| `task02_datetime_aliased / no-recovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.81 ±0.04 |
-| `task02_datetime_aliased / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.93 ±0.24 |
-| `task02_datetime_aliased / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.66 ±0.06 |
-| `task02_datetime_aliased / order-alphabetical-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.98 ±0.27 |
-| `task02_datetime_aliased / order-dependency-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 1.08 ±0.24 |
-| `task02_datetime_aliased / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.61 ±0.03 |
-| `task02_datetime_aliased / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.71 ±0.31 |
-| `task02_datetime_aliased / order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.85 ±0.10 |
-| `task03_half_migration / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.71 ±0.02 |
-| `task03_half_migration / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.08 ±0.13 |
-| `task03_half_migration / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.74 ±0.06 |
-| `task03_half_migration / no-recovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.82 ±0.03 |
-| `task03_half_migration / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.88 ±0.04 |
-| `task03_half_migration / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.14 ±0.23 |
-| `task03_half_migration / order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.28 ±0.03 |
-| `task03_half_migration / order-dependency-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.92 ±0.07 |
-| `task03_half_migration / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.74 ±0.02 |
-| `task03_half_migration / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.16 ±0.09 |
-| `task03_half_migration / order-fr3-violating-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.24 ±0.04 |
-| `task04_multimodule / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.83 ±0.19 |
-| `task04_multimodule / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.90 ±0.02 |
-| `task04_multimodule / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.91 ±0.13 |
-| `task04_multimodule / no-recovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 1.89 ±0.18 |
-| `task04_multimodule / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 7 | 0 | 0.0000 | 1.55 ±0.06 |
-| `task04_multimodule / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 3.74 ±0.11 |
-| `task04_multimodule / order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 11 | 0 | 0.0000 | 2.34 ±0.13 |
-| `task04_multimodule / order-dependency-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 2.04 ±0.07 |
-| `task04_multimodule / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 4.53 ±0.07 |
-| `task04_multimodule / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 6.21 ±4.75 |
-| `task04_multimodule / order-fr3-violating-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 72.7 | 3 | 0 | 7 | 0 | 0.0000 | 1.43 ±0.05 |
-| `task05_signature_break / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.25 ±0.03 |
-| `task05_signature_break / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.10 ±0.03 |
-| `task05_signature_break / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.39 ±0.27 |
-| `task05_signature_break / no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.23 ±0.03 |
-| `task05_signature_break / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 2.07 ±0.07 |
-| `task05_signature_break / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 19 | 0 | 0.0000 | 4.43 ±0.18 |
-| `task05_signature_break / order-alphabetical-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 0.0 | 14 | 0 | 7 | 0 | 0.0000 | 1.42 ±0.01 |
-| `task05_signature_break / order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.23 ±0.10 |
-| `task05_signature_break / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 13 | 0 | 0.0000 | 3.02 ±0.28 |
-| `task05_signature_break / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 4.34 ±0.46 |
-| `task05_signature_break / order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 78.6 | 3 | 0 | 9 | 0 | 0.0000 | 1.78 ±0.02 |
+| `task01_datetime / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.84 ±0.07 |
+| `task01_datetime / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.84 ±0.08 |
+| `task01_datetime / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.90 ±0.25 |
+| `task01_datetime / no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.06 |
+| `task01_datetime / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.91 ±0.19 |
+| `task01_datetime / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.91 ±0.21 |
+| `task01_datetime / order-alphabetical-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.91 ±0.23 |
+| `task01_datetime / order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.89 ±0.21 |
+| `task01_datetime / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.83 ±0.02 |
+| `task01_datetime / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.91 ±0.25 |
+| `task01_datetime / order-fr3-violating-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.98 ±0.20 |
+| `task02_datetime_aliased / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.05 |
+| `task02_datetime_aliased / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.72 ±0.04 |
+| `task02_datetime_aliased / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.02 |
+| `task02_datetime_aliased / no-recovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.83 ±0.05 |
+| `task02_datetime_aliased / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.87 ±0.03 |
+| `task02_datetime_aliased / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.81 ±0.19 |
+| `task02_datetime_aliased / order-alphabetical-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.83 ±0.01 |
+| `task02_datetime_aliased / order-dependency-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.83 ±0.04 |
+| `task02_datetime_aliased / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.70 ±0.11 |
+| `task02_datetime_aliased / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.70 ±0.06 |
+| `task02_datetime_aliased / order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.83 ±0.03 |
+| `task03_half_migration / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.77 ±0.04 |
+| `task03_half_migration / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.17 ±0.06 |
+| `task03_half_migration / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.78 ±0.03 |
+| `task03_half_migration / no-recovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.85 ±0.02 |
+| `task03_half_migration / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.92 ±0.05 |
+| `task03_half_migration / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.22 ±0.11 |
+| `task03_half_migration / order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.27 ±0.02 |
+| `task03_half_migration / order-dependency-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.87 ±0.07 |
+| `task03_half_migration / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.89 ±0.24 |
+| `task03_half_migration / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.17 ±0.05 |
+| `task03_half_migration / order-fr3-violating-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.31 ±0.06 |
+| `task04_multimodule / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 4.04 ±0.44 |
+| `task04_multimodule / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 4.04 ±0.11 |
+| `task04_multimodule / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 4.01 ±0.06 |
+| `task04_multimodule / no-recovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 1.94 ±0.08 |
+| `task04_multimodule / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 7 | 0 | 0.0000 | 1.61 ±0.02 |
+| `task04_multimodule / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 3.90 ±0.30 |
+| `task04_multimodule / order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 11 | 0 | 0.0000 | 2.32 ±0.06 |
+| `task04_multimodule / order-dependency-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 1.96 ±0.07 |
+| `task04_multimodule / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 4.58 ±0.04 |
+| `task04_multimodule / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 4.63 ±0.08 |
+| `task04_multimodule / order-fr3-violating-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 72.7 | 3 | 0 | 7 | 0 | 0.0000 | 1.47 ±0.04 |
+| `task05_signature_break / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.31 ±0.03 |
+| `task05_signature_break / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.23 ±0.05 |
+| `task05_signature_break / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.41 ±0.05 |
+| `task05_signature_break / no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.40 ±0.10 |
+| `task05_signature_break / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 2.22 ±0.11 |
+| `task05_signature_break / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 19 | 0 | 0.0000 | 4.39 ±0.09 |
+| `task05_signature_break / order-alphabetical-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 0.0 | 14 | 0 | 7 | 0 | 0.0000 | 1.45 ±0.05 |
+| `task05_signature_break / order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.12 ±0.01 |
+| `task05_signature_break / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 13 | 0 | 0.0000 | 2.95 ±0.05 |
+| `task05_signature_break / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 3.74 ±0.02 |
+| `task05_signature_break / order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 78.6 | 3 | 0 | 9 | 0 | 0.0000 | 1.84 ±0.05 |
 
 Spread is `0` on every metric except wall clock in all 55 rows, as expected of
 a path with no model call.
@@ -1039,14 +1039,14 @@ Unlike §7.1–§7.6, this subsection and the three after it draw on
 `corpus/edge/results.json`, `runs/benchmark/ablation-e/results.json`, the two
 blind tasks' `results.json` and the archived live evidence, not on the P5 matrix.
 
-The agent at version 0.4.2 gives the expected verdict for the expected
-reason on **39 of 39** edge cases (generated 2026-12-26T06:30:12Z). Building
+The agent at version 0.4.3 gives the expected verdict for the expected
+reason on **39 of 39** edge cases (generated 2026-12-26T10:01:47Z). Building
 the suite surfaced 17 defects in the verdict path, each now pinned by a
 regression test that fails on the pre-fix code and passes on the current agent
 (§8.1).
 
-<!-- SOURCE: corpus/edge/results.json — agent_version "0.4.2", generated_at
-     2026-12-26T06:30:12+00:00, passed 39, total 39 (also corpus/edge/RESULTS.md line 3).
+<!-- SOURCE: corpus/edge/results.json — agent_version "0.4.3", generated_at
+     2026-12-26T10:01:47+00:00, passed 39, total 39 (also corpus/edge/RESULTS.md line 3).
      Defect count: the rows of the §8.1 fix table. -->
 
 ## 7.8 Ablation E — experience store
@@ -1079,7 +1079,7 @@ gains from hints.
 | task05_signature_break | `memory-warm` | 3× success | 0.0 | 0 | 0.0 | 0 |
 
 <!-- SOURCE: runs/benchmark/ablation-e/results.md §2E "Experience store OFF vs pre-warmed", spliced
-     verbatim (generated 2026-12-26T06:26:56Z, 3 repeats per task and config). -->
+     verbatim (generated 2026-12-26T10:09:31Z, 3 repeats per task and config). -->
 
 With nothing to replay, the control gives up on the three tasks that need a
 corrective edit: `task02`, `task03` and `task04`. The warm store turns two of
@@ -1380,14 +1380,14 @@ proxy variable or a redirect, unredacted. No logged defects remain open (§9).
      re-derived by verify_paper.py. -->
 
 **None of the bugs affected a published number.** `results.json`, the source
-of every figure in §7.1–§7.6, was re-run on v0.4.2 with every fix in
-(commit `d9d0345`). Its scientific payload is identical to the one first published
+of every figure in §7.1–§7.6, was re-run on v0.4.3 with every fix in
+(commit `59fd4e0`). Its scientific payload is identical to the one first published
 in commit `c4815e8` in 165 of 165 rows; only timestamps, run IDs and wall-clock
 times moved. The live and blind figures (§7.8–§7.10) come from runs whose final trees the gold
 check compared with gold: all 36 are clean, so no dropped file tail,
 overwritten module or copied-in outside file reached them.
 
-<!-- SOURCE: runs/benchmark/results.json at commit d9d0345 and at commit c4815e8, compared row by row by
+<!-- SOURCE: runs/benchmark/results.json at commit 59fd4e0 and at commit c4815e8, compared row by row by
      verify_paper.py; BUGS.md "Fixed" (matrix
      re-run line); runs/benchmark/live/evidence/GOLD_CHECK.md "Result: 36 runs, 36 clean". -->
 
@@ -1491,7 +1491,7 @@ full rather than distributed through the paper.
         results/RESULTS.md "The guard against this task's wrong fixes" (strip tzinfo rejected; slice
         and literal +00:00 format accepted). -->
 
-8. **Open bugs.** All bugs from the hunt are fixed as of v0.4.2 (§8.3). No
+8. **Open bugs.** All bugs from the hunt are fixed as of v0.4.3 (§8.3). No
    logged defects are open. That means no known bug, not no bug: the hunt
    covers only what its generators and fault cases reach.
    <!-- SOURCE: BUGS.md bug table and "Fixed" list, re-derived by verify_paper.py. -->
