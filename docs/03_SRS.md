@@ -17,7 +17,7 @@
 | 0.2 | 1 Oct 2026 | §4.1 `contract.expected_lint`: ruff rules the target API itself triggers, exempted (and listed) by the run report |
 | 0.3 | 6 Oct 2026 | §4.1 `contract.forbidden_patterns`: regexes a corrective patch may not add (anti-reversal guard, v0.3.0 consequence repair) |
 | 0.4 | 26 Dec 2026 | §5 NB-10: a suite with skipped or xfailed tests is refused, why, and what the user should do |
-| 0.5 | 26 Dec 2026 | §3 FR-5: a docstring the migration made false is updated and listed |
+| 0.5 | 26 Dec 2026 | §3 FR-5: a docstring the migration made false is updated and listed; NFR-13: before/after copies and views are kept with the run |
 
 > This SRS deliberately departs from a prose-heavy template. For an LLM-agent system the highest-risk ambiguity is **data-shape ambiguity**: agents cannot reliably infer types from prose. Section 4 therefore fixes the exact JSON contracts, Section 5 fixes the functional boundaries (what the agent must *not* do), and Section 6 fixes the non-functional constraints (budgets, retries, timeouts). These three sections are the load-bearing part of the document.
 
@@ -407,7 +407,7 @@ Explicit non-goals. These bound the LLM's authority and prevent scope creep and 
 | NFR-10 | Observability | Every LLM + tool call logged with tokens, model, latency | Feeds M3 and the trajectory deliverable. |
 | NFR-11 | Model routing | V4-Pro for edits/trace reasoning; V4-Flash for summaries/classification | Controls token overhead (graded). |
 | NFR-12 | Context budget per LLM edit call | Only the target file + graph slice + rolling summary | Never send full state; long horizons blow context. |
-| NFR-13 | Data retention | Trajectories + metrics stored per run under `runs/<run_id>/` | Auditability and paper reproducibility. |
+| NFR-13 | Data retention | Trajectories, metrics, and before/after copies of each changed file stored per run under `runs/<run_id>/` | Auditability and paper reproducibility. |
 | NFR-14 | Portability | Runs on CachyOS/Arch host with Docker; no distro-specific host deps | Matches operator environment. |
 
 ## 7. External interfaces

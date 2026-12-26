@@ -47,6 +47,7 @@ from mra.analysis.call_sites import (
 )
 from mra.analysis.dep_graph import python_files
 from mra.codemods.datetime_utcnow import TARGETS, family
+from mra.report.before_after import copy_changed
 from mra.sandbox import SandboxRunner, diff
 
 CONTAINER_PREFIX = "/work/repo_rw/"
@@ -336,8 +337,18 @@ def apply_check(fresh: Path, patch_path: Path) -> dict[str, Any]:
     return {"ok": True, "detail": "applies cleanly"}
 
 
-def _coverage(path: Path, patch_files: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    edited = {f: p["new_lines"] for f, p in patch_files.items() if not is_test_path(f)}
+def _coverage(
+    path: Path, patch_files: dict[str, dict[str, Any]], docstrings: list[dict[str, Any]] = ()
+) -> dict[str, Any]:
+    # No test can execute a docstring, so its lines are not "changed lines" here.
+    prose = {
+        (u["file"], u["line"] + i) for u in docstrings for i in range(u["after"].count("\n") + 1)
+    }
+    edited = {
+        f: [line for line in p["new_lines"] if (f, line) not in prose]
+        for f, p in patch_files.items()
+        if not is_test_path(f)
+    }
     try:
         data = json.loads(path.read_text())["files"]
     except (OSError, ValueError, KeyError) as exc:
@@ -445,6 +456,12 @@ def collect(out_dir: Path, target: str, task_id: str, run_id: str) -> dict[str, 
         _step(evidence, "apply_check", lambda: apply_check(fresh_path, patch_path))
     edited = sorted(f for f in patch_files if not is_test_path(f) and f.endswith(".py"))
     if fresh_path:
+        _step(
+            evidence,
+            "before_after",
+            lambda: copy_changed(fresh_path, repo, sorted(patch_files), out_dir),
+        )
+        evidence.pop("before_after", None)
         _step(evidence, "docstring_updates", lambda: docstring_updates(fresh_path, repo, edited))
     _step(evidence, "semantic", lambda: semantic_checks(fresh_path, repo, edited, target))
 
@@ -471,7 +488,11 @@ def collect(out_dir: Path, target: str, task_id: str, run_id: str) -> dict[str, 
         _step(
             evidence,
             "coverage",
-            lambda: _coverage(verify_dir / f"{run_id}-coverage" / "coverage.json", patch_files),
+            lambda: _coverage(
+                verify_dir / f"{run_id}-coverage" / "coverage.json",
+                patch_files,
+                evidence.get("docstring_updates") or [],
+            ),
         )
     evidence["lint"] = lint
     evidence.pop("fresh_checkout", None)

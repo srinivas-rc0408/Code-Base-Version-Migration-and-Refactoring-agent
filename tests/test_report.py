@@ -979,7 +979,7 @@ def test_long_paths_are_middle_ellipsized_to_fit() -> None:
     path = "src/" + "very_long_package_name/" * 8 + "module.py"
     short = ellipsize(path, 120)
     assert "…" in short and short.startswith("src/") and short.endswith(".py")
-    assert stringWidth(short, "Helvetica", 8.5) <= 120
+    assert stringWidth(short, "LiberationSans", 8.5) <= 120
     assert ellipsize("a.py", 120) == "a.py"
 
 

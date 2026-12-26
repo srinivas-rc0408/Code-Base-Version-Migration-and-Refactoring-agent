@@ -7,6 +7,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 No published result changed.
 
+### Added
+
+- Each run writes `side_by_side.html`, `BEFORE_AFTER.md`, `before/` and `after/`, which show the old
+  and the new code of every changed file. `mra show RUN [--open]` prints the result and opens the page.
+- `mra run --repo DIR --contract FILE` migrates any repository without a corpus-style task directory.
+- `scripts/check_report.py RUN_DIR` checks the PDF report against the run's JSON files.
+
+### Changed
+
+- The PDF report embeds all its fonts (Liberation Sans and Mono, same widths as before), so it looks
+  the same in every reader.
+- Docstring lines no longer count as changed lines that no test executed.
+
 ### Fixed
 
 - A migrated function no longer keeps a docstring saying it returns a naive datetime. The change is
