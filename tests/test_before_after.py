@@ -114,7 +114,7 @@ def _edit(path: Path, change: Any) -> None:
     [
         ("report.json", lambda d: d["verdict"].update(status="RED"), "verdict"),
         ("report.json", lambda d: d["meta"].update(run_id="other"), "run ID"),
-        ("report.json", lambda d: d["meta"].update(completed_tz="UTC"), "end time and zone"),
+        ("report.json", lambda d: d["meta"].update(completed_tz="XYZ"), "end time and zone"),
         ("metrics.json", lambda d: d.update(m1_recall=50.0), "metrics.json"),
         ("report.json", lambda d: d["metrics"].update(m2_regressions=1), "M2"),
         ("report.json", lambda d: d["changes"][0].update(added=9), "changed files"),
