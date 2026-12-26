@@ -70,6 +70,9 @@ with no tests; `.env` contents never reached a prompt or an artifact.
 * **BUG-21** (v0.4.2): `live_model()` refuses a remote provider under `local-only`, whatever key is set, and `live_ready()` is then false. The benchmark skips its live rows and `--live` refuses to start.
 * **BUG-22** (v0.4.2): a provider with a local URL is called directly. Its HTTP client ignores the proxy variables and does not follow redirects, for both SDKs and in every privacy mode.
 
+**Matrix re-run on v0.4.2** (2026-12-26, `MRA_PRIVACY=local-only` with a key in `.env`): (165/165) rows and 55/55
+aggregates equal to the published ones; ablations E and F equal in 30/30 rows each; edge suite 39/39.
+
 **Matrix re-run on v0.4.1** (2026-12-26, same 11 offline configs): again (165/165) rows and 55/55 aggregates equal to the
 published ones; ablations E and F equal in 30/30 rows each; edge suite 39/39.
 
