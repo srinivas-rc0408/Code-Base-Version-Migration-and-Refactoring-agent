@@ -100,7 +100,8 @@ def test_docstring_of_a_function_without_a_call_site_is_unchanged(tmp_path: Path
 
 
 def test_a_test_file_docstring_is_never_changed(tmp_path: Path) -> None:
-    source = f"from datetime import datetime\n\n\ndef now():\n    {STALE}\n    return datetime.utcnow()\n"
+    source = f"from datetime import datetime\n\n\ndef now():\n    {STALE}\n"
+    source += "    return datetime.utcnow()\n"
     assert _migrate(tmp_path, source, "tests/test_core.py") == source
 
 
