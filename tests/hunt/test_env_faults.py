@@ -16,11 +16,15 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from pypdf import PdfReader
 
 from mra.benchmark.runner import codemod_corrector
-from mra.report import run_with_report
+from mra.graph import run_migration
+from mra.report import run_with_report, terminal_summary
+from mra.run import migrate_task
+from mra.sandbox import SandboxRunner
 from tests.conftest import unique_id
-from tests.hunt.conftest import ROOT, TIER_A, bug, needs_docker
+from tests.hunt.conftest import ROOT, TIER_A, needs_docker
 
 EDGE = ROOT / "corpus" / "edge"
 
@@ -50,7 +54,6 @@ def _cli(
 # -- the sandbox is unavailable ------------------------------------------------------
 
 
-@bug("BUG-08", "docker daemon down is reported as 'your pre-migration suite is not green'")
 def test_docker_daemon_stopped_is_named_as_such(tmp_path: Path, monkeypatch: Any) -> None:
     fake = tmp_path / "docker"
     fake.write_text(
@@ -72,10 +75,116 @@ def test_container_runtime_missing_is_a_red_report(tmp_path: Path, monkeypatch: 
     monkeypatch.setenv("MRA_CONTAINER_RUNTIME", str(tmp_path / "no-such-docker"))
     result = _run(TIER_A / "task01_datetime", tmp_path / "runs")
     assert result["model"]["verdict"]["status"] == "RED"
+    assert "sandbox" in _codes(result) and "crashed" not in _codes(result)
     assert result["pdf"].is_file()
 
 
+@pytest.mark.parametrize("use_graph", [True, False], ids=["graph", "linear"])
+def test_sandbox_failure_after_edit_stops_recovery(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, use_graph: bool
+) -> None:
+    def verify(runner: SandboxRunner, repo: Path, *, phase: str, **kwargs: Any) -> dict[str, Any]:
+        if phase == "pre":
+            return {
+                "phase": phase,
+                "total": 5,
+                "passed": 5,
+                "failed": 0,
+                "errors": 0,
+                "failures": [],
+            }
+        return {
+            "phase": phase,
+            "total": 0,
+            "passed": 0,
+            "failed": 0,
+            "errors": 1,
+            "failures": [
+                {
+                    "nodeid": "<sandbox>",
+                    "signature": "sandbox-down",
+                    "exc_type": "SandboxError",
+                    "message": "Docker went offline",
+                }
+            ],
+        }
+
+    def corrector(*args: Any, **kwargs: Any) -> list[str]:
+        pytest.fail("a container failure must never reach the corrector")
+
+    monkeypatch.setattr(SandboxRunner, "run", verify)
+    driver = run_with_report if use_graph else migrate_task
+    result = driver(TIER_A / "task01_datetime", runs_dir=tmp_path, corrector=corrector)
+
+    metrics = json.loads((result["out_dir"] / "metrics.json").read_text())
+    assert metrics["outcome"] == "gave_up"
+    assert not metrics["recovery_used"]
+    assert (result["out_dir"] / "migration.patch").read_bytes()
+    if use_graph:
+        assert result["model"]["verdict"]["status"] == "RED"
+        assert "sandbox" in _codes(result) and "gave_up" not in _codes(result)
+        assert "M2 unavailable" in terminal_summary(result["model"], result["pdf"], color=False)
+        summary = PdfReader(result["pdf"]).pages[0].extract_text()
+        assert "M2 pass rate / regressions Unavailable" in " ".join(summary.split())
+
+
+@pytest.mark.parametrize("use_graph", [True, False], ids=["graph", "linear"])
+def test_changed_test_collection_invalidates_m2(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, use_graph: bool
+) -> None:
+    def verify(runner: SandboxRunner, repo: Path, *, phase: str, **kwargs: Any) -> dict[str, Any]:
+        total = 5 if phase == "pre" else 6
+        return {
+            "phase": phase,
+            "total": total,
+            "passed": total,
+            "failed": 0,
+            "errors": 0,
+            "failures": [],
+        }
+
+    monkeypatch.setattr(SandboxRunner, "run", verify)
+    driver = run_with_report if use_graph else migrate_task
+    result = driver(TIER_A / "task01_datetime", runs_dir=tmp_path)
+
+    metrics = json.loads((result["out_dir"] / "metrics.json").read_text())
+    assert metrics["outcome"] == "gave_up"
+    assert metrics["m2_pass_rate"] <= 100 and metrics["m2_regressions"] >= 0
+    if use_graph:
+        assert result["model"]["verdict"]["status"] == "RED"
+        assert "suite_red" in _codes(result)
+        assert "M2 unavailable" in terminal_summary(result["model"], result["pdf"], color=False)
+
+
 # -- bad inputs -----------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("driver", [migrate_task, run_migration, run_with_report])
+def test_drivers_refuse_to_write_inside_the_source(tmp_path: Path, driver: Any) -> None:
+    task = tmp_path / "task"
+    source = task / "old"
+    source.mkdir(parents=True)
+    output = source / "runs"
+
+    with pytest.raises(ValueError, match="overlaps the input repository"):
+        driver(task, runs_dir=output)
+
+    assert not output.exists()
+
+
+@pytest.mark.parametrize("driver", [migrate_task, run_migration, run_with_report])
+def test_drivers_preserve_unrelated_output_files(tmp_path: Path, driver: Any) -> None:
+    task = TIER_A / "task01_datetime"
+    run_id = unique_id("unrelated")
+    folder = tmp_path / run_id / "repo"
+    folder.mkdir(parents=True)
+    keep = folder / "keep.txt"
+    keep.write_text("an existing workspace")
+
+    with pytest.raises(ValueError, match="Output directory"):
+        driver(task, run_id=run_id, runs_dir=tmp_path)
+
+    assert keep.read_text() == "an existing workspace"
 
 
 def test_missing_repo_path_is_a_clean_red(tmp_path: Path) -> None:
@@ -138,7 +247,6 @@ def test_repo_that_already_is_a_git_repo(tmp_path: Path) -> None:
     assert patch == (base["out_dir"] / "migration.patch").read_text()
 
 
-@bug("BUG-14", "read-only --runs-dir: PermissionError raised from the report's finally block")
 def test_read_only_output_dir_fails_cleanly(tmp_path: Path) -> None:
     runs = tmp_path / "runs"
     runs.mkdir()

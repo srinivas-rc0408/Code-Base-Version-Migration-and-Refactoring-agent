@@ -102,6 +102,11 @@ RED_CASES = {
         _with(pre_report={**GREEN_RUN["pre_report"], "total": 0, "passed": 0}),
         "precondition",
     ),
+    "pre-suite was skipped": (
+        _with(pre_report={**GREEN_RUN["pre_report"], "passed": 0, "skipped": 5}),
+        "precondition",
+    ),
+    "saved run missing baseline": (_with(pre_report=None), "precondition"),
     "crashed": (_with(crash="Traceback ...\nRuntimeError: boom", metrics=None), "crashed"),
     "gave up": (_with(metrics={**GREEN_RUN["metrics"], "outcome": "gave_up"}), "gave_up"),
     "final suite has a failure": (
@@ -125,6 +130,14 @@ RED_CASES = {
         "suite_red",
     ),
     "no final suite at all": (_with(post_report=None), "suite_red"),
+    "final suite skipped a test": (
+        _with(post_report={**GREEN_RUN["post_report"], "passed": 4, "skipped": 1}),
+        "suite_red",
+    ),
+    "final suite collected fewer tests": (
+        _with(post_report={**GREEN_RUN["post_report"], "passed": 4, "total": 4}),
+        "suite_red",
+    ),
     "test file in the patch": (_with(tamper=["tests/test_a.py"]), "tamper"),
     "rejected tamper attempt": (_with(rejected_tamper=["tests/conftest.py"]), "tamper"),
     "patch does not apply": (
@@ -233,6 +246,30 @@ def test_precision_is_not_judged_when_nothing_was_edited() -> None:
     """Already migrated: 0/0 is undefined, not over-editing."""
     run = _with(edited_files=0, metrics={**GREEN_RUN["metrics"], "m1_precision": 0.0})
     assert verdict(run)["status"] == "GREEN"
+
+
+def test_failed_coverage_rerun_prevents_green_verdict() -> None:
+    evidence = dict.fromkeys(("inventory", "residual", "apply_check", "semantic", "coverage"), [])
+    evidence["coverage_report"] = {**GREEN_RUN["post_report"], "passed": 4, "failed": 1}
+    run = _with(evidence=evidence)
+
+    assert verdict(run)["status"] == "YELLOW"
+    assert _codes(run) == ["verification_rerun"]
+
+
+def test_unconfirmed_required_migration_prevents_green_verdict() -> None:
+    run = _with(metrics={**GREEN_RUN["metrics"], "m1_recall": 50.0})
+
+    assert verdict(run)["status"] == "YELLOW"
+    assert _codes(run) == ["recall"]
+
+
+def test_patch_lines_ignore_unicode_separator_inside_source() -> None:
+    patch = "--- a/a.py\n+++ b/a.py\n@@ -1 +1,2 @@\n-old\n+x = 'α\u2028β'\n+y = 1\n"
+    parsed = parse_patch(patch)["a.py"]
+
+    assert parsed["hunks"] == [["@@ -1 +1,2 @@", "-old", "+x = 'α\u2028β'", "+y = 1"]]
+    assert parsed["new_lines"] == [1, 2]
 
 
 def test_lint_message_text_is_not_part_of_the_key() -> None:
@@ -344,6 +381,27 @@ def test_semantic_check_catches_unimported_tz_and_new_naive_now(tmp_path: Path) 
     assert checks["c.py"]["passed"]
     other = semantic_checks(base, repo, ["a.py"], "os.path.join")
     assert [c["check"] for c in other] == ["line endings preserved"], "only the generic check"
+
+
+@pytest.mark.parametrize(
+    ("replacement", "passed"), [("datetime.now(timezone.utc)", True), ("datetime.now(None)", False)]
+)
+def test_semantic_check_compares_new_timezone_issues_with_baseline(
+    tmp_path: Path, replacement: str, passed: bool
+) -> None:
+    base, repo = tmp_path / "base", tmp_path / "repo"
+    base.mkdir()
+    repo.mkdir()
+    existing = "def localized(tz):\n    return datetime.now(tz)\n"
+    (base / "a.py").write_text(f"from datetime import datetime\n{existing}x = datetime.utcnow()\n")
+    (repo / "a.py").write_text(
+        f"from datetime import datetime, timezone\n{existing}x = {replacement}\n"
+    )
+
+    check, _ = semantic_checks(base, repo, ["a.py"], TARGET)
+    assert check["passed"] is passed
+    if not passed:
+        assert "1 new naive datetime call" in check["detail"]
 
 
 def test_parse_patch_counts_lines_and_new_line_numbers() -> None:
@@ -631,6 +689,77 @@ def _pages(data: bytes) -> list[str]:
     return [page.extract_text() for page in PdfReader(io.BytesIO(data)).pages]
 
 
+def test_report_omits_test_chart_when_no_tests_were_collected() -> None:
+    run = _synthetic_run(1)
+    run["pre_report"] = {"total": 0, "passed": 0, "errors": 1}
+    run["trajectory"] = []
+    data, _, _ = render(build_model(run), generated="2026-10-01 00:00 UTC")
+    text = "\n".join(_pages(data))
+
+    assert "No test results were recorded." in text
+    assert "Tests passing per step" not in text
+
+
+def test_report_rebuild_uses_saved_artifacts_when_checkpoint_is_unreadable(tmp_path: Path) -> None:
+    run = _synthetic_run(1)
+    (tmp_path / "state.db").write_text("not a SQLite database")
+    for name, key in {
+        "run_meta": "meta",
+        "trajectory": "trajectory",
+        "test_report_pre": "pre_report",
+        "test_report": "post_report",
+        "metrics": "metrics",
+        "verification": "evidence",
+    }.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps(run[key]))
+    (tmp_path / "migration.patch").write_text(run["patch"])
+
+    pdf, model = build_report(tmp_path)
+
+    assert model["verdict"]["status"] == "YELLOW"
+    assert "state.db" in model["verification"]["errors"]
+    assert model["verification"]["post"]["passed"] == 1
+    assert any(row["node"] == "MAP" for row in model["timeline"])
+    assert "YELLOW" in PdfReader(pdf).pages[0].extract_text()
+
+
+def test_report_cli_rejects_wrong_metadata_shape(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from mra.cli import main
+
+    run_id = unique_id("invalid-meta")
+    directory = tmp_path / run_id
+    directory.mkdir()
+    (directory / "run_meta.json").write_text('["not metadata"]')
+
+    assert main(["report", run_id, "--runs-dir", str(tmp_path)]) == 2
+    captured = capsys.readouterr()
+    assert "Invalid run_meta.json" in captured.out
+    assert not captured.err
+    assert not (directory / "report.json").exists()
+
+
+@pytest.mark.parametrize("artifact", ["test_report_pre", "test_report"])
+def test_report_rebuild_rejects_incomplete_test_results(tmp_path: Path, artifact: str) -> None:
+    run = _synthetic_run(1)
+    inputs = {
+        "run_meta": run["meta"],
+        "test_report_pre": run["pre_report"],
+        "test_report": run["post_report"],
+        "metrics": run["metrics"],
+    }
+    inputs[artifact] = {"phase": "post", "total": 1}
+    for name, data in inputs.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps(data))
+
+    _, model = build_report(tmp_path)
+
+    assert model["verdict"]["status"] == "RED"
+    code = "precondition" if artifact == "test_report_pre" else "suite_red"
+    assert code in {issue["code"] for issue in model["issues"]}
+
+
 def test_a_200_file_run_fits_in_14_pages_by_truncating() -> None:
     model = build_model(_synthetic_run())
     data, pages, cuts = render(model, generated="2026-10-01 00:00 UTC")
@@ -668,6 +797,17 @@ def test_terminal_summary_respects_no_color(monkeypatch: pytest.MonkeyPatch) -> 
 
 
 # -- real runs: GREEN, forced YELLOW, crashed RED ----------------------------
+
+
+def test_runs_directory_inside_source_is_refused_before_any_write(tmp_path: Path) -> None:
+    source = tmp_path / "task" / "old"
+    source.mkdir(parents=True)
+    output = source / "runs"
+
+    with pytest.raises(ValueError, match="overlaps the input repository"):
+        run_with_report(source.parent, runs_dir=output)
+
+    assert not output.exists()
 
 
 def _codemod_corrector() -> Any:

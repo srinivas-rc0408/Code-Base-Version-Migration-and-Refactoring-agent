@@ -13,7 +13,6 @@ from pypdf import PdfReader
 
 from mra.report.model import build_model
 from mra.report.pdf import MAX_PAGES, render
-from tests.hunt.conftest import bug
 from tests.test_report import _synthetic_run
 
 
@@ -97,14 +96,8 @@ def test_300_character_file_names_500_files() -> None:
     "name",
     [
         "src/paquete/módulo_ñandú.py",
-        pytest.param(
-            "src/пакет/модуль.py",
-            marks=bug("BUG-16", "Cyrillic/CJK paths are dropped from the PDF"),
-        ),
-        pytest.param(
-            "src/包/模块_时间.py",
-            marks=bug("BUG-16", "Cyrillic/CJK paths are dropped from the PDF"),
-        ),
+        "src/пакет/модуль.py",
+        "src/包/模块_时间.py",
     ],
 )
 def test_non_ascii_paths_are_legible(name: str) -> None:
@@ -115,7 +108,6 @@ def test_non_ascii_paths_are_legible(name: str) -> None:
     assert stem in "".join(text).replace("\n", ""), f"{stem!r} not legible in the PDF"
 
 
-@bug("BUG-20", "run start time labelled with the completion time zone")
 def test_start_time_zone_label_matches_its_offset() -> None:
     """``started_at`` is stored in UTC but stamped with ``completed_tz`` (IST)."""
     import json

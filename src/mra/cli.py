@@ -64,37 +64,39 @@ def run(task_dir: str, run_id: str | None, runs_dir: str, llm: bool) -> int:
     from mra.skills import from_config as promoted_rules
 
     run_id = run_id or uuid.uuid4().hex[:12]
-    experience = from_config(forbidden=(Path(task_dir),))
-    router, corrector = None, codemod_corrector
-    run_kwargs = {"experience": experience, "rules": promoted_rules()}
-    if llm:
-        from mra.models import Router
-        from mra.nodes.correct_node import LLMCorrector
-        from mra.state import new_state
 
-        truth = json.loads((Path(task_dir) / "ground_truth.json").read_text())
-        contract = {
-            "task_id": Path(task_dir).name,
-            "source_api": truth["source_api"],
-            "target_api": truth["target_api"],
+    def setup(ident: str) -> dict:
+        experience = from_config(forbidden=(Path(task_dir),))
+        kwargs = {
+            "corrector": codemod_corrector,
+            "rules": promoted_rules(),
+            "experience": experience,
         }
-        state = new_state(run_id, "", contract)
-        router = Router(state["tokens"])
-        if not router.available:
-            print("--llm: no usable provider in mra.toml; see `mra providers check`")
-            return 2
-        corrector = LLMCorrector(router, TARGET, contract, experience)
-        run_kwargs["state"] = state
+        if llm:
+            from mra.models import ProviderError, Router
+            from mra.nodes.correct_node import LLMCorrector
+            from mra.state import new_state
+
+            truth = json.loads((Path(task_dir) / "ground_truth.json").read_text())
+            contract = {
+                "task_id": Path(task_dir).name,
+                "source_api": truth["source_api"],
+                "target_api": truth["target_api"],
+            }
+            state = new_state(ident, "", contract)
+            router = Router(state["tokens"])
+            if not router.available:
+                raise ProviderError("no usable provider in mra.toml")
+            kwargs.update(
+                router=router,
+                state=state,
+                corrector=LLMCorrector(router, TARGET, contract, experience),
+            )
+        return kwargs
+
     try:
-        result = run_with_report(
-            task_dir,
-            run_id=run_id,
-            runs_dir=runs_dir,
-            router=router,
-            corrector=corrector,
-            **run_kwargs,
-        )
-    except RunBusy as exc:
+        result = run_with_report(task_dir, run_id=run_id, runs_dir=runs_dir, setup=setup)
+    except (RunBusy, OSError, ValueError) as exc:
         print(exc)
         return 2
     print(terminal_summary(result["model"], result["pdf"]))
@@ -102,13 +104,22 @@ def run(task_dir: str, run_id: str | None, runs_dir: str, llm: bool) -> int:
 
 
 def report(run_id: str, runs_dir: str) -> int:
-    from mra.report import build_report, terminal_summary
+    from mra.report import RunBusy, build_report, run_lock, terminal_summary
+    from mra.sandbox.workspace import run_path
 
-    out_dir = Path(runs_dir) / run_id
-    if not out_dir.is_dir():
-        print(f"no run directory {out_dir}")
+    try:
+        out_dir = run_path(runs_dir, run_id)
+        if not out_dir.is_dir():
+            print(f"no run directory {out_dir}")
+            return 2
+        with run_lock(runs_dir, run_id):
+            if not (out_dir / "run_meta.json").is_file():
+                print(f"Missing run_meta.json in {out_dir}. Select the original run directory.")
+                return 2
+            pdf, model = build_report(out_dir)
+    except (RunBusy, OSError, ValueError) as exc:
+        print(exc)
         return 2
-    pdf, model = build_report(out_dir)
     print(terminal_summary(model, pdf))
     return EXIT[model["verdict"]["status"]]
 

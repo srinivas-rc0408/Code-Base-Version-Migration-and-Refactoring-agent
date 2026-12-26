@@ -152,11 +152,6 @@ def test_fake_key_never_reaches_a_remote_prompt(tmp_path: Path, line: str, marke
 
 
 @needs_docker
-@bug(
-    "BUG-13",
-    "secrets next to an edited line are copied into report.json and the PDF "
-    "(diff excerpts are not redacted)",
-)
 def test_fake_key_never_reaches_a_report(tmp_path: Path) -> None:
     marker = "sk-HUNTREPORT0123456789abcdefABCD"
     task = tmp_path / "task01_datetime"

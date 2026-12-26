@@ -21,7 +21,8 @@ from __future__ import annotations
 from collections import Counter
 from typing import Any
 
-from mra.sandbox.runner import needs_network
+from mra.recovery import is_green
+from mra.sandbox.runner import needs_network, sandbox_error
 
 
 def _reason(level: str, code: str, text: str, evidence: str, action: str) -> dict[str, str]:
@@ -97,9 +98,20 @@ def _red(a: dict[str, Any]) -> list[dict[str, str]]:
             )
         )
 
-    if pre is not None and (
-        pre.get("total", 0) == 0 or pre.get("failed", 0) or pre.get("errors", 0)
-    ):
+    sandbox_failure = sandbox_error(pre or {}) or sandbox_error(post or {})
+    if sandbox_failure:
+        detail = sandbox_failure.get("trace") or sandbox_failure.get("message", "")
+        reasons.append(
+            _reason(
+                "RED",
+                "sandbox",
+                "The container sandbox could not run the test suite.",
+                detail.strip()[:1000],
+                "Check Docker or Podman access and the configured image. For the default image, "
+                "run docker build -f Dockerfile.sandbox -t mra-sandbox:py312 .",
+            )
+        )
+    elif pre is not None and not is_green(pre):
         evidence = (
             f"test_report_pre.json: {pre.get('passed', 0)}/{pre.get('total', 0)} "
             f"passed, {pre.get('failed', 0)} failed, {pre.get('errors', 0)} errors"
@@ -117,8 +129,8 @@ def _red(a: dict[str, Any]) -> list[dict[str, str]]:
                 "(NB-10: M2 is undefined without a green baseline)."
                 + (" Nothing was edited." if refused else ""),
                 evidence,
-                "Make the original suite pass (and collect at least one test) before migrating; "
-                "tests that need the network must be marked or mocked.",
+                "Make every baseline test pass before migrating; "
+                "mock dependencies that need network access.",
             )
         )
     elif refused and refused.startswith("UnsafeRepoError"):
@@ -143,13 +155,23 @@ def _red(a: dict[str, Any]) -> list[dict[str, str]]:
                 "Configure a local provider for every role (or unset MRA_PRIVACY), then re-run.",
             )
         )
+    elif pre is None and not crash and metrics is not None:
+        reasons.append(
+            _reason(
+                "RED",
+                "precondition",
+                "The saved run has no pre-migration test result.",
+                "test_report_pre.json missing or unreadable",
+                "Re-run to establish a passing baseline before evaluating the patch.",
+            )
+        )
 
-    if metrics is not None and metrics.get("outcome") == "gave_up":
+    if metrics is not None and metrics.get("outcome") == "gave_up" and not sandbox_failure:
         reasons.append(
             _reason(
                 "RED",
                 "gave_up",
-                "The agent gave up: a failure outlived MAX_FIX_ATTEMPTS.",
+                "The agent stopped before completing a verified migration.",
                 "metrics.json: outcome=gave_up",
                 "Fix the blocked failures by hand; the timeline lists every attempt.",
             )
@@ -165,7 +187,8 @@ def _red(a: dict[str, Any]) -> list[dict[str, str]]:
                 "Re-run the migration; a run that never tested its result cannot pass.",
             )
         )
-    if post is not None and (post.get("failed", 0) or post.get("errors", 0)):
+    baseline_total = (pre or {}).get("total")
+    if post is not None and not sandbox_failure and not is_green(post, baseline_total):
         ids = [
             f"{f.get('nodeid', '?')} ({f.get('exc_type', '?')}"
             + (f": {f['message']}" if f.get("nodeid") == "<sandbox>" else "")
@@ -176,10 +199,12 @@ def _red(a: dict[str, Any]) -> list[dict[str, str]]:
             _reason(
                 "RED",
                 "suite_red",
-                "The final suite has failed, errored or uncollectable tests.",
-                f"test_report.json: {post.get('failed', 0)} failed, {post.get('errors', 0)} "
-                f"errors — {_listing(ids)}",
-                "Fix the listed tests' failures in the migrated code (never in the tests).",
+                "The final suite did not pass the full baseline test set.",
+                f"test_report.json: {post.get('passed', 0)}/{post.get('total', 0)} passed; "
+                f"baseline collected {baseline_total if baseline_total is not None else '?'}; "
+                f"{post.get('failed', 0)} failed, {post.get('errors', 0)} errors"
+                + (f" — {_listing(ids)}" if ids else ""),
+                "Check why tests failed, were skipped, or changed collection, then rerun.",
             )
         )
 
@@ -275,6 +300,16 @@ def _yellow(a: dict[str, Any]) -> list[dict[str, str]]:
         )
 
     metrics = a.get("metrics") or {}
+    if expected and a.get("found_sites") != 0 and metrics.get("m1_recall", 100.0) < 100.0:
+        reasons.append(
+            _reason(
+                "YELLOW",
+                "recall",
+                "Some required migration sites could not be confirmed.",
+                f"M1 recall {metrics['m1_recall']:.1f}%",
+                "Compare the patch with ground_truth.json and check each required replacement.",
+            )
+        )
     # Precision is 0/0 when nothing was edited (an already-migrated repo): undefined,
     # not "over-edited". Judged only when the agent actually changed something.
     if (
@@ -286,10 +321,9 @@ def _yellow(a: dict[str, Any]) -> list[dict[str, str]]:
             _reason(
                 "YELLOW",
                 "precision",
-                "The agent edited sites outside the ground truth.",
+                "Some edited sites could not be confirmed as correct and required.",
                 f"M1 precision {metrics['m1_precision']:.1f}%",
-                "Review the over-edited sites in the Changes section"
-                " and revert any that are wrong.",
+                "Review the call-site replacements in the patch against ground_truth.json.",
             )
         )
 
@@ -329,6 +363,38 @@ def _yellow(a: dict[str, Any]) -> list[dict[str, str]]:
             )
         )
 
+    if "evidence" in a and not a.get("crash") and a.get("metrics") is not None:
+        checks = {"inventory", "residual", "apply_check", "semantic", "coverage"}
+        evidence = a["evidence"]
+        missing = sorted(check for check in checks if evidence.get(check) is None)
+        if "state.db" in (evidence.get("errors") or {}):
+            missing.append("state.db")
+        if None in (a["lint"].get("pre"), a["lint"].get("post")):
+            missing.append("lint")
+        if missing:
+            reasons.append(
+                _reason(
+                    "YELLOW",
+                    "verification_incomplete",
+                    "Some verification checks could not finish.",
+                    ", ".join(missing),
+                    "Review the verification details and rerun to collect complete evidence.",
+                )
+            )
+        rerun = evidence.get("coverage_report")
+        post = a.get("post_report") or {}
+        if rerun and is_green(post) and not is_green(rerun, post.get("total")):
+            reasons.append(
+                _reason(
+                    "YELLOW",
+                    "verification_rerun",
+                    "The coverage rerun did not reproduce the passing test suite.",
+                    f"Coverage rerun: {rerun.get('passed', 0)}/{rerun.get('total', 0)} passed; "
+                    f"initial final suite: {post.get('passed', 0)} passed",
+                    "Inspect the coverage test result and rerun before relying on the patch.",
+                )
+            )
+
     coverage = a.get("coverage") or {}
     if coverage.get("available"):
         cold = [
@@ -362,7 +428,8 @@ def _yellow(a: dict[str, Any]) -> list[dict[str, str]]:
 
 def verdict(run_artifacts: dict[str, Any]) -> dict[str, Any]:
     """``{status, reasons}`` with RED > YELLOW > GREEN; see the module docstring."""
-    red, yellow = _red(run_artifacts), _yellow(run_artifacts)
+    red = _red(run_artifacts)
+    yellow = [] if run_artifacts.get("refused") else _yellow(run_artifacts)
     status = "RED" if red else "YELLOW" if yellow else "GREEN"
     return {"status": status, "reasons": red + yellow}
 

@@ -19,11 +19,13 @@ whatever evidence can be gathered.
 
 from __future__ import annotations
 
+import codecs
 import io
 import json
 import re
 import shutil
 import tarfile
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -59,11 +61,23 @@ def parse_patch(patch: str) -> dict[str, dict[str, Any]]:
     current: dict[str, Any] | None = None
     old_path = ""
     line_no = 0
-    for line in patch.splitlines():
-        if line.startswith("--- "):
-            old_path = line[6:] if line.startswith("--- a/") else ""
-        elif line.startswith("+++ "):
-            path = line[6:] if line.startswith("+++ b/") else old_path
+
+    def header_path(header: str) -> str:
+        field = header[4:].partition("\t")[0]
+        if field.startswith('"') and field.endswith('"'):
+            field = codecs.escape_decode(field[1:-1].encode("utf-8", "surrogateescape"))[0].decode(
+                "utf-8", "surrogateescape"
+            )
+        return field[2:] if field.startswith(("a/", "b/")) else ""
+
+    for line in patch.split("\n"):
+        if line.startswith("diff --git "):
+            current = None
+            old_path = ""
+        elif current is None and line.startswith("--- "):
+            old_path = header_path(line)
+        elif current is None and line.startswith("+++ "):
+            path = header_path(line) or old_path
             current = files.setdefault(
                 path, {"added": 0, "removed": 0, "new_lines": [], "hunks": []}
             )
@@ -177,7 +191,7 @@ def _aware(path: Path, package: str, exports: Exports) -> tuple[int, list[str]]:
             (a.value for a in call.args if a.keyword and a.keyword.value == "tz"),
             positional[position] if len(positional) > position else None,
         )
-        if tz is None:
+        if tz is None or isinstance(tz, cst.Name) and tz.value == "None":
             naive += 1
         elif isinstance(tz, cst.Attribute | cst.Name) and resolve(tz) is None:
             unresolved.append(cst.Module([]).code_for_node(tz))
@@ -211,22 +225,23 @@ def semantic_checks(
         before = base / file if base is not None else None
         if target in TARGETS:
             naive_after, unresolved = _aware(after, packages.get(file, ""), exports)
-            naive_before = (
-                _aware(before, packages.get(file, ""), base_exports)[0]
+            naive_before, unresolved_before = (
+                _aware(before, packages.get(file, ""), base_exports)
                 if before and before.is_file()
-                else 0
+                else (0, [])
             )
             problems = []
             if naive_after > naive_before:
                 problems.append(f"{naive_after - naive_before} new naive datetime call(s)")
-            if unresolved:
-                problems.append("tz not imported: " + ", ".join(sorted(set(unresolved))))
+            new_unresolved = Counter(unresolved) - Counter(unresolved_before)
+            if new_unresolved:
+                problems.append("tz not imported: " + ", ".join(sorted(new_unresolved)))
             checks.append(
                 {
                     "check": "migrated datetime calls are timezone-aware",
                     "file": file,
                     "passed": not problems,
-                    "detail": "; ".join(problems) or "aware, tz resolves to an import",
+                    "detail": "; ".join(problems) or "no new timezone issues detected",
                 }
             )
         if before and before.is_file():
@@ -269,7 +284,11 @@ def apply_check(fresh: Path, patch_path: Path) -> dict[str, Any]:
     if not patch_path.read_bytes().strip():
         return {"ok": True, "detail": "empty patch"}
     try:
-        Git(fresh).apply("--check", str(patch_path.resolve()))
+        # A fresh tree can live under the agent checkout. Prevent git from
+        # discovering that parent and silently skipping every patch path.
+        git = Git(fresh)
+        with git.custom_environment(GIT_CEILING_DIRECTORIES=str(fresh.resolve().parent)):
+            git.apply("--check", str(patch_path.resolve()))
     except GitCommandError as exc:
         return {"ok": False, "detail": (exc.stderr or str(exc)).strip()[:300]}
     return {"ok": True, "detail": "applies cleanly"}
@@ -304,12 +323,16 @@ def _ruff_findings(path: Path) -> list[dict[str, str]] | None:
         raw = json.loads(path.read_text())
     except (OSError, ValueError):
         return None
+    if not isinstance(raw, list) or any(
+        not isinstance(d, dict) or not isinstance(d.get("filename"), str) for d in raw
+    ):
+        return None
     return sorted(
         (
             {
                 "code": d.get("code") or "",
                 "message": d.get("message", ""),
-                "file": d.get("filename", "").removeprefix(CONTAINER_PREFIX),
+                "file": d["filename"].removeprefix(CONTAINER_PREFIX),
             }
             for d in raw
         ),
@@ -369,7 +392,7 @@ def collect(out_dir: Path, target: str, task_id: str, run_id: str) -> dict[str, 
         ],
     )
     _step(evidence, "residual", lambda: residual_scan(repo, target))
-    evidence["edge_suite"] = edge_suite()
+    _step(evidence, "edge_suite", edge_suite)
     fresh = (
         _step(evidence, "fresh_checkout", lambda: str(export_tree(repo, sha, verify_dir / "fresh")))
         if sha
@@ -401,8 +424,10 @@ def collect(out_dir: Path, target: str, task_id: str, run_id: str) -> dict[str, 
             ),
         )
         lint["post"] = _ruff_findings(verify_dir / f"{run_id}-coverage" / "ruff.json")
-        evidence["coverage"] = _coverage(
-            verify_dir / f"{run_id}-coverage" / "coverage.json", patch_files
+        _step(
+            evidence,
+            "coverage",
+            lambda: _coverage(verify_dir / f"{run_id}-coverage" / "coverage.json", patch_files),
         )
     evidence["lint"] = lint
     evidence.pop("fresh_checkout", None)

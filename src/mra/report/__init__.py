@@ -23,9 +23,11 @@ from typing import Any
 
 from mra import __version__
 from mra.codemods.datetime_utcnow import TARGET
+from mra.metrics.m2 import comparable_counts
 from mra.report import evidence
 from mra.report.model import build_model, load_run
 from mra.report.pdf import render
+from mra.sandbox.workspace import run_path
 
 ANSI = {"GREEN": "\033[1;97;42m", "YELLOW": "\033[1;30;43m", "RED": "\033[1;97;41m"}
 RESET = "\033[0m"
@@ -68,8 +70,9 @@ def run_lock(runs_dir: Path | str, run_id: str) -> Iterator[None]:
     An OS ``flock``, not "does the file exist": the kernel releases it when the
     holder dies, so a crashed or killed run never leaves a stale lock behind.
     """
-    Path(runs_dir).mkdir(parents=True, exist_ok=True)
-    with (Path(runs_dir) / f"{run_id}.lock").open("w") as handle:
+    directory = run_path(runs_dir, run_id).parent
+    directory.mkdir(parents=True, exist_ok=True)
+    with (directory / f"{run_id}.lock").open("a") as handle:
         try:
             fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
@@ -100,6 +103,7 @@ def run_with_report(
     the same id raises :class:`RunBusy` before its directory is touched.
     """
     run_id = run_id or uuid.uuid4().hex[:12]
+    run_path(runs_dir, run_id, task_dir)
     with run_lock(runs_dir, run_id):
         return _run_with_report(task_dir, run_id=run_id, runs_dir=runs_dir, **kwargs)
 
@@ -119,18 +123,41 @@ def _run_with_report(
     from mra.sandbox import UnsafeRepoError
 
     task_dir = Path(task_dir)
-    out_dir = Path(runs_dir) / run_id
+    out_dir = run_path(runs_dir, run_id, task_dir)
     truth_path = task_dir / "ground_truth.json"
-    truth = json.loads(truth_path.read_text()) if truth_path.is_file() else {}
+    truth = {}
     # A run directory belongs to one run: leftovers of an earlier run with the same
     # id (its metrics, its patch) must never be judged as this run's.
-    shutil.rmtree(out_dir, ignore_errors=True)
+    if out_dir.exists():
+        metadata = out_dir / "run_meta.json"
+        try:
+            owner = None if metadata.is_symlink() else json.loads(metadata.read_text())
+        except (OSError, ValueError):
+            owner = None
+        if not isinstance(owner, dict) or owner.get("run_id") != run_id:
+            raise ValueError(f"Output directory is not a recognized run: {out_dir}")
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True)
+    (out_dir / "run_meta.json").write_text(json.dumps({"run_id": run_id}) + "\n")
+    token_budget = run_timeout = None
     started, clock = datetime.now(UTC), time.perf_counter()
     crash = crash_summary = refused = None
     try:
+        token_budget = int(os.getenv("MRA_TOKEN_BUDGET", "2000000"))
+        run_timeout = int(os.getenv("MRA_RUN_TIMEOUT_SEC", "1800"))
+        if truth_path.is_file():
+            candidate = json.loads(truth_path.read_text())
+            if not isinstance(candidate, dict) or not isinstance(
+                candidate.get("call_sites", []), list
+            ):
+                raise ValueError(
+                    "invalid ground_truth.json: expected a task object with a call_sites list"
+                )
+            truth = candidate
         if setup is not None:
             run_kwargs.update(setup(run_id))
             router = run_kwargs.pop("router", router)
+            experience = run_kwargs.pop("experience", experience)
         run_migration(task_dir, run_id=run_id, runs_dir=runs_dir, router=router, **run_kwargs)
     except (PreconditionError, PrivacyError, UnsafeRepoError) as exc:
         # A refusal is the agent working as designed, not a crash: nothing was edited.
@@ -157,8 +184,8 @@ def _run_with_report(
             # this, never the clock at render, so a rebuilt PDF is text-identical.
             "completed_at": (done := datetime.now().astimezone()).isoformat(timespec="seconds"),
             "completed_tz": done.tzname(),
-            "token_budget": int(os.getenv("MRA_TOKEN_BUDGET", "2000000")),
-            "run_timeout_s": int(os.getenv("MRA_RUN_TIMEOUT_SEC", "1800")),
+            "token_budget": token_budget,
+            "run_timeout_s": run_timeout,
             "crash": crash,
             "crash_summary": crash_summary,
             "refused": refused,
@@ -203,9 +230,15 @@ def terminal_summary(model: dict[str, Any], pdf: Path, *, color: bool | None = N
         f"  {model['headline']}",
     ]
     if m:
+        checks = model["verification"]
+        m2 = (
+            f"{m['m2_pass_rate']:.1f}% ({m['m2_regressions']} regressions)"
+            if comparable_counts(checks["pre"]["total"], checks["post"]["total"])
+            else "unavailable (final suite missing or differs from baseline)"
+        )
         lines.append(
             f"  M1 recall {m['m1_recall']:.1f}%  precision {m['m1_precision']:.1f}%   "
-            f"M2 {m['m2_pass_rate']:.1f}% ({m['m2_regressions']} regressions)   "
+            f"M2 {m2}   "
             f"M3 {m['m3_tokens']:,} tokens, {m['m3_steps']} steps"
         )
     lines.append(f"  Data egress: {model['llm']['egress_line']}")
