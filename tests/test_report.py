@@ -399,6 +399,29 @@ def test_other_import_lines_are_not_touched() -> None:
     )
 
 
+def test_migration_uses_an_unshadowed_timezone_binding() -> None:
+    migrated = _migrate(
+        "from datetime import datetime, timezone\n\n"
+        "def scoped(timezone):\n    return datetime.utcnow()\n\n"
+        "def ordinary():\n    return datetime.utcnow()\n"
+    )
+
+    assert "from datetime import timezone as _mra_timezone" in migrated
+    assert "return datetime.now(_mra_timezone.utc)" in migrated
+    assert "return datetime.now(timezone.utc)" in migrated
+
+
+def test_migration_does_not_rely_on_a_conditional_timezone_import() -> None:
+    migrated = _migrate(
+        "from datetime import datetime\n"
+        "if False:\n    from datetime import timezone\n"
+        "stamp = datetime.utcnow()\n"
+    )
+
+    assert "from datetime import timezone as _mra_timezone" in migrated
+    assert "stamp = datetime.now(_mra_timezone.utc)" in migrated
+
+
 def test_aliased_import_gets_its_own_timezone_line() -> None:
     """ruff keeps `as` imports on their own line (I001); appending would break that."""
     assert _migrate("from datetime import datetime as DT\nx = DT.utcnow()\n") == (
@@ -411,6 +434,24 @@ def test_utcfromtimestamp_gains_the_timezone_argument() -> None:
     assert (
         _migrate("from datetime import datetime\nx = datetime.utcfromtimestamp(t)\n")
         == "from datetime import datetime, timezone\nx = datetime.fromtimestamp(t, timezone.utc)\n"
+    )
+
+
+@pytest.mark.parametrize("comma", ["", ","])
+def test_utcfromtimestamp_preserves_the_timestamp_comment(comma: str) -> None:
+    source = (
+        "from datetime import datetime\n"
+        "stamp = datetime.utcfromtimestamp(\n"
+        f"    seconds{comma}  # epoch seconds\n"
+        ")\n"
+    )
+
+    assert _migrate(source) == (
+        "from datetime import datetime, timezone\n"
+        "stamp = datetime.fromtimestamp(\n"
+        "    seconds,  # epoch seconds\n"
+        f"    timezone.utc{comma}\n"
+        ")\n"
     )
 
 
@@ -428,6 +469,13 @@ def test_utcfromtimestamp_gains_the_timezone_argument() -> None:
             "import os\n\nfrom pkg import datetime\n\nx = datetime.utcnow()\n",
             (5, 4),
             "import os\nfrom datetime import timezone\n\nfrom pkg import datetime\n",
+        ),
+        (
+            "import os\n\n# Compatibility binding\nfrom pkg import datetime\n\n"
+            "x = datetime.utcnow()\n",
+            (6, 4),
+            "import os\nfrom datetime import timezone\n\n# Compatibility binding\n"
+            "from pkg import datetime\n",
         ),
         # ...and sits above a relative import.
         (

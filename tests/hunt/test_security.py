@@ -90,7 +90,6 @@ def test_symlink_outside_repo_is_not_followed(tmp_path: Path, kind: str) -> None
     assert not copied, f"outside file copied into the run: {copied}"
 
 
-@bug("BUG-15", "find_in_repo/apply_codemod follow a symlinked file and write through it")
 def test_codemod_on_a_symlinked_file_does_not_write_outside(tmp_path: Path) -> None:
     """find_in_repo/apply_codemod are also used directly (locate, reversal, the CLI scan)."""
     task, secret = _task_with_symlink(tmp_path, "file")
