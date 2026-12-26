@@ -16,12 +16,14 @@ class AnthropicProvider(KeyedProvider):
     @property
     def client(self):
         if self._client is None:
-            from anthropic import Anthropic  # lazy: the deterministic path never imports it
+            # Lazy: the deterministic path never imports the SDK.
+            from anthropic import Anthropic, DefaultHttpxClient
 
             self._client = Anthropic(
                 api_key=self.api_key,
                 base_url=self.base_url,
                 timeout=self.timeout_s,
+                http_client=DefaultHttpxClient(**self.http_options),
                 max_retries=0,  # KeyedProvider._with_keys owns retries
             )
         return self._client

@@ -693,7 +693,11 @@ def run_matrix(
         for config in configs:
             if config not in runnable:
                 skipped.extend(
-                    {"config": config.name, "task_id": task, "reason": "requires a live key"}
+                    {
+                        "config": config.name,
+                        "task_id": task,
+                        "reason": "requires a live key, and MRA_PRIVACY unset",
+                    }
                     for task in tasks
                 )
                 continue
@@ -1236,13 +1240,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repeats", type=int, default=DEFAULT_REPEATS)
     parser.add_argument("--tasks", nargs="*", default=list(TASKS))
     parser.add_argument(
-        "--configs", nargs="*", default=None, help="config names to run (default: all)"
+        "--configs",
+        nargs="*",
+        default=None,
+        help="config names to run (default: the published matrix, i.e. all but ablations E and F)",
     )
     parser.add_argument("--stem", default="results", help="write <stem>.json and <stem>.md")
     args = parser.parse_args(argv)
 
     chosen = (
-        CONFIGS
+        tuple(c for c in CONFIGS if not (c.memory or c.rules))
         if args.configs is None
         else tuple(c for c in CONFIGS if c.name in set(args.configs))
     )
@@ -1257,7 +1264,7 @@ def main(argv: list[str] | None = None) -> int:
     failed = sum(1 for r in results["rows"] if r["outcome"] != "success")
     print(
         f"{len(results['rows'])} run(s), {failed} not green "
-        f"({len(results['skipped'])} skipped without a key)"
+        f"({len(results['skipped'])} live rows skipped)"
     )
     print(f"  -> {Path(args.out_dir) / f'{args.stem}.md'}")
     return 0

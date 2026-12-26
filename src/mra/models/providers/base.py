@@ -7,6 +7,8 @@ import time
 from collections.abc import Callable
 from typing import Any, NotRequired, Protocol, TypedDict
 
+from mra.models.privacy import is_local
+
 Message = dict[str, str]  # {"role": "system" | "user" | "assistant", "content": ...}
 
 
@@ -105,6 +107,17 @@ class KeyedProvider:
     @property
     def api_key(self) -> str | None:
         return os.getenv(self.api_key_env) if self.api_key_env else None
+
+    @property
+    def http_options(self) -> dict[str, Any]:
+        """A local endpoint is called directly: no environment proxy, no redirect (BUG-22)."""
+        options: dict[str, Any] = {"timeout": self.timeout_s}
+        if is_local(self.base_url):
+            # The Anthropic SDK maps the proxy variables itself, whatever trust_env says;
+            # only mounts given by the caller override that map.
+            direct = dict.fromkeys(("all://", "http://", "https://"))
+            options |= {"trust_env": False, "follow_redirects": False, "mounts": direct}
+        return options
 
     @property
     def available(self) -> bool:

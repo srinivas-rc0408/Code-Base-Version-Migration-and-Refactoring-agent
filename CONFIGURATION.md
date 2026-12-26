@@ -127,7 +127,13 @@ The router enforces these before any byte reaches a provider (`src/mra/models/pr
   applies to fallbacks too: in `["ollama", "deepseek-pro"]`, an Ollama failure
   raises `PrivacyError` rather than sending the prompt to DeepSeek. The check is
   on the configured URL text, not on DNS, so a hostname is always treated as
-  remote. An unrecognised `MRA_PRIVACY` value is an error, not "off".
+  remote. An unrecognised `MRA_PRIVACY` value is an error, not "off". Keys in
+  `.env` make no difference: the benchmark skips its live rows and `--live`
+  refuses to start.
+- **Local providers are called directly**, in every mode: `HTTP_PROXY`,
+  `HTTPS_PROXY` and `ALL_PROXY` are ignored and redirects are not followed, so a
+  prompt for a local model cannot leave by another route. Remote providers still
+  use the proxy variables.
 - **Secret redaction** — for remote providers (by default), strings shaped like
   API keys and tokens (`sk-…`, AWS `AKIA…`, GitHub `ghp_…`/`github_pat_…`, Slack
   `xox…-`, Google `AIza…`, JWTs, PEM private keys, and `*key|secret|token|password

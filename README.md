@@ -17,7 +17,7 @@ cd Code-Base-Version-Migration-and-Refactoring-agent
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e '.[dev]'
 #   or: python3.12 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 docker build -f Dockerfile.sandbox -t mra-sandbox:py312 .   # one time
-env -u NVIDIA_API_KEY MRA_PRIVACY=local-only .venv/bin/mra run \
+MRA_PRIVACY=local-only .venv/bin/mra run \
     --task-dir corpus/tierA/task04_multimodule --runs-dir /tmp/mra-demo
 ```
 
@@ -242,7 +242,8 @@ chain of providers from `mra.toml`, falling back only when the primary errors or
 times out. A local model works through its OpenAI-compatible endpoint, e.g.
 Ollama at `http://localhost:11434/v1` with no key. `MRA_PRIVACY=local-only`
 refuses every non-local host — including as a fallback — before any network
-I/O; remote calls have secret-shaped strings redacted from the code context, and
+I/O, whatever keys `.env` holds, and calls a local model directly, never through a
+proxy variable or a redirect; remote calls have secret-shaped strings redacted from the code context, and
 `Router.egress` counts calls and bytes sent per remote host. Details:
 [CONFIGURATION.md §3–§5](CONFIGURATION.md).
 
@@ -268,7 +269,7 @@ Three metrics, defined formally in [`docs/05_DATA_EVALUATION_PROTOCOL.md`](docs/
 | [PRD](docs/PRD.md) | One-page problem/scope/success framing |
 | [Project, Explained Simply](docs/Project_Explained_Simply.pdf) | Plain-English walkthrough of the whole system, glossary included (14 pp, PDF) |
 | [Paper draft v1](docs/paper/paper.md) | The write-up of the P5 results; §1 and §3–§9 written, Abstract/§2/§10/References stubbed |
-| [Bug log](BUGS.md) | Every bug found by the bug hunt, its root cause and its fix |
+| [Bug log](BUGS.md) | Every known bug, its root cause and its fix (22 found, 22 fixed) |
 | [Changelog](CHANGELOG.md) | What changed in each release |
 | [CLAUDE.md](CLAUDE.md) | Conventions & guardrails for AI coding assistants |
 
@@ -291,14 +292,11 @@ The whole matrix runs offline — the deterministic corrector stands in for the 
 every number below is reproducible without an API key:
 
 ```bash
-# 5 tasks x 11 offline configs x 3 repeats = 165 runs. The configs are named because a bare
-# `python -m mra.benchmark` also runs ablations E and F, and the live rows if .env holds a key.
-python -m mra.benchmark --configs \
-    baseline no-recovery order-alphabetical \
-    order-fr3-violating order-alphabetical-b1 order-fr3-violating-b1 \
-    order-dependency-b1-norecovery order-alphabetical-b1-norecovery order-fr3-violating-b1-norecovery \
-    batch-1 batch-5
+MRA_PRIVACY=local-only python -m mra.benchmark   # 5 tasks x 11 configs x 3 repeats = 165 runs, ~5 min
 ```
+
+`local-only` always wins over a key in `.env`: the 10 live rows are skipped and no remote
+model is called. Ablations E and F need `--configs` and their own `--out-dir`.
 
 - **With the recovery loop:** 5/5 tasks green, M1 = 100 %, M2 = 100 %, 0 regressions.
 - **Without it:** 3/5 tasks give up (M1 recall 33–67 %, 1–3 regressions each) — the loop
