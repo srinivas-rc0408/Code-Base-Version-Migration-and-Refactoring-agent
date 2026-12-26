@@ -1,6 +1,6 @@
 # Failure analysis
 
-Generated 2026-12-26T06:24:37.406220+00:00. Every run that gave up or finished with M2 < 100 is listed with its failure class (docs/04 §2.5), its normalized signature, and why the loop did not recover it.
+Generated 2026-12-26T10:07:06.370738+00:00. Every run that gave up or finished with M2 < 100 is listed with its failure class (docs/04 §2.5), its normalized signature, and why the loop did not recover it.
 
 42 of 165 runs failed.
 

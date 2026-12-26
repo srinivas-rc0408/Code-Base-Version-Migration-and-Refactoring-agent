@@ -1,6 +1,6 @@
 {
   "schema": "mra:benchmark_results/1",
-  "generated_at": "2026-12-26T06:26:56.906417+00:00",
+  "generated_at": "2026-12-26T10:09:31.113384+00:00",
   "out_dir": "runs/benchmark/ablation-e",
   "repeats": 3,
   "tasks": [
@@ -64,7 +64,7 @@
       "ablation": "E",
       "task_id": "task01_datetime",
       "repeat": 0,
-      "run_id": "memory-off-task01_datetime-r0-06dbbf",
+      "run_id": "memory-off-task01_datetime-r0-d402a7",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -80,7 +80,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 0.78,
+      "wall_clock_s": 0.83,
       "batches": [
         [
           "src/pkg/core.py"
@@ -101,7 +101,7 @@
       "ablation": "E",
       "task_id": "task01_datetime",
       "repeat": 1,
-      "run_id": "memory-off-task01_datetime-r1-4760c0",
+      "run_id": "memory-off-task01_datetime-r1-ac8ffc",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -117,7 +117,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 0.76,
+      "wall_clock_s": 0.8,
       "batches": [
         [
           "src/pkg/core.py"
@@ -138,7 +138,7 @@
       "ablation": "E",
       "task_id": "task01_datetime",
       "repeat": 2,
-      "run_id": "memory-off-task01_datetime-r2-91dd5f",
+      "run_id": "memory-off-task01_datetime-r2-1105cb",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -154,7 +154,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 0.82,
+      "wall_clock_s": 0.79,
       "batches": [
         [
           "src/pkg/core.py"
@@ -175,217 +175,12 @@
       "ablation": "E",
       "task_id": "task02_datetime_aliased",
       "repeat": 0,
-      "run_id": "memory-off-task02_datetime_aliased-r0-27f122",
+      "run_id": "memory-off-task02_datetime_aliased-r0-569f10",
       "outcome": "gave_up",
       "m1_recall": 50.0,
       "m1_precision": 100.0,
       "m1_f1": 66.66666666666667,
       "m2_pass_rate": 80.0,
-      "m2_regressions": 1,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 3,
-      "wall_clock_s": 1.98,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py"
-      ],
-      "fix_attempts": {
-        "7769f4e867263e8d": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
-          "signature": "7769f4e867263e8d",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 1/2",
-      "rules_fired": 0,
-      "memory_hints": 0,
-      "hint_chars": 0
-    },
-    {
-      "config": "memory-off",
-      "ablation": "E",
-      "task_id": "task02_datetime_aliased",
-      "repeat": 1,
-      "run_id": "memory-off-task02_datetime_aliased-r1-e1dbf1",
-      "outcome": "gave_up",
-      "m1_recall": 50.0,
-      "m1_precision": 100.0,
-      "m1_f1": 66.66666666666667,
-      "m2_pass_rate": 80.0,
-      "m2_regressions": 1,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 3,
-      "wall_clock_s": 1.97,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py"
-      ],
-      "fix_attempts": {
-        "7769f4e867263e8d": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
-          "signature": "7769f4e867263e8d",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 1/2",
-      "rules_fired": 0,
-      "memory_hints": 0,
-      "hint_chars": 0
-    },
-    {
-      "config": "memory-off",
-      "ablation": "E",
-      "task_id": "task02_datetime_aliased",
-      "repeat": 2,
-      "run_id": "memory-off-task02_datetime_aliased-r2-784925",
-      "outcome": "gave_up",
-      "m1_recall": 50.0,
-      "m1_precision": 100.0,
-      "m1_f1": 66.66666666666667,
-      "m2_pass_rate": 80.0,
-      "m2_regressions": 1,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 3,
-      "wall_clock_s": 1.99,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py"
-      ],
-      "fix_attempts": {
-        "7769f4e867263e8d": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
-          "signature": "7769f4e867263e8d",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 1/2",
-      "rules_fired": 0,
-      "memory_hints": 0,
-      "hint_chars": 0
-    },
-    {
-      "config": "memory-off",
-      "ablation": "E",
-      "task_id": "task03_half_migration",
-      "repeat": 0,
-      "run_id": "memory-off-task03_half_migration-r0-f7d530",
-      "outcome": "gave_up",
-      "m1_recall": 33.333333333333336,
-      "m1_precision": 100.0,
-      "m1_f1": 50.0,
-      "m2_pass_rate": 85.71428571428571,
-      "m2_regressions": 1,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 3,
-      "wall_clock_s": 2.08,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ],
-        [
-          "src/pkg/audit.py",
-          "src/pkg/report.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py"
-      ],
-      "fix_attempts": {
-        "7769f4e867263e8d": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
-          "signature": "7769f4e867263e8d",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 1/2",
-      "rules_fired": 0,
-      "memory_hints": 0,
-      "hint_chars": 0
-    },
-    {
-      "config": "memory-off",
-      "ablation": "E",
-      "task_id": "task03_half_migration",
-      "repeat": 1,
-      "run_id": "memory-off-task03_half_migration-r1-cb57c9",
-      "outcome": "gave_up",
-      "m1_recall": 33.333333333333336,
-      "m1_precision": 100.0,
-      "m1_f1": 50.0,
-      "m2_pass_rate": 85.71428571428571,
       "m2_regressions": 1,
       "m3_tokens": 0,
       "pro_in": 0,
@@ -402,7 +197,108 @@
           "src/pkg/core.py"
         ],
         [
-          "src/pkg/audit.py",
+          "src/pkg/report.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py"
+      ],
+      "fix_attempts": {
+        "7769f4e867263e8d": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
+          "signature": "7769f4e867263e8d",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
+      "memory_hints": 0,
+      "hint_chars": 0
+    },
+    {
+      "config": "memory-off",
+      "ablation": "E",
+      "task_id": "task02_datetime_aliased",
+      "repeat": 1,
+      "run_id": "memory-off-task02_datetime_aliased-r1-e4a3e5",
+      "outcome": "gave_up",
+      "m1_recall": 50.0,
+      "m1_precision": 100.0,
+      "m1_f1": 66.66666666666667,
+      "m2_pass_rate": 80.0,
+      "m2_regressions": 1,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 3,
+      "wall_clock_s": 2.02,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py"
+      ],
+      "fix_attempts": {
+        "7769f4e867263e8d": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
+          "signature": "7769f4e867263e8d",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
+      "memory_hints": 0,
+      "hint_chars": 0
+    },
+    {
+      "config": "memory-off",
+      "ablation": "E",
+      "task_id": "task02_datetime_aliased",
+      "repeat": 2,
+      "run_id": "memory-off-task02_datetime_aliased-r2-845bbd",
+      "outcome": "gave_up",
+      "m1_recall": 50.0,
+      "m1_precision": 100.0,
+      "m1_f1": 66.66666666666667,
+      "m2_pass_rate": 80.0,
+      "m2_regressions": 1,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 3,
+      "wall_clock_s": 2.03,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ],
+        [
           "src/pkg/report.py"
         ]
       ],
@@ -431,8 +327,8 @@
       "config": "memory-off",
       "ablation": "E",
       "task_id": "task03_half_migration",
-      "repeat": 2,
-      "run_id": "memory-off-task03_half_migration-r2-e61851",
+      "repeat": 0,
+      "run_id": "memory-off-task03_half_migration-r0-5cbb16",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -448,7 +344,111 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 2.08,
+      "wall_clock_s": 2.13,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ],
+        [
+          "src/pkg/audit.py",
+          "src/pkg/report.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py"
+      ],
+      "fix_attempts": {
+        "7769f4e867263e8d": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
+          "signature": "7769f4e867263e8d",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
+      "memory_hints": 0,
+      "hint_chars": 0
+    },
+    {
+      "config": "memory-off",
+      "ablation": "E",
+      "task_id": "task03_half_migration",
+      "repeat": 1,
+      "run_id": "memory-off-task03_half_migration-r1-6e6cd7",
+      "outcome": "gave_up",
+      "m1_recall": 33.333333333333336,
+      "m1_precision": 100.0,
+      "m1_f1": 50.0,
+      "m2_pass_rate": 85.71428571428571,
+      "m2_regressions": 1,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 3,
+      "wall_clock_s": 2.14,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ],
+        [
+          "src/pkg/audit.py",
+          "src/pkg/report.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py"
+      ],
+      "fix_attempts": {
+        "7769f4e867263e8d": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
+          "signature": "7769f4e867263e8d",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
+      "memory_hints": 0,
+      "hint_chars": 0
+    },
+    {
+      "config": "memory-off",
+      "ablation": "E",
+      "task_id": "task03_half_migration",
+      "repeat": 2,
+      "run_id": "memory-off-task03_half_migration-r2-92d04b",
+      "outcome": "gave_up",
+      "m1_recall": 33.333333333333336,
+      "m1_precision": 100.0,
+      "m1_f1": 50.0,
+      "m2_pass_rate": 85.71428571428571,
+      "m2_regressions": 1,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 3,
+      "wall_clock_s": 2.13,
       "batches": [
         [
           "src/pkg/core.py"
@@ -484,7 +484,7 @@
       "ablation": "E",
       "task_id": "task04_multimodule",
       "repeat": 0,
-      "run_id": "memory-off-task04_multimodule-r0-8c14cf",
+      "run_id": "memory-off-task04_multimodule-r0-f4a2ea",
       "outcome": "gave_up",
       "m1_recall": 66.66666666666667,
       "m1_precision": 100.0,
@@ -500,7 +500,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 9,
-      "wall_clock_s": 6.45,
+      "wall_clock_s": 6.64,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -566,7 +566,7 @@
       "ablation": "E",
       "task_id": "task04_multimodule",
       "repeat": 1,
-      "run_id": "memory-off-task04_multimodule-r1-8d7bde",
+      "run_id": "memory-off-task04_multimodule-r1-417479",
       "outcome": "gave_up",
       "m1_recall": 66.66666666666667,
       "m1_precision": 100.0,
@@ -582,7 +582,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 9,
-      "wall_clock_s": 6.5,
+      "wall_clock_s": 6.66,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -648,7 +648,7 @@
       "ablation": "E",
       "task_id": "task04_multimodule",
       "repeat": 2,
-      "run_id": "memory-off-task04_multimodule-r2-af5cde",
+      "run_id": "memory-off-task04_multimodule-r2-8b38c0",
       "outcome": "gave_up",
       "m1_recall": 66.66666666666667,
       "m1_precision": 100.0,
@@ -664,7 +664,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 9,
-      "wall_clock_s": 6.44,
+      "wall_clock_s": 6.58,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -730,7 +730,7 @@
       "ablation": "E",
       "task_id": "task05_signature_break",
       "repeat": 0,
-      "run_id": "memory-off-task05_signature_break-r0-baa202",
+      "run_id": "memory-off-task05_signature_break-r0-eba7fc",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -746,7 +746,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 2.24,
+      "wall_clock_s": 2.25,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -783,7 +783,7 @@
       "ablation": "E",
       "task_id": "task05_signature_break",
       "repeat": 1,
-      "run_id": "memory-off-task05_signature_break-r1-b62676",
+      "run_id": "memory-off-task05_signature_break-r1-d417c3",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -799,7 +799,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 2.21,
+      "wall_clock_s": 2.26,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -836,7 +836,7 @@
       "ablation": "E",
       "task_id": "task05_signature_break",
       "repeat": 2,
-      "run_id": "memory-off-task05_signature_break-r2-5b1d72",
+      "run_id": "memory-off-task05_signature_break-r2-93dfe5",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -852,7 +852,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 2.22,
+      "wall_clock_s": 2.3,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -889,7 +889,7 @@
       "ablation": "E",
       "task_id": "task01_datetime",
       "repeat": 0,
-      "run_id": "memory-warm-task01_datetime-r0-1bba2e",
+      "run_id": "memory-warm-task01_datetime-r0-edc071",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -905,7 +905,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 0.77,
+      "wall_clock_s": 0.79,
       "batches": [
         [
           "src/pkg/core.py"
@@ -926,7 +926,7 @@
       "ablation": "E",
       "task_id": "task01_datetime",
       "repeat": 1,
-      "run_id": "memory-warm-task01_datetime-r1-1d90d2",
+      "run_id": "memory-warm-task01_datetime-r1-7a337c",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -942,7 +942,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 0.75,
+      "wall_clock_s": 0.8,
       "batches": [
         [
           "src/pkg/core.py"
@@ -963,7 +963,7 @@
       "ablation": "E",
       "task_id": "task01_datetime",
       "repeat": 2,
-      "run_id": "memory-warm-task01_datetime-r2-a76e80",
+      "run_id": "memory-warm-task01_datetime-r2-3a6f0d",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -979,7 +979,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 0.77,
+      "wall_clock_s": 0.79,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1000,7 +1000,7 @@
       "ablation": "E",
       "task_id": "task02_datetime_aliased",
       "repeat": 0,
-      "run_id": "memory-warm-task02_datetime_aliased-r0-c0dd4d",
+      "run_id": "memory-warm-task02_datetime_aliased-r0-009863",
       "outcome": "gave_up",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1016,7 +1016,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 4,
-      "wall_clock_s": 2.4,
+      "wall_clock_s": 2.45,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1053,60 +1053,7 @@
       "ablation": "E",
       "task_id": "task02_datetime_aliased",
       "repeat": 1,
-      "run_id": "memory-warm-task02_datetime_aliased-r1-ba79f7",
-      "outcome": "gave_up",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 80.0,
-      "m2_regressions": 1,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 13,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 4,
-      "wall_clock_s": 2.43,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py",
-        "src/pkg/report.py"
-      ],
-      "fix_attempts": {
-        "7769f4e867263e8d": 1,
-        "49513b9bbc38ad0b": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
-          "signature": "49513b9bbc38ad0b",
-          "exc_type": "NameError",
-          "message": "NameError: name 'timezone' is not defined",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 1/2",
-      "rules_fired": 0,
-      "memory_hints": 1,
-      "hint_chars": 285
-    },
-    {
-      "config": "memory-warm",
-      "ablation": "E",
-      "task_id": "task02_datetime_aliased",
-      "repeat": 2,
-      "run_id": "memory-warm-task02_datetime_aliased-r2-ff9e53",
+      "run_id": "memory-warm-task02_datetime_aliased-r1-3615eb",
       "outcome": "gave_up",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1157,9 +1104,62 @@
     {
       "config": "memory-warm",
       "ablation": "E",
+      "task_id": "task02_datetime_aliased",
+      "repeat": 2,
+      "run_id": "memory-warm-task02_datetime_aliased-r2-911200",
+      "outcome": "gave_up",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 80.0,
+      "m2_regressions": 1,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 13,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 4,
+      "wall_clock_s": 2.73,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py",
+        "src/pkg/report.py"
+      ],
+      "fix_attempts": {
+        "7769f4e867263e8d": 1,
+        "49513b9bbc38ad0b": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
+          "signature": "49513b9bbc38ad0b",
+          "exc_type": "NameError",
+          "message": "NameError: name 'timezone' is not defined",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
+      "memory_hints": 1,
+      "hint_chars": 285
+    },
+    {
+      "config": "memory-warm",
+      "ablation": "E",
       "task_id": "task03_half_migration",
       "repeat": 0,
-      "run_id": "memory-warm-task03_half_migration-r0-dcff94",
+      "run_id": "memory-warm-task03_half_migration-r0-33a12b",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1175,7 +1175,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 1,
-      "wall_clock_s": 1.69,
+      "wall_clock_s": 1.76,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1204,7 +1204,7 @@
       "ablation": "E",
       "task_id": "task03_half_migration",
       "repeat": 1,
-      "run_id": "memory-warm-task03_half_migration-r1-d25c29",
+      "run_id": "memory-warm-task03_half_migration-r1-cd710e",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1220,7 +1220,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 1,
-      "wall_clock_s": 1.65,
+      "wall_clock_s": 1.7,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1249,7 +1249,7 @@
       "ablation": "E",
       "task_id": "task03_half_migration",
       "repeat": 2,
-      "run_id": "memory-warm-task03_half_migration-r2-5bbb98",
+      "run_id": "memory-warm-task03_half_migration-r2-9396b3",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1265,7 +1265,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 1,
-      "wall_clock_s": 1.66,
+      "wall_clock_s": 1.74,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1294,7 +1294,7 @@
       "ablation": "E",
       "task_id": "task04_multimodule",
       "repeat": 0,
-      "run_id": "memory-warm-task04_multimodule-r0-5305f6",
+      "run_id": "memory-warm-task04_multimodule-r0-c1c3a3",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1310,7 +1310,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 2,
-      "wall_clock_s": 3.72,
+      "wall_clock_s": 4.02,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -1351,7 +1351,7 @@
       "ablation": "E",
       "task_id": "task04_multimodule",
       "repeat": 1,
-      "run_id": "memory-warm-task04_multimodule-r1-46032c",
+      "run_id": "memory-warm-task04_multimodule-r1-b6f7f5",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1367,7 +1367,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 2,
-      "wall_clock_s": 3.64,
+      "wall_clock_s": 4.03,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -1408,7 +1408,7 @@
       "ablation": "E",
       "task_id": "task04_multimodule",
       "repeat": 2,
-      "run_id": "memory-warm-task04_multimodule-r2-b9ddf5",
+      "run_id": "memory-warm-task04_multimodule-r2-379f36",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1424,7 +1424,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 2,
-      "wall_clock_s": 3.98,
+      "wall_clock_s": 4.02,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -1465,7 +1465,7 @@
       "ablation": "E",
       "task_id": "task05_signature_break",
       "repeat": 0,
-      "run_id": "memory-warm-task05_signature_break-r0-cad00b",
+      "run_id": "memory-warm-task05_signature_break-r0-be7cfe",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1481,7 +1481,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 2.23,
+      "wall_clock_s": 2.39,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -1518,7 +1518,7 @@
       "ablation": "E",
       "task_id": "task05_signature_break",
       "repeat": 1,
-      "run_id": "memory-warm-task05_signature_break-r1-d1191c",
+      "run_id": "memory-warm-task05_signature_break-r1-fa897c",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1534,7 +1534,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 2.23,
+      "wall_clock_s": 2.33,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -1571,7 +1571,7 @@
       "ablation": "E",
       "task_id": "task05_signature_break",
       "repeat": 2,
-      "run_id": "memory-warm-task05_signature_break-r2-a4f5fa",
+      "run_id": "memory-warm-task05_signature_break-r2-8b59a5",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1587,7 +1587,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 2.21,
+      "wall_clock_s": 2.35,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -1700,8 +1700,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 0.7866666666666666,
-      "wall_clock_s_spread": 0.05999999999999994
+      "wall_clock_s_mean": 0.8066666666666666,
+      "wall_clock_s_spread": 0.039999999999999925
     },
     {
       "config": "memory-off",
@@ -1730,8 +1730,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 1.9799999999999998,
-      "wall_clock_s_spread": 0.020000000000000018
+      "wall_clock_s_mean": 2.033333333333333,
+      "wall_clock_s_spread": 0.029999999999999805
     },
     {
       "config": "memory-off",
@@ -1760,8 +1760,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 2.07,
-      "wall_clock_s_spread": 0.03000000000000025
+      "wall_clock_s_mean": 2.1333333333333333,
+      "wall_clock_s_spread": 0.010000000000000231
     },
     {
       "config": "memory-off",
@@ -1790,8 +1790,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 6.463333333333334,
-      "wall_clock_s_spread": 0.05999999999999961
+      "wall_clock_s_mean": 6.626666666666666,
+      "wall_clock_s_spread": 0.08000000000000007
     },
     {
       "config": "memory-off",
@@ -1820,8 +1820,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 2.223333333333333,
-      "wall_clock_s_spread": 0.03000000000000025
+      "wall_clock_s_mean": 2.27,
+      "wall_clock_s_spread": 0.04999999999999982
     },
     {
       "config": "memory-warm",
@@ -1850,8 +1850,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 0.7633333333333333,
-      "wall_clock_s_spread": 0.020000000000000018
+      "wall_clock_s_mean": 0.7933333333333333,
+      "wall_clock_s_spread": 0.010000000000000009
     },
     {
       "config": "memory-warm",
@@ -1880,8 +1880,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 2.42,
-      "wall_clock_s_spread": 0.03000000000000025
+      "wall_clock_s_mean": 2.5366666666666666,
+      "wall_clock_s_spread": 0.2999999999999998
     },
     {
       "config": "memory-warm",
@@ -1910,8 +1910,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 1.6666666666666667,
-      "wall_clock_s_spread": 0.040000000000000036
+      "wall_clock_s_mean": 1.7333333333333334,
+      "wall_clock_s_spread": 0.06000000000000005
     },
     {
       "config": "memory-warm",
@@ -1940,8 +1940,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 3.78,
-      "wall_clock_s_spread": 0.33999999999999986
+      "wall_clock_s_mean": 4.023333333333333,
+      "wall_clock_s_spread": 0.010000000000000675
     },
     {
       "config": "memory-warm",
@@ -1970,8 +1970,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 2.223333333333333,
-      "wall_clock_s_spread": 0.020000000000000018
+      "wall_clock_s_mean": 2.356666666666667,
+      "wall_clock_s_spread": 0.06000000000000005
     }
   ],
   "experience_warmup": {
