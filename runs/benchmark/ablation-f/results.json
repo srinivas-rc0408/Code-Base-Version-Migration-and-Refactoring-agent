@@ -1,6 +1,6 @@
 {
   "schema": "mra:benchmark_results/1",
-  "generated_at": "2026-10-04T02:58:53.075506+00:00",
+  "generated_at": "2026-12-26T05:24:11.679604+00:00",
   "out_dir": "runs/benchmark/ablation-f",
   "repeats": 3,
   "tasks": [
@@ -57,13 +57,14 @@
     }
   ],
   "live_llm_available": false,
+  "live_model": null,
   "rows": [
     {
       "config": "rules-off",
       "ablation": "F",
       "task_id": "task01_datetime",
       "repeat": 0,
-      "run_id": "rules-off-task01_datetime-r0-f00d79",
+      "run_id": "rules-off-task01_datetime-r0-6d228e",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -79,7 +80,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 1.53,
+      "wall_clock_s": 0.78,
       "batches": [
         [
           "src/pkg/core.py"
@@ -98,7 +99,7 @@
       "ablation": "F",
       "task_id": "task01_datetime",
       "repeat": 1,
-      "run_id": "rules-off-task01_datetime-r1-485ac4",
+      "run_id": "rules-off-task01_datetime-r1-4855eb",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -114,7 +115,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 1.54,
+      "wall_clock_s": 0.81,
       "batches": [
         [
           "src/pkg/core.py"
@@ -133,7 +134,7 @@
       "ablation": "F",
       "task_id": "task01_datetime",
       "repeat": 2,
-      "run_id": "rules-off-task01_datetime-r2-0a2472",
+      "run_id": "rules-off-task01_datetime-r2-c7e26a",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -149,7 +150,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 1.49,
+      "wall_clock_s": 0.83,
       "batches": [
         [
           "src/pkg/core.py"
@@ -168,7 +169,7 @@
       "ablation": "F",
       "task_id": "task02_datetime_aliased",
       "repeat": 0,
-      "run_id": "rules-off-task02_datetime_aliased-r0-8ca109",
+      "run_id": "rules-off-task02_datetime_aliased-r0-5b40c4",
       "outcome": "gave_up",
       "m1_recall": 50.0,
       "m1_precision": 100.0,
@@ -184,7 +185,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 3.66,
+      "wall_clock_s": 1.88,
       "batches": [
         [
           "src/pkg/core.py"
@@ -217,7 +218,7 @@
       "ablation": "F",
       "task_id": "task02_datetime_aliased",
       "repeat": 1,
-      "run_id": "rules-off-task02_datetime_aliased-r1-026c46",
+      "run_id": "rules-off-task02_datetime_aliased-r1-ce6c8e",
       "outcome": "gave_up",
       "m1_recall": 50.0,
       "m1_precision": 100.0,
@@ -233,7 +234,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 3.8,
+      "wall_clock_s": 1.87,
       "batches": [
         [
           "src/pkg/core.py"
@@ -266,7 +267,7 @@
       "ablation": "F",
       "task_id": "task02_datetime_aliased",
       "repeat": 2,
-      "run_id": "rules-off-task02_datetime_aliased-r2-67e3e6",
+      "run_id": "rules-off-task02_datetime_aliased-r2-58177e",
       "outcome": "gave_up",
       "m1_recall": 50.0,
       "m1_precision": 100.0,
@@ -282,7 +283,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 3.58,
+      "wall_clock_s": 2.43,
       "batches": [
         [
           "src/pkg/core.py"
@@ -315,7 +316,7 @@
       "ablation": "F",
       "task_id": "task03_half_migration",
       "repeat": 0,
-      "run_id": "rules-off-task03_half_migration-r0-c6fadb",
+      "run_id": "rules-off-task03_half_migration-r0-f828f3",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -331,7 +332,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 3.62,
+      "wall_clock_s": 1.98,
       "batches": [
         [
           "src/pkg/core.py"
@@ -365,7 +366,7 @@
       "ablation": "F",
       "task_id": "task03_half_migration",
       "repeat": 1,
-      "run_id": "rules-off-task03_half_migration-r1-444660",
+      "run_id": "rules-off-task03_half_migration-r1-0d0a89",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -381,7 +382,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 3.46,
+      "wall_clock_s": 1.9,
       "batches": [
         [
           "src/pkg/core.py"
@@ -415,7 +416,7 @@
       "ablation": "F",
       "task_id": "task03_half_migration",
       "repeat": 2,
-      "run_id": "rules-off-task03_half_migration-r2-9fc8d9",
+      "run_id": "rules-off-task03_half_migration-r2-7ea959",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -431,7 +432,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 3.84,
+      "wall_clock_s": 2.13,
       "batches": [
         [
           "src/pkg/core.py"
@@ -465,7 +466,7 @@
       "ablation": "F",
       "task_id": "task04_multimodule",
       "repeat": 0,
-      "run_id": "rules-off-task04_multimodule-r0-135e9b",
+      "run_id": "rules-off-task04_multimodule-r0-731097",
       "outcome": "gave_up",
       "m1_recall": 66.66666666666667,
       "m1_precision": 100.0,
@@ -481,7 +482,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 9,
-      "wall_clock_s": 9.77,
+      "wall_clock_s": 5.25,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -545,7 +546,7 @@
       "ablation": "F",
       "task_id": "task04_multimodule",
       "repeat": 1,
-      "run_id": "rules-off-task04_multimodule-r1-06f184",
+      "run_id": "rules-off-task04_multimodule-r1-391856",
       "outcome": "gave_up",
       "m1_recall": 66.66666666666667,
       "m1_precision": 100.0,
@@ -561,7 +562,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 9,
-      "wall_clock_s": 10.36,
+      "wall_clock_s": 5.69,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -625,7 +626,7 @@
       "ablation": "F",
       "task_id": "task04_multimodule",
       "repeat": 2,
-      "run_id": "rules-off-task04_multimodule-r2-49280b",
+      "run_id": "rules-off-task04_multimodule-r2-887507",
       "outcome": "gave_up",
       "m1_recall": 66.66666666666667,
       "m1_precision": 100.0,
@@ -641,7 +642,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 9,
-      "wall_clock_s": 10.28,
+      "wall_clock_s": 5.4,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -705,7 +706,7 @@
       "ablation": "F",
       "task_id": "task05_signature_break",
       "repeat": 0,
-      "run_id": "rules-off-task05_signature_break-r0-304e59",
+      "run_id": "rules-off-task05_signature_break-r0-370512",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -721,7 +722,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 4.07,
+      "wall_clock_s": 2.2,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -756,7 +757,7 @@
       "ablation": "F",
       "task_id": "task05_signature_break",
       "repeat": 1,
-      "run_id": "rules-off-task05_signature_break-r1-4db725",
+      "run_id": "rules-off-task05_signature_break-r1-597fd4",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -772,7 +773,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 3.97,
+      "wall_clock_s": 2.27,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -807,7 +808,7 @@
       "ablation": "F",
       "task_id": "task05_signature_break",
       "repeat": 2,
-      "run_id": "rules-off-task05_signature_break-r2-188a19",
+      "run_id": "rules-off-task05_signature_break-r2-dbd159",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -823,7 +824,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 4.0,
+      "wall_clock_s": 2.2,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -858,7 +859,7 @@
       "ablation": "F",
       "task_id": "task01_datetime",
       "repeat": 0,
-      "run_id": "rules-on-task01_datetime-r0-d30f28",
+      "run_id": "rules-on-task01_datetime-r0-36639b",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -874,7 +875,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 1.56,
+      "wall_clock_s": 0.77,
       "batches": [
         [
           "src/pkg/core.py"
@@ -893,7 +894,7 @@
       "ablation": "F",
       "task_id": "task01_datetime",
       "repeat": 1,
-      "run_id": "rules-on-task01_datetime-r1-0358d1",
+      "run_id": "rules-on-task01_datetime-r1-390355",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -909,7 +910,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 1.47,
+      "wall_clock_s": 0.77,
       "batches": [
         [
           "src/pkg/core.py"
@@ -928,7 +929,7 @@
       "ablation": "F",
       "task_id": "task01_datetime",
       "repeat": 2,
-      "run_id": "rules-on-task01_datetime-r2-4edbe7",
+      "run_id": "rules-on-task01_datetime-r2-d78288",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -944,7 +945,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 1.45,
+      "wall_clock_s": 0.8,
       "batches": [
         [
           "src/pkg/core.py"
@@ -963,7 +964,7 @@
       "ablation": "F",
       "task_id": "task02_datetime_aliased",
       "repeat": 0,
-      "run_id": "rules-on-task02_datetime_aliased-r0-dc5371",
+      "run_id": "rules-on-task02_datetime_aliased-r0-e79786",
       "outcome": "gave_up",
       "m1_recall": 50.0,
       "m1_precision": 100.0,
@@ -979,7 +980,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 3.7,
+      "wall_clock_s": 1.88,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1012,7 +1013,7 @@
       "ablation": "F",
       "task_id": "task02_datetime_aliased",
       "repeat": 1,
-      "run_id": "rules-on-task02_datetime_aliased-r1-8d3b96",
+      "run_id": "rules-on-task02_datetime_aliased-r1-07c003",
       "outcome": "gave_up",
       "m1_recall": 50.0,
       "m1_precision": 100.0,
@@ -1028,7 +1029,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 3.89,
+      "wall_clock_s": 1.85,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1061,7 +1062,7 @@
       "ablation": "F",
       "task_id": "task02_datetime_aliased",
       "repeat": 2,
-      "run_id": "rules-on-task02_datetime_aliased-r2-d1ceba",
+      "run_id": "rules-on-task02_datetime_aliased-r2-a95034",
       "outcome": "gave_up",
       "m1_recall": 50.0,
       "m1_precision": 100.0,
@@ -1077,7 +1078,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 3.65,
+      "wall_clock_s": 1.86,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1110,7 +1111,7 @@
       "ablation": "F",
       "task_id": "task03_half_migration",
       "repeat": 0,
-      "run_id": "rules-on-task03_half_migration-r0-cc5bf3",
+      "run_id": "rules-on-task03_half_migration-r0-adf106",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -1126,7 +1127,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 3.83,
+      "wall_clock_s": 1.9,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1160,7 +1161,7 @@
       "ablation": "F",
       "task_id": "task03_half_migration",
       "repeat": 1,
-      "run_id": "rules-on-task03_half_migration-r1-84ff98",
+      "run_id": "rules-on-task03_half_migration-r1-ac26a2",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -1176,7 +1177,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 3.88,
+      "wall_clock_s": 1.92,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1210,7 +1211,7 @@
       "ablation": "F",
       "task_id": "task03_half_migration",
       "repeat": 2,
-      "run_id": "rules-on-task03_half_migration-r2-3a3293",
+      "run_id": "rules-on-task03_half_migration-r2-0c1463",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -1226,7 +1227,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 3.71,
+      "wall_clock_s": 1.94,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1260,7 +1261,7 @@
       "ablation": "F",
       "task_id": "task04_multimodule",
       "repeat": 0,
-      "run_id": "rules-on-task04_multimodule-r0-fad86d",
+      "run_id": "rules-on-task04_multimodule-r0-59e31f",
       "outcome": "gave_up",
       "m1_recall": 66.66666666666667,
       "m1_precision": 100.0,
@@ -1276,7 +1277,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 9,
-      "wall_clock_s": 10.17,
+      "wall_clock_s": 5.48,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -1340,7 +1341,7 @@
       "ablation": "F",
       "task_id": "task04_multimodule",
       "repeat": 1,
-      "run_id": "rules-on-task04_multimodule-r1-c83b10",
+      "run_id": "rules-on-task04_multimodule-r1-09c66a",
       "outcome": "gave_up",
       "m1_recall": 66.66666666666667,
       "m1_precision": 100.0,
@@ -1356,7 +1357,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 9,
-      "wall_clock_s": 10.34,
+      "wall_clock_s": 5.27,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -1420,7 +1421,7 @@
       "ablation": "F",
       "task_id": "task04_multimodule",
       "repeat": 2,
-      "run_id": "rules-on-task04_multimodule-r2-2fbd93",
+      "run_id": "rules-on-task04_multimodule-r2-32f576",
       "outcome": "gave_up",
       "m1_recall": 66.66666666666667,
       "m1_precision": 100.0,
@@ -1436,7 +1437,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 9,
-      "wall_clock_s": 10.18,
+      "wall_clock_s": 5.32,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -1500,7 +1501,7 @@
       "ablation": "F",
       "task_id": "task05_signature_break",
       "repeat": 0,
-      "run_id": "rules-on-task05_signature_break-r0-687340",
+      "run_id": "rules-on-task05_signature_break-r0-b74a18",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1516,7 +1517,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 4.15,
+      "wall_clock_s": 2.2,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -1551,7 +1552,7 @@
       "ablation": "F",
       "task_id": "task05_signature_break",
       "repeat": 1,
-      "run_id": "rules-on-task05_signature_break-r1-49d3da",
+      "run_id": "rules-on-task05_signature_break-r1-8d45d3",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1567,7 +1568,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 3.96,
+      "wall_clock_s": 2.26,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -1602,7 +1603,7 @@
       "ablation": "F",
       "task_id": "task05_signature_break",
       "repeat": 2,
-      "run_id": "rules-on-task05_signature_break-r2-43054c",
+      "run_id": "rules-on-task05_signature_break-r2-e804ed",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1618,7 +1619,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 4.06,
+      "wall_clock_s": 2.25,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -1653,52 +1654,52 @@
     {
       "config": "rules-off-llm",
       "task_id": "task01_datetime",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "rules-off-llm",
       "task_id": "task02_datetime_aliased",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "rules-off-llm",
       "task_id": "task03_half_migration",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "rules-off-llm",
       "task_id": "task04_multimodule",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "rules-off-llm",
       "task_id": "task05_signature_break",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "rules-on-llm",
       "task_id": "task01_datetime",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "rules-on-llm",
       "task_id": "task02_datetime_aliased",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "rules-on-llm",
       "task_id": "task03_half_migration",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "rules-on-llm",
       "task_id": "task04_multimodule",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "rules-on-llm",
       "task_id": "task05_signature_break",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     }
   ],
   "aggregates": [
@@ -1729,8 +1730,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 1.5200000000000002,
-      "wall_clock_s_spread": 0.050000000000000044
+      "wall_clock_s_mean": 0.8066666666666666,
+      "wall_clock_s_spread": 0.04999999999999993
     },
     {
       "config": "rules-off",
@@ -1759,8 +1760,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 3.6799999999999997,
-      "wall_clock_s_spread": 0.21999999999999975
+      "wall_clock_s_mean": 2.06,
+      "wall_clock_s_spread": 0.56
     },
     {
       "config": "rules-off",
@@ -1789,8 +1790,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 3.64,
-      "wall_clock_s_spread": 0.3799999999999999
+      "wall_clock_s_mean": 2.0033333333333334,
+      "wall_clock_s_spread": 0.22999999999999998
     },
     {
       "config": "rules-off",
@@ -1819,8 +1820,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 10.136666666666665,
-      "wall_clock_s_spread": 0.5899999999999999
+      "wall_clock_s_mean": 5.446666666666666,
+      "wall_clock_s_spread": 0.4400000000000004
     },
     {
       "config": "rules-off",
@@ -1849,8 +1850,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 4.013333333333334,
-      "wall_clock_s_spread": 0.10000000000000009
+      "wall_clock_s_mean": 2.223333333333333,
+      "wall_clock_s_spread": 0.06999999999999984
     },
     {
       "config": "rules-on",
@@ -1879,8 +1880,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 1.4933333333333334,
-      "wall_clock_s_spread": 0.1100000000000001
+      "wall_clock_s_mean": 0.7799999999999999,
+      "wall_clock_s_spread": 0.030000000000000027
     },
     {
       "config": "rules-on",
@@ -1909,8 +1910,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 3.7466666666666666,
-      "wall_clock_s_spread": 0.2400000000000002
+      "wall_clock_s_mean": 1.8633333333333333,
+      "wall_clock_s_spread": 0.029999999999999805
     },
     {
       "config": "rules-on",
@@ -1939,8 +1940,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 3.8066666666666666,
-      "wall_clock_s_spread": 0.16999999999999993
+      "wall_clock_s_mean": 1.92,
+      "wall_clock_s_spread": 0.040000000000000036
     },
     {
       "config": "rules-on",
@@ -1969,8 +1970,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 10.229999999999999,
-      "wall_clock_s_spread": 0.16999999999999993
+      "wall_clock_s_mean": 5.3566666666666665,
+      "wall_clock_s_spread": 0.21000000000000085
     },
     {
       "config": "rules-on",
@@ -1999,8 +2000,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 4.056666666666667,
-      "wall_clock_s_spread": 0.1900000000000004
+      "wall_clock_s_mean": 2.236666666666667,
+      "wall_clock_s_spread": 0.05999999999999961
     }
   ],
   "experience_warmup": {

@@ -1,6 +1,6 @@
 # Edge-case accuracy suite
 
-Agent 0.2.0 · generated 2026-10-01T15:09:35+00:00 · **39/39 cases give the expected verdict.**
+Agent 0.4.1 · generated 2026-12-26T05:25:02+00:00 · **39/39 cases give the expected verdict.**
 
 Each case asserts the verdict, the reason that produced it, and (for byte-level cases) a byte-exact match with `gold/`. Regenerate with `python -m mra.benchmark.edge`; fixtures come from `corpus/edge/_build.py`.
 
@@ -38,10 +38,10 @@ Each case asserts the verdict, the reason that produced it, and (for byte-level 
 | `half_migrated` | twisted | GREEN | GREEN | yes | — |
 | `star_import` | twisted | YELLOW | YELLOW | yes | YELLOW residual: 1 site(s): src/pkg/legacy.py:1 (star-import) |
 | `syntax_error_file` | twisted | YELLOW | YELLOW | yes | YELLOW unparseable: src/pkg/broken.py |
-| `edit_causes_infinite_loop` | failure | RED | RED | yes | RED gave_up: metrics.json: outcome=gave_up; RED suite_red: test_report.json: 0 failed, 1 errors — <sandbox> (Timeout: pytest exceeded the sandbox timeout); YELLOW unexecuted: coverage.json unreadable (FileNotFoundError) |
+| `edit_causes_infinite_loop` | failure | RED | RED | yes | RED gave_up: metrics.json: outcome=gave_up; RED suite_red: test_report.json: 0/0 passed; baseline collected 1; 0 failed, 1 errors — <sandbox> (Timeout: pytest exceeded the sandbox timeout); YELLOW unexecuted: coverage.json unreadable (FileNotFoundError) |
 | `local_only_with_remote_providers` | failure | RED | RED | yes | RED refused: PrivacyError: MRA_PRIVACY=local-only: role 'edit' has only remote providers (deepseek (api.deepseek.com)); refusing before any network I/O |
-| `pre_suite_failing` | failure | RED | RED | yes | RED precondition: test_report_pre.json: 1/2 passed, 1 failed, 0 errors; YELLOW residual: 1 site(s): src/pkg/core.py:5 |
-| `provider_unreachable` | failure | RED | RED | yes | RED provider: ProviderError: role 'classify': every provider was unreachable or failed — local-dead at 127.0.0.1: APIConnectionError: Connection error.; RED suite_red: test_report.json: 1 failed, 0 errors — tests/test_report.py::test_age_is_small (TypeError); YELLOW residual: 1 site(s): src/pkg/report.py:7 |
-| `test_needs_network` | failure | RED | RED | yes | RED precondition: test_report_pre.json: 1/2 passed, 1 failed, 0 errors; tests/test_core.py::test_fetch need(s) the network, which the sandbox does not have (--network none); YELLOW residual: 1 site(s): src/pkg/core.py:5 |
-| `unfixable_break` | failure | RED | RED | yes | RED gave_up: metrics.json: outcome=gave_up; RED suite_red: test_report.json: 1 failed, 0 errors — tests/test_core.py::test_naive_contract (AssertionError) |
-| `zero_tests` | failure | RED | RED | yes | RED precondition: test_report_pre.json: 0/0 passed, 0 failed, 0 errors; YELLOW residual: 1 site(s): src/pkg/core.py:5 |
+| `pre_suite_failing` | failure | RED | RED | yes | RED precondition: test_report_pre.json: 1/2 passed, 1 failed, 0 errors |
+| `provider_unreachable` | failure | RED | RED | yes | RED provider: ProviderError: role 'classify': every provider was unreachable or failed — local-dead at 127.0.0.1: APIConnectionError: Connection error.; RED suite_red: test_report.json: 1/2 passed; baseline collected 2; 1 failed, 0 errors — tests/test_report.py::test_age_is_small (TypeError); YELLOW residual: 1 site(s): src/pkg/report.py:7 |
+| `test_needs_network` | failure | RED | RED | yes | RED precondition: test_report_pre.json: 1/2 passed, 1 failed, 0 errors; tests/test_core.py::test_fetch need(s) the network, which the sandbox does not have (--network none) |
+| `unfixable_break` | failure | RED | RED | yes | RED gave_up: metrics.json: outcome=gave_up; RED suite_red: test_report.json: 0/1 passed; baseline collected 1; 1 failed, 0 errors — tests/test_core.py::test_naive_contract (AssertionError) |
+| `zero_tests` | failure | RED | RED | yes | RED precondition: test_report_pre.json: 0/0 passed, 0 failed, 0 errors |

@@ -49,8 +49,8 @@ HUNT = ROOT / "tests/hunt"
 # commit that recorded the blind result, which later commits cannot alter.
 FROZEN_AT, BLIND_COMMIT = "f97bf67", "10ebb17"
 FROZEN07_AT, BLIND07_COMMIT = "06da274", "bcf2c90"
-# results.json as published (P5); the v0.4.0 fixes must leave it untouched.
-RESULTS_COMMIT = "c4815e8"
+# results.json as first published (P5) and as re-run on v0.4.1; the payloads must agree.
+PUBLISHED_COMMIT, RESULTS_COMMIT = "c4815e8", "4cf3463"
 # The commit that found the vacuous leftover-container check and fixed BUG-19.
 SILENT_CHECK_COMMIT = "7fac1e6"
 TESTS = ROOT / "tests"
@@ -274,6 +274,18 @@ def unchanged(a: str, b: str, path: str) -> bool:
     return not subprocess.run(
         ["git", "-C", str(ROOT), "diff", "--quiet", a, b, "--", path]
     ).returncode
+
+
+def same_payload(a: str, b: str) -> int:
+    """Rows of results.json equal at commits ``a`` and ``b``, run ids and timings aside."""
+
+    def rows(sha: str) -> list[dict[str, Any]]:
+        show = ["git", "-C", str(ROOT), "show", f"{sha}:runs/benchmark/results.json"]
+        raw = subprocess.run(show, capture_output=True, text=True, check=True).stdout
+        moving = ("run_id", "wall_clock_s", "rules_fired")  # rules_fired is newer than P5
+        return [{k: v for k, v in r.items() if k not in moving} for r in json.loads(raw)["rows"]]
+
+    return sum(x == y for x, y in zip(rows(a), rows(b), strict=True))
 
 
 def blind_test() -> tuple[list[str], dict[str, list[str]], bool]:
@@ -563,7 +575,7 @@ def bug_hunt(lines: list[str]) -> tuple[dict[str, list[str]], list[str]]:
             f"`{RESULTS_COMMIT}`"
             if unchanged(RESULTS_COMMIT, "HEAD", "runs/benchmark/results.json")
             else f"<results.json changed since {RESULTS_COMMIT}>",
-            f"{rerun.group(1)} of {rerun.group(2)} rows"
+            f"{same_payload(PUBLISHED_COMMIT, RESULTS_COMMIT)} of {rerun.group(2)} rows"
             if rerun
             else "<no matrix re-run in BUGS.md>",
         ],

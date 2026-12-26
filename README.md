@@ -268,6 +268,8 @@ Three metrics, defined formally in [`docs/05_DATA_EVALUATION_PROTOCOL.md`](docs/
 | [PRD](docs/PRD.md) | One-page problem/scope/success framing |
 | [Project, Explained Simply](docs/Project_Explained_Simply.pdf) | Plain-English walkthrough of the whole system, glossary included (14 pp, PDF) |
 | [Paper draft v1](docs/paper/paper.md) | The write-up of the P5 results; §1 and §3–§9 written, Abstract/§2/§10/References stubbed |
+| [Bug log](BUGS.md) | Every bug found by the bug hunt, its root cause and its fix |
+| [Changelog](CHANGELOG.md) | What changed in each release |
 | [CLAUDE.md](CLAUDE.md) | Conventions & guardrails for AI coding assistants |
 
 ## Roadmap (build phases)
@@ -289,7 +291,13 @@ The whole matrix runs offline — the deterministic corrector stands in for the 
 every number below is reproducible without an API key:
 
 ```bash
-python -m mra.benchmark      # 5 tasks x 11 offline configs x 3 repeats = 165 runs, ~11 min
+# 5 tasks x 11 offline configs x 3 repeats = 165 runs. The configs are named because a bare
+# `python -m mra.benchmark` also runs ablations E and F, and the live rows if .env holds a key.
+python -m mra.benchmark --configs \
+    baseline no-recovery order-alphabetical \
+    order-fr3-violating order-alphabetical-b1 order-fr3-violating-b1 \
+    order-dependency-b1-norecovery order-alphabetical-b1-norecovery order-fr3-violating-b1-norecovery \
+    batch-1 batch-5
 ```
 
 - **With the recovery loop:** 5/5 tasks green, M1 = 100 %, M2 = 100 %, 0 regressions.
