@@ -210,8 +210,8 @@ show that the migration kept its behaviour. If you get this RED, fix the test or
 xfail first, then run the agent again (SRS [NB-10](docs/03_SRS.md)).
 
 **Old and new code.** Each run also writes `side_by_side.html` (one file, no network, opens in any
-browser), `BEFORE_AFTER.md` (the same as unified diffs) and exact copies of every changed file in
-`before/` and `after/`. `mra show <run_id> --open` prints the result and opens the page.
+browser), `BEFORE_AFTER.md` (the same as unified diffs) and copies of every changed file in
+`before/` and `after/`. Secret-shaped strings are masked in all of them. `mra show <run_id> --open` prints the result and opens the page.
 `python scripts/check_report.py runs/<run_id>` checks that the PDF says what the JSON files say.
 
 `runs/<run_id>/<Repo>_MigrationReport_v<version>_<YYYYMMDD-HHMM>.pdf` is at most 14
