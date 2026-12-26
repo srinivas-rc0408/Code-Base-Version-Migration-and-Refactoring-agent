@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
 import uuid
 from collections.abc import Collection
 from datetime import UTC, datetime
@@ -29,20 +28,16 @@ from typing import Any
 
 from mra.analysis import analyze, flat_sites
 from mra.codemods.datetime_utcnow import TARGET
-from mra.metrics import imports, m1, m2, source_tree
+from mra.graph import PreconditionError, precondition_problem
+from mra.metrics import imports, m2, source_tree
+from mra.metrics.m1 import score_migration
+from mra.metrics.m2 import comparable_counts
 from mra.models import cost_usd, total_tokens
 from mra.nodes.edit_node import apply_codemod
-from mra.recovery import recover
-from mra.sandbox import SandboxRunner, copy_repo, diff, snapshot
+from mra.recovery import is_green, recover
+from mra.sandbox import SandboxRunner, UnsafeRepoError, copy_repo, diff, snapshot
+from mra.sandbox.workspace import prepare_run_dir, run_path
 from mra.state import MigrationState, new_state
-
-#: Ground-truth comparison key. Matches tests/test_analyzer.py; a column error
-#: would pass a looser (file, line, symbol) key and break a positional edit.
-KEY_FIELDS = ("file", "line", "col", "symbol")
-
-
-def _key(site: dict[str, Any]) -> tuple:
-    return tuple(site[field] for field in KEY_FIELDS)
 
 
 class Trajectory:
@@ -78,8 +73,8 @@ def migrate_task(
     task_dir = Path(task_dir)
     task_id = task_dir.name
     run_id = run_id or uuid.uuid4().hex[:12]
-    out_dir = Path(runs_dir) / run_id
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = run_path(runs_dir, run_id, task_dir)
+    prepare_run_dir(out_dir)
 
     truth = json.loads((task_dir / "ground_truth.json").read_text())
     if state is None:
@@ -94,8 +89,6 @@ def migrate_task(
         )
     trajectory = Trajectory()
     work = out_dir / "repo"
-    if work.exists():
-        shutil.rmtree(work)
     copy_repo(task_dir / "old", work)
 
     # -- MAP ---------------------------------------------------------------
@@ -113,6 +106,8 @@ def migrate_task(
     runner = SandboxRunner(runs_dir=runs_dir)
     pre = runner.run(work, task_id=task_id, phase="pre", run_id=run_id, lint=False)
     (out_dir / "test_report_pre.json").write_text(json.dumps(pre, indent=2) + "\n")
+    if problem := precondition_problem(pre):
+        raise PreconditionError(problem)
     trajectory.record(
         "TEST",
         "pre-migration suite",
@@ -150,7 +145,7 @@ def migrate_task(
 
     # -- CORRECT -----------------------------------------------------------
     recovery: dict[str, Any] | None = None
-    green = post["failed"] == 0 and post["errors"] == 0
+    green = is_green(post, pre["total"])
     if corrector is not None and not green:
         recovery = recover(
             work,
@@ -161,6 +156,7 @@ def migrate_task(
             trajectory=trajectory,
             run_id=run_id,
             max_attempts=max_attempts,
+            baseline_total=pre["total"],
             fix_attempts=state.setdefault("fix_attempts", {}),
             context={
                 "call_sites": analysis["call_sites"],
@@ -180,13 +176,8 @@ def migrate_task(
     (out_dir / "migration.patch").write_text(patch, errors="surrogateescape")
 
     # -- score -------------------------------------------------------------
-    # The agent's claim is what it actually rewrote — sites in files it left
-    # alone were found but not migrated, and a half-finished migration must
-    # score as such. Deterministic runs that edit every flagged file are
-    # unaffected, since there `edited` is all of `found`.
-    edited = {_key(site) for site in sites if site["file"] in set(changed)}
-    expected = {_key(site) for site in truth["call_sites"]}
-    m1_score = m1(agent_sites=edited, correct_sites=edited, ground_truth_sites=expected)
+    old, new = source_tree(task_dir / "old"), source_tree(work)
+    m1_score = score_migration(task_dir / "old", work, old, new, sites, truth["call_sites"])
     m2_score = m2(t_total=pre["total"], t_post_pass=post["passed"])
 
     tokens = state["tokens"]
@@ -200,11 +191,9 @@ def migrate_task(
         "m3_tokens": total_tokens(tokens),
         "m3_steps": len(trajectory.events),
         "m3_cost_usd": round(cost_usd(tokens), 6),
-        "recovery_used": recovery is not None,
+        "recovery_used": recovery is not None and recovery["rounds"] > 0,
         "outcome": "success" if green else "gave_up",
-        "imports": imports(
-            source_tree(task_dir / "old"), source_tree(work), truth.get("expected_import_changes")
-        ),
+        "imports": imports(old, new, truth.get("expected_import_changes")),
     }
     (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     (out_dir / "trajectory.json").write_text(json.dumps(trajectory.events, indent=2) + "\n")
@@ -238,11 +227,21 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--runs-dir", default="runs")
     args = parser.parse_args(argv)
 
-    result = migrate_task(args.task_dir, run_id=args.run_id, runs_dir=args.runs_dir)
+    try:
+        result = migrate_task(args.task_dir, run_id=args.run_id, runs_dir=args.runs_dir)
+    except (PreconditionError, UnsafeRepoError, OSError, ValueError) as exc:
+        print(f"Migration refused: {exc}")
+        return 2
     metrics = result["metrics"]
     print(f"{result['task_id']}  run {result['run_id']}  -> {metrics['outcome']}")
     print(f"  M1 recall {metrics['m1_recall']:.1f}%  precision {metrics['m1_precision']:.1f}%")
-    print(f"  M2 pass rate {metrics['m2_pass_rate']:.1f}%  regressions {metrics['m2_regressions']}")
+    if comparable_counts(result["pre_report"]["total"], result["test_report"]["total"]):
+        print(
+            f"  M2 pass rate {metrics['m2_pass_rate']:.1f}%  "
+            f"regressions {metrics['m2_regressions']}"
+        )
+    else:
+        print("  M2 unavailable (final suite differs from baseline)")
     print(f"  artifacts: {result['out_dir']}")
     return 0 if metrics["outcome"] == "success" else 1
 

@@ -27,7 +27,6 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
 import uuid
 from pathlib import Path
 from typing import Any
@@ -35,16 +34,19 @@ from typing import Any
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 
+from mra.analysis import flat_sites
 from mra.codemods.datetime_utcnow import EXPECTED_LINT, FORBIDDEN_PATTERNS, TARGET
-from mra.metrics import imports, m1, m2, source_tree
+from mra.metrics import imports, m2, source_tree
+from mra.metrics.m1 import score_migration
 from mra.models import Router, cost_usd, total_tokens
 from mra.nodes.correct_node import RETRY_ACTION, make_correct_node
 from mra.nodes.edit_node import make_edit_node
 from mra.nodes.map_node import make_map_node
 from mra.nodes.plan_node import plan_node
 from mra.nodes.test_node import make_test_node
-from mra.recovery.loop import DEFAULT_MAX_FIX_ATTEMPTS
+from mra.recovery import DEFAULT_MAX_FIX_ATTEMPTS, is_green, next_failure
 from mra.sandbox import SandboxRunner, UnsafeRepoError, copy_repo, diff, snapshot
+from mra.sandbox.workspace import prepare_run_dir, run_path
 from mra.state import MigrationState, new_state
 
 #: Node name -> the ``trajectory_event.node`` enum in SRS §4.1.
@@ -61,8 +63,6 @@ NODE_LABELS = {
 #: any Tier-A task; a real ceiling, not the framework's default 25.
 DEFAULT_RECURSION_LIMIT = 200
 
-KEY_FIELDS = ("file", "line", "col", "symbol")
-
 
 class PreconditionError(RuntimeError):
     """NB-10: the pre-migration suite is not green (or collects nothing); refuse to edit."""
@@ -72,13 +72,17 @@ def precondition_problem(pre: dict[str, Any]) -> str | None:
     """Why ``pre`` is not a usable baseline, or None when it is."""
     from mra.sandbox.runner import needs_network
 
+    for failure in pre.get("failures", []):
+        if failure.get("nodeid") == "<sandbox>":
+            return f"sandbox verification failed: {failure.get('trace') or failure.get('message')}"
     if pre.get("total", 0) == 0:
         return "the pre-migration suite collected no tests"
     if is_green(pre):
         return None
     failing = [f.get("nodeid", "?") for f in pre.get("failures", [])]
     problem = (
-        f"the pre-migration suite is not green: {pre.get('failed', 0)} failed, "
+        f"the pre-migration suite is not green: {pre.get('passed', 0)}/{pre['total']} passed, "
+        f"{pre.get('failed', 0)} failed, "
         f"{pre.get('errors', 0)} errors ({', '.join(failing[:3])})"
     )
     if offline := needs_network(pre):
@@ -93,15 +97,7 @@ def _cap() -> int:
     return int(os.environ.get("MRA_MAX_FIX_ATTEMPTS", str(DEFAULT_MAX_FIX_ATTEMPTS)))
 
 
-def _key(site: dict[str, Any]) -> tuple:
-    return tuple(site[field] for field in KEY_FIELDS)
-
-
 # -- routing ---------------------------------------------------------------
-
-
-def is_green(report: dict[str, Any]) -> bool:
-    return report.get("failed", 0) == 0 and report.get("errors", 0) == 0
 
 
 def all_batches_done(state: dict[str, Any]) -> bool:
@@ -109,28 +105,30 @@ def all_batches_done(state: dict[str, Any]) -> bool:
     return int(state.get("current_batch", 0)) >= len(state.get("edit_batches") or [])
 
 
-def route_after_test(state: dict[str, Any]) -> str:
+def route_after_test(state: dict[str, Any], baseline_total: int | None = None) -> str:
     """docs/04 §2.3, as a pure function: success / next_batch / correct / give_up."""
     report = state["last_test_report"]
-    if is_green(report):
+    if is_green(report, baseline_total):
         return "success" if all_batches_done(state) else "next_batch"
     cap = _cap()
     attempts = state.get("fix_attempts") or {}
-    if any(attempts.get(f["signature"], 0) < cap for f in report["failures"]):
+    if next_failure(report, attempts, cap) is not None:
         return "correct"
     return "give_up"
 
 
-def outcome_of(state: dict[str, Any]) -> str:
+def outcome_of(state: dict[str, Any], baseline_total: int | None = None) -> str:
     """The same predicate ``route_after_test`` used, recomputed where it can be stored."""
     return (
-        "success" if is_green(state["last_test_report"]) and all_batches_done(state) else "gave_up"
+        "success"
+        if is_green(state["last_test_report"], baseline_total) and all_batches_done(state)
+        else "gave_up"
     )
 
 
-def finish_node(state: dict[str, Any]) -> dict[str, Any]:
+def finish_node(state: dict[str, Any], baseline_total: int | None = None) -> dict[str, Any]:
     """Terminal node: stamp the verdict so the audit log carries it."""
-    outcome = outcome_of(state)
+    outcome = outcome_of(state, baseline_total)
     report = state["last_test_report"]
     blocked = sorted({f["signature"] for f in report["failures"]}) if not is_green(report) else []
     return {
@@ -161,6 +159,7 @@ def build_graph(
     router: Router | None = None,
     planner: Any = plan_node,
     rules: list[dict[str, Any]] | tuple = (),
+    baseline_total: int | None = None,
 ) -> StateGraph:
     """The graph of docs/04 §2.4, with the sandbox and corrector bound in.
 
@@ -175,7 +174,7 @@ def build_graph(
         ("edit", make_edit_node()),
         ("test", make_test_node(runner, task_id, run_id)),
         ("correct", make_correct_node(corrector, router, rules, target)),
-        ("finish", finish_node),
+        ("finish", lambda state: finish_node(state, baseline_total)),
     ):
         graph.add_node(name, node)
 
@@ -185,7 +184,7 @@ def build_graph(
     graph.add_edge("edit", "test")
     graph.add_conditional_edges(
         "test",
-        route_after_test,
+        lambda state: route_after_test(state, baseline_total),
         {
             "correct": "correct",
             "next_batch": "edit",
@@ -281,13 +280,11 @@ def run_migration(
     task_dir = Path(task_dir)
     task_id = task_dir.name
     run_id = run_id or uuid.uuid4().hex[:12]
-    out_dir = Path(runs_dir) / run_id
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = run_path(runs_dir, run_id, task_dir)
+    prepare_run_dir(out_dir)
 
     truth = json.loads((task_dir / "ground_truth.json").read_text())
     work = out_dir / "repo"
-    if work.exists():
-        shutil.rmtree(work)
     try:
         copy_repo(task_dir / "old", work)
     except UnsafeRepoError:
@@ -331,19 +328,16 @@ def run_migration(
         router=router,
         planner=planner,
         rules=rules,
+        baseline_total=pre["total"],
     )
     config = {"configurable": {"thread_id": run_id}, "recursion_limit": recursion_limit}
-    # Re-running a run_id starts a fresh audit log; appending to the old one
-    # would interleave two runs' steps in one trajectory.
-    for leftover in ("state.db", "state.db-wal", "state.db-shm"):
-        (out_dir / leftover).unlink(missing_ok=True)
     with SqliteSaver.from_conn_string(str(out_dir / "state.db")) as saver:
         app = graph.compile(checkpointer=saver)
         final = app.invoke(state, config)
         trajectory = trajectory_from_checkpoints(app, config)
 
     post = final["last_test_report"]
-    outcome = outcome_of(final)
+    outcome = outcome_of(final, pre["total"])
     changed = changed_files(trajectory)
 
     # Against the pre-migration snapshot: EDIT and CORRECT both commit, so a
@@ -352,14 +346,15 @@ def run_migration(
     # Non-UTF-8 sources come back from git surrogate-escaped; write the original bytes.
     (out_dir / "migration.patch").write_text(patch, errors="surrogateescape")
 
-    edited = {
-        _key(site)
-        for sites in final.get("call_sites", {}).values()
-        for site in sites
-        if site["file"] in set(changed)
-    }
-    expected = {_key(site) for site in truth["call_sites"]}
-    m1_score = m1(agent_sites=edited, correct_sites=edited, ground_truth_sites=expected)
+    old, new = source_tree(task_dir / "old"), source_tree(work)
+    m1_score = score_migration(
+        task_dir / "old",
+        work,
+        old,
+        new,
+        flat_sites(final.get("call_sites", {})),
+        truth["call_sites"],
+    )
     m2_score = m2(t_total=pre["total"], t_post_pass=post["passed"])
     tokens = final.get("tokens") or state["tokens"]
 
@@ -374,9 +369,7 @@ def run_migration(
         "m3_cost_usd": round(cost_usd(tokens), 6),
         "recovery_used": any(e["node"] == "CORRECT" for e in trajectory),
         "outcome": outcome,
-        "imports": imports(
-            source_tree(task_dir / "old"), source_tree(work), truth.get("expected_import_changes")
-        ),
+        "imports": imports(old, new, truth.get("expected_import_changes")),
     }
     (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     (out_dir / "trajectory.json").write_text(json.dumps(trajectory, indent=2) + "\n")

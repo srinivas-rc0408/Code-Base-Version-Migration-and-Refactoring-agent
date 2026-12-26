@@ -8,5 +8,13 @@ M2 is undefined, which is why the runner tests the tree before editing it.
 from __future__ import annotations
 
 
+def comparable_counts(baseline: int | None, final: int | None) -> bool:
+    """Whether a baseline-relative pass rate can be shown for these reports."""
+    return baseline is not None and baseline > 0 and final == baseline
+
+
 def m2(t_total: int, t_post_pass: int):
-    return {"pass_rate": 100 * t_post_pass / max(t_total, 1), "regressions": t_total - t_post_pass}
+    # Extra collected cases cannot count as baseline tests. The verdict reports
+    # changed collection separately and the presentation suppresses the comparison.
+    passed = min(t_post_pass, t_total)
+    return {"pass_rate": 100 * passed / max(t_total, 1), "regressions": t_total - passed}

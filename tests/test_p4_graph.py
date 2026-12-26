@@ -273,6 +273,12 @@ def test_route_after_test_implements_the_documented_table() -> None:
     )
 
 
+def test_route_after_test_rejects_an_empty_suite() -> None:
+    empty = {"total": 0, "passed": 0, "failed": 0, "errors": 0, "failures": []}
+
+    assert route_after_test({"last_test_report": empty, "edit_batches": []}) == "give_up"
+
+
 # -- 2. batching: dependency order, cycles, size ---------------------------
 
 

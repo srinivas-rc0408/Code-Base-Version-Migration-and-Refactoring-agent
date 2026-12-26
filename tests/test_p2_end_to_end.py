@@ -17,6 +17,7 @@ from typing import Any
 
 import pytest
 
+from mra.graph import PreconditionError
 from mra.run import migrate_task
 from mra.sandbox import SandboxRunner
 
@@ -60,6 +61,25 @@ def _added_import_lines(patch: str) -> list[str]:
 
 
 # -- scoring ---------------------------------------------------------------
+
+
+def test_linear_run_refuses_a_failed_baseline(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def red_baseline(self: SandboxRunner, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        assert kwargs["phase"] == "pre"
+        return {"total": 1, "passed": 0, "failed": 1, "errors": 0, "failures": []}
+
+    monkeypatch.setattr(SandboxRunner, "run", red_baseline)
+    task = CORPUS / "task01_datetime"
+
+    with pytest.raises(PreconditionError, match="pre-migration suite is not green"):
+        migrate_task(task, run_id="red-baseline", runs_dir=tmp_path)
+
+    out = tmp_path / "red-baseline"
+    assert (out / "test_report_pre.json").is_file()
+    assert not (out / "metrics.json").exists()
+    assert _tree_digest(out / "repo") == _tree_digest(task / "old")
 
 
 @needs_docker

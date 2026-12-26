@@ -574,6 +574,7 @@ def make_correct_node(
     """
     from mra.codemods.datetime_utcnow import TARGET
     from mra.memory import summarize
+    from mra.recovery import next_failure
     from mra.sandbox import changed_paths, rollback, snapshot
     from mra.skills import apply_rule, matching
 
@@ -583,9 +584,7 @@ def make_correct_node(
         report = state["last_test_report"]
         attempts = dict(state.get("fix_attempts") or {})
         cap = _cap()
-        failure = next(
-            (f for f in report["failures"] if attempts.get(f["signature"], 0) < cap), None
-        )
+        failure = next_failure(report, attempts, cap)
         if failure is None:  # pragma: no cover - the router routes to give_up first
             return {"note": {"action": "no failure left with attempts to spend", "detail": {}}}
 

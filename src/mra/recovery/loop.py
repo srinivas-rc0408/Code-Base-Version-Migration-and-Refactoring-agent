@@ -3,11 +3,11 @@
 This is FR-7 and FR-9 in one function. A plain function on purpose, and it
 stayed one after P4 added the LangGraph wiring: a state machine whose
 mechanics are only observable through a framework is a state machine nobody
-can test. ``mra/graph.py`` routes CORRECT/TEST itself and shares only the cap
-defined here; this loop is what ``mra.run`` drives and what the P3 tests
+can test. ``mra/graph.py`` routes CORRECT/TEST itself using the same failure
+selection; this loop is what ``mra.run`` drives and what the P3 tests
 exercise directly.
 
-Two stop conditions, both required:
+Stop conditions:
 
 * **green** — no failures and no errors. Done.
 * **capped** — a failure signature has consumed ``MAX_FIX_ATTEMPTS`` (NFR-1).
@@ -15,6 +15,7 @@ Two stop conditions, both required:
   Without the cap a corrector that cannot fix a break retries forever; the
   signature (not the raw message) is what makes "the same failure again"
   decidable across runs, which is why P0 normalized it so aggressively.
+* **sandbox unavailable** — pytest never ran, so there is no failure to repair.
 
 Every round is snapshotted before the corrector runs, so a corrective patch
 that touches the test oracle is reverted rather than merely reported (NB-4).
@@ -27,7 +28,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from mra.sandbox import changed_paths, rollback, snapshot
-from mra.sandbox.runner import SandboxRunner
+from mra.sandbox.runner import SandboxRunner, sandbox_error
 
 DEFAULT_MAX_FIX_ATTEMPTS = 3
 
@@ -49,18 +50,27 @@ class Trajectory(Protocol):
     def record(self, node: str, action: str, **detail: Any) -> None: ...
 
 
-def is_green(report: dict[str, Any]) -> bool:
-    return report.get("failed", 0) == 0 and report.get("errors", 0) == 0
+def is_green(report: dict[str, Any], baseline_total: int | None = None) -> bool:
+    total = report.get("total", 1)
+    return (
+        total > 0
+        and (baseline_total is None or total == baseline_total)
+        and report.get("passed", total) == total
+        and report.get("failed", 0) == 0
+        and report.get("errors", 0) == 0
+    )
 
 
-def _next_failure(
+def next_failure(
     report: dict[str, Any], attempts: dict[str, int], cap: int
 ) -> dict[str, Any] | None:
-    """The first failure that has budget left.
+    """The first repairable failure that has budget left.
 
     Picking ``failures[0]`` unconditionally would spin on one stuck break until
     the cap and give up while other, fixable failures were never attempted.
     """
+    if sandbox_error(report):
+        return None
     for failure in report.get("failures", []):
         if attempts.get(failure["signature"], 0) < cap:
             return failure
@@ -85,6 +95,7 @@ def recover(
     context: dict[str, Any] | None = None,
     fix_attempts: dict[str, int] | None = None,
     max_attempts: int | None = None,
+    baseline_total: int | None = None,
 ) -> dict[str, Any]:
     """Drive CORRECT/TEST until the suite is green or a signature hits the cap.
 
@@ -96,6 +107,7 @@ def recover(
         trajectory: gets a CORRECT and a TEST event per round (SRS §4.1).
         fix_attempts: the live ``MigrationState.fix_attempts`` map, mutated here.
         max_attempts: per-signature ceiling; defaults to ``MRA_MAX_FIX_ATTEMPTS``.
+        baseline_total: expected number of tests from the pre-migration suite.
 
     Returns:
         ``{outcome, report, rounds, flagged, signature, corrections}`` —
@@ -114,13 +126,18 @@ def recover(
     corrections: list[dict[str, Any]] = []
     rounds = 0
 
-    while not is_green(report):
-        failure = _next_failure(report, attempts, cap)
+    while not is_green(report, baseline_total):
+        failure = next_failure(report, attempts, cap)
         if failure is None:
             blocked = sorted({f["signature"] for f in report.get("failures", [])})
+            action = f"gave up after {cap} attempt(s) per signature"
+            if sandbox_error(report):
+                action = "stopped: sandbox could not run the suite"
+            elif not blocked:
+                action = "stopped: the suite did not pass every baseline test"
             trajectory.record(
                 "CORRECT",
-                f"gave up after {cap} attempt(s) per signature",
+                action,
                 signatures=blocked,
                 attempts={s: attempts.get(s, 0) for s in blocked},
                 flagged=True,
