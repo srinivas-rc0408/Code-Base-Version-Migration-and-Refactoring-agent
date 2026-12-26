@@ -1,7 +1,9 @@
 ---
 title: "Dependency-Ordered, Self-Correcting Codebase Migration: An Agent and a Controlled Benchmark"
-author: "TODO — author list"
-date: "TODO"
+author: "Srinivas R C"
+affiliation: "B.Tech Artificial Intelligence and Machine Learning, REVA University, Bengaluru, India"
+email: "srinivasrc01@gmail.com"
+date: "set to the build date by scripts/build_paper.sh"
 ---
 
 <!--
@@ -14,15 +16,12 @@ date: "TODO"
   introduces share one pointer. That rule is what makes the coverage check
   mechanical: no numeric line in §7 may sit in a span that ends without one.
   The two sources are:
-    - runs/benchmark/results.md          (generated 2026-12-26T05:19:31Z)
+    - runs/benchmark/results.md          (generated 2026-12-26T06:24:37Z)
     - runs/benchmark/RESULTS_SUMMARY.md  (same source results.json)
   Regenerate with `python -m mra.benchmark` and re-check §7 if either moves.
 
-  STATUS: Abstract, §1 and §3-§9 are written. §2, §10 and References are the
-  deliberate stubs — bullet outlines only, to be written by hand. Do not
-  auto-fill them.
-  §2 carries [CITE: ...] placeholders; fill from docs/02_LITERATURE_REVIEW.md
-  only, and only after verifying each reference exists.
+  STATUS: every section is written. verify_paper.py checks the figures, the citations and the
+  bug counts; scripts/build_paper.sh makes the PDF.
 -->
 
 # Abstract
@@ -34,15 +33,17 @@ run. This project presents a headless autonomous agent, built as a five-node
 LangGraph state machine, that maps every affected call site, plans
 dependency-ordered edit batches, applies them, runs the test suite in an
 isolated sandbox, and repairs its own edits by reading the resulting stack
-traces. On a five-task benchmark, a deterministic linter (Ruff) detects every
+traces. On a five-task benchmark, run with a deterministic corrector in place of
+the model, a deterministic linter (Ruff) detects every
 breaking change but repairs none, while the agent completes all five tasks;
 ablating the recovery loop causes three of the five to fail. These results show
 that for cross-file version migration, a verification-driven repair loop
-succeeds where single-pass code generation does not. The repair is scoped:
-every correction measured here repaired residual call sites of the deprecated
-API. On a blind held-out task whose break lies outside any call site, the
-agent stops with a RED verdict and edits nothing it should not; recovery from
-such breaks is not supported in this version.
+succeeds where a single pass of edits does not. In that benchmark, every
+correction repaired residual call sites of the deprecated API. Two blind held-out
+tasks break outside any call site. On the first, v0.2.0 of the agent stopped with
+a RED verdict in three of three runs and made no wrong edit. Version 0.3.0 added
+repair for such breaks and finished the second task GREEN in three of three runs.
+That one task is the only measurement of the wider repair.
 
 <!-- SOURCE (Ruff detects every breaking change, repairs none): runs/benchmark/results.md
      §3 "Deterministic baselines — ruff (DTZ) and pyupgrade", the `ruff (DTZ)` row of
@@ -59,7 +60,9 @@ such breaks is not supported in this version.
      Equivalently results.json aggregates[config="no-recovery"].outcomes. Cross-checked
      against runs/benchmark/RESULTS_SUMMARY.md claim (a). Expanded in §7.2. -->
 <!-- SOURCE (scope; blind held-out task RED): corpus/blind/task06_scheduler/results.json —
-     verdict RED in every run, patch_files = the two call-site files, tests_untouched true.
+     verdict RED in every run, patch_files = the two call-site files, tests_untouched true;
+     corpus/blind/task07_cache/results.json — verdict GREEN in every run, corrections[].changed =
+     src/svc/store.py, which holds no call site (ground_truth.json). Consequence repair: §3.5, §7.10.
      Expanded in §4.5, §7.9 and §8.2. -->
 
 ---
@@ -75,12 +78,12 @@ callers still passed naive ones — a TypeError that no linter could see and tha
 appeared only when the tests executed.
 
 Deterministic tools detect these deprecations but cannot resolve them. In our
-benchmarks Ruff reached full detection parity with our analyzer yet fixed none
-of the sites, leaving migration completeness at zero while the suite stayed
+benchmarks Ruff found every site our analyzer found (recall 100 % on all five
+tasks, with one extra hit on `task05`) yet fixed none of them, leaving migration completeness at zero while the suite stayed
 green (M1 0 / M2 100) — the sharpest evidence that detection and repair are
-different problems. Generative LLM agents attempt the repair but, without a
-dependency model, edit files in an unsafe order, and without execution they
-cannot verify their own output against the tests.
+different problems. Generative LLM agents can attempt the repair, but an agent
+without a dependency model may edit files in an unsafe order, and one that does
+not run the tests cannot verify its own output.
 
 <!-- SOURCE: runs/benchmark/results.md §3 "Deterministic baselines — ruff (DTZ) and
      pyupgrade", the `ruff (DTZ)` row of every task: `fixed` 0, `M1 recall after fix`
@@ -93,10 +96,14 @@ suite, and uses the resulting stack traces to iteratively repair its own edits.
 Across a five-task benchmark, three tasks fail without this recovery loop and
 all five succeed with it. The same experiment shows that edit order changes cost
 and failure risk but never the final outcome once recovery is present — order is
-a cost, not a verdict. What the loop repairs is residual call sites: a break the
-migration causes in code that holds no deprecated call, such as a naive constant
-that the newly aware clock is subtracted from, never reaches the model. On a
-blind held-out task built that way, the agent fails safely (§8.2).
+a cost, not a verdict. The loop repairs two kinds of break. The first is residual call
+sites, files that still hold a deprecated call when the suite goes red. The
+second, added in v0.3.0, is a break in code that holds no deprecated call, such
+as a naive constant that the newly aware clock is subtracted from. When no
+residual site is left, the files named in the failing trace and their migrated
+neighbours are shown to the model, which writes the patch (§3.5). On the first
+blind held-out task built that way, v0.2.0 failed safely (§8.2). On the second,
+v0.3.0 finished GREEN in 3 of 3 runs (§7.10).
 
 <!-- SOURCE: runs/benchmark/results.md §2A "Recovery loop ON vs OFF" — the
      `no-recovery` arm reads `3× gave_up` on task02_datetime_aliased,
@@ -108,33 +115,63 @@ blind held-out task built that way, the agent fails safely (§8.2).
 
 # 2. Related Work
 
-> **STUB — outline only. Do not ghost-write. Every citation below is a
-> placeholder; fill only from `docs/02_LITERATURE_REVIEW.md` after verifying
-> the reference exists. Do not invent.**
+**Program repair.** Automatic program repair searches for a change that removes a
+bug, usually with a test suite as the judge of success [1], [2]. Our CORRECT node
+works the same way, but on a narrower problem. It does not look for an unknown bug
+in someone else's code. It repairs a break that the agent's own edit has just
+caused, and the migration contract says what the new code should do.
 
-- **Automated program repair / test-driven repair.** Position our CORRECT
-  node against classical APR: we repair *our own* regression against a known
-  contract, not an arbitrary bug. [CITE: APR survey]
-- **Agentic software engineering benchmarks.** SWE-bench and successors
-  measure issue-resolution on real repos; we measure *migration completeness*
-  on controlled repos where ground truth is total rather than proxied by a
-  PR diff. Explain why that trade (external validity down, attributability
-  up) is the right one for an ablation study. [CITE: SWE-bench]
-  [CITE: SWE-agent or comparable agent scaffold]
-- **LLM agent scaffolds and state machines.** Why an explicit graph rather
-  than a free-running tool-use loop. [CITE: LangGraph / state-machine agent
-  reference] [CITE: ReAct or equivalent tool-use loop]
-- **Deterministic codemods and refactoring tools.** libcst, ruff, pyupgrade,
-  2to3-lineage tooling: exact, cheap, and unable to cross a file boundary or
-  repair a consequence. This is the row we beat in §7.2.
-  [CITE: libcst] [CITE: ruff] [CITE: pyupgrade]
-- **Dependency-aware change impact analysis.** Prior work on ordering edits
-  by module dependency; what is new here is coupling the order to a
-  *verification* loop and measuring the coupling. [CITE: change impact
-  analysis]
-- **Positioning paragraph.** One paragraph naming the gap the above leaves:
-  no existing line of work reports an ablation that separates "the loop" from
-  "the ordering" on a corpus where both are exercised.
+**Issue-resolution benchmarks and agents.** SWE-bench asks a model to resolve real
+GitHub issues and judges the patch by running the repository's tests [3]. Many
+agents are measured on it. ReAct introduced the loop in which a model reasons,
+acts and reads the result [4]. SWE-agent showed that the interface given to the
+model matters for this kind of work [5]. CodeAct lets the model act by writing
+executable code [6], and OpenHands is an open platform with sandboxed execution on
+which such agents can be built [7]. Agentless takes the opposite position: a fixed
+sequence of localization, repair and patch validation, with no free choice of
+actions, was competitive with open-source agents at a low cost [8]. Our design is closer
+to Agentless than to a free-running agent. The control flow is an explicit graph,
+built with LangGraph [9], and the model is called only for repairs. Our measurement
+is different too. SWE-bench gains realism from real issues; we use small controlled
+repositories, where the full list of sites to change is known, so that a change in
+the result can be traced to one factor. The price is external validity (§9).
+
+**Deterministic refactoring tools.** API evolution and its effect on client code
+have been studied for many years [10]. For Python, LibCST gives programs a syntax
+tree that keeps formatting and comments, and a framework for codemods [11]. Ruff [12]
+and pyupgrade [13] find or rewrite old patterns by fixed rules. These tools are exact and
+cheap, but they do not run the project's tests or repair what an edit breaks in
+another file. They are the baseline in §7.3. We use LibCST inside the agent rather
+than compete with it.
+
+**Migration with language models.** Islam et al. migrated 321 real Python library
+migrations with three models. The best, GPT-4o, made 94 % of the individual code
+changes correctly, but only 64 % of its migrations passed the tests that the
+developers' own migration passed [14]. That difference is the reason for a
+verification loop: a change can be right at each site and still leave the project
+broken. At Google, a workflow that finds the change locations and asks a model
+for the edits produced 74.45 % of the code changes in a study of 39 migrations [15],
+and an experience report describes several other migrations done in this way [16].
+
+**Dependency-aware editing.** Change impact analysis predicts which parts of a
+program a change affects [17]. Chianti, for example, reports the tests that a set of
+Java changes affects [18]. CodePlan is the closest work to ours. It plans a
+chain of model edits over a repository from a dependency analysis and a change
+impact analysis, and it feeds errors from a build or a static type checker into
+the next round of planning. It was evaluated on package migration in C# and on
+temporal edits in Python, against repair guided by those errors alone [19].
+
+<!-- SOURCE: every bracketed number is an entry in References, with the URL it was checked
+     against. Islam et al. figures (321 migrations; GPT-4o 94 % of changes, 64 % of migrations):
+     arXiv:2504.13272 abstract. Google figures (39 migrations, 74.45 %): arXiv:2504.09691
+     abstract. CodePlan's oracles and baselines: arXiv:2309.12499, "Oracles and Baselines". -->
+
+**The gap.** Dependency-ordered editing and test-driven repair are therefore both
+known. In the work reviewed here, we did not find a study of version migration that
+does three things together: uses the project's own test suite as the judge after
+every batch, scores completeness against a full list of call sites, and switches
+the recovery loop and the edit order on and off separately to measure what each one
+contributes. This paper does that, for one migration contract on a controlled corpus.
 
 ---
 
@@ -148,20 +185,18 @@ not a debugging aid but the deliverable audit log.
 
 ## 3.1 The state machine
 
-```
-[*] → MAP → PLAN → EDIT → TEST ─┬─ green ∧ batches remain ──→ EDIT (k+1)
-                                 ├─ green ∧ all done ────────→ SUCCESS
-                                 ├─ red ∧ attempts[sig] < N ─→ CORRECT → TEST
-                                 └─ red ∧ attempts[sig] ≥ N ─→ GIVE_UP
-```
+![Fig. 1. The agent. Five nodes share one state; the router after TEST decides what runs next. CORRECT calls a model only through the router, and only when the deterministic corrector is not in use.](figures/architecture.svg)
 
-The canonical rendering is the `stateDiagram-v2` figure in
-`docs/04_ARCHITECTURE_HLD_LLD.md` §2.1; the HLD component diagram is §1.1 of
-the same document. Both should be reproduced as figures in the typeset
-version (Figure 1: components; Figure 2: state machine).
+Figure 1 shows the components and the routes between them. After TEST there are
+four: green with batches left goes to EDIT for the next batch; green with none left
+ends in success; red with attempts left for that failure goes to CORRECT and back to
+TEST; and red with none left gives up. The state diagram and the component diagram
+are also in `docs/04_ARCHITECTURE_HLD_LLD.md`, §2.1 and §1.1.
 
 Each node is a pure `state → partial state update` function; side effects
 (file writes, sandbox invocations) are explicit rather than incidental.
+
+*Table 1. What each node reads, writes and changes.*
 
 | Node | Reads | Writes | Side effects |
 |---|---|---|---|
@@ -402,6 +437,8 @@ All five migrate the same contract, **T1**: `datetime.utcnow()` →
 `datetime.now(timezone.utc)`. Holding the contract fixed is what makes the
 factor that varies attributable.
 
+*Table 2. The five Tier-A tasks and the factor each one varies.*
+
 | Task | \|A\| | Files | Tests | Difficulty | The one factor it varies |
 |---|---|---|---|---|---|
 | `task01_datetime` | 1 | 1 | 5 | easy | Baseline. From-import style, single site. The control. |
@@ -550,7 +587,7 @@ and stopping. The corpus contains a live instance of the precision half:
 adds `from datetime import timezone` under a module-import binding is
 *correct-looking and wrong*, and only precision records it.
 
-The clearest argument for reporting M1 at all is the baseline row in §7.2:
+The clearest argument for reporting M1 at all is the baseline row in §7.3:
 `ruff` detects 100 % of the ground-truth sites on all five tasks and rewrites
 none of them, so its M1 recall after `--fix` is 0 % while M2 remains 100 %.
 A migration that never happened is indistinguishable from a successful one if
@@ -604,6 +641,8 @@ before it is paid in a failed run.
 exactly one thing about a named `baseline` (recovery on, dependency-ordered
 batches of 3, deterministic corrector). Eleven configurations run offline;
 two more (ablation C) require an API key.
+
+*Table 3. Ablations and their arms.*
 
 | Ablation | Arms | Question |
 |---|---|---|
@@ -662,10 +701,10 @@ with 10 (task, config) pairs skipped for want of a key.
 
 All figures in this section are drawn from `runs/benchmark/results.md` and
 `runs/benchmark/RESULTS_SUMMARY.md`, both generated from `results.json` at
-**2026-12-26T05:19:31Z**. Each claim carries an HTML comment naming its
-source table.
+**2026-12-26T06:24:37Z**. In the Markdown source of this paper,
+each claim carries a comment that names its source table.
 
-<!-- SOURCE: runs/benchmark/results.md line 3, "Generated 2026-12-26T05:19:31.057924+00:00 · 3 repeat(s) per (task, config)". -->
+<!-- SOURCE: runs/benchmark/results.md line 3, "Generated 2026-12-26T06:24:37.406220+00:00 · 3 repeat(s) per (task, config)". -->
 
 Three columns are constant across all 55 offline rows and are stated once
 rather than repeated: **M1 precision = 100.0**, **tokens = 0**, **cost =
@@ -681,63 +720,65 @@ verbatim from `runs/benchmark/results.md` §1.
 
 <!-- SOURCE: runs/benchmark/results.md §1 "The whole offline matrix", all 55 rows, transcribed without modification. -->
 
+*Table 4. Every task and configuration, mean ± spread over 3 repeats.*
+
 | task / config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `task01_datetime / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.02 |
-| `task01_datetime / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.04 |
-| `task01_datetime / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.04 |
-| `task01_datetime / no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.77 ±0.03 |
-| `task01_datetime / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.03 |
-| `task01_datetime / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.03 |
-| `task01_datetime / order-alphabetical-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.01 |
-| `task01_datetime / order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.02 |
-| `task01_datetime / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.03 |
-| `task01_datetime / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.81 ±0.01 |
-| `task01_datetime / order-fr3-violating-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.85 ±0.13 |
-| `task02_datetime_aliased / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.22 |
-| `task02_datetime_aliased / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.20 |
-| `task02_datetime_aliased / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.62 ±0.04 |
-| `task02_datetime_aliased / no-recovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.01 |
-| `task02_datetime_aliased / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.84 ±0.06 |
-| `task02_datetime_aliased / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.64 ±0.14 |
-| `task02_datetime_aliased / order-alphabetical-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.01 |
-| `task02_datetime_aliased / order-dependency-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.88 ±0.21 |
-| `task02_datetime_aliased / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.65 ±0.16 |
-| `task02_datetime_aliased / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.62 ±0.03 |
-| `task02_datetime_aliased / order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.03 |
-| `task03_half_migration / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.69 ±0.08 |
-| `task03_half_migration / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.14 ±0.23 |
-| `task03_half_migration / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.73 ±0.04 |
-| `task03_half_migration / no-recovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.88 ±0.23 |
-| `task03_half_migration / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.85 ±0.01 |
-| `task03_half_migration / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.16 ±0.34 |
-| `task03_half_migration / order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.31 ±0.16 |
-| `task03_half_migration / order-dependency-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.83 ±0.02 |
-| `task03_half_migration / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.69 ±0.06 |
-| `task03_half_migration / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.15 ±0.18 |
-| `task03_half_migration / order-fr3-violating-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.26 ±0.03 |
-| `task04_multimodule / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.77 ±0.06 |
-| `task04_multimodule / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.86 ±0.04 |
-| `task04_multimodule / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.83 ±0.03 |
-| `task04_multimodule / no-recovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 1.84 ±0.07 |
-| `task04_multimodule / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 7 | 0 | 0.0000 | 1.55 ±0.05 |
-| `task04_multimodule / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 3.66 ±0.09 |
-| `task04_multimodule / order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 11 | 0 | 0.0000 | 2.29 ±0.15 |
-| `task04_multimodule / order-dependency-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 1.90 ±0.10 |
-| `task04_multimodule / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 4.43 ±0.07 |
-| `task04_multimodule / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 4.47 ±0.18 |
-| `task04_multimodule / order-fr3-violating-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 72.7 | 3 | 0 | 7 | 0 | 0.0000 | 1.39 ±0.02 |
-| `task05_signature_break / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.25 ±0.07 |
-| `task05_signature_break / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.11 ±0.14 |
-| `task05_signature_break / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.26 ±0.05 |
-| `task05_signature_break / no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.27 ±0.07 |
-| `task05_signature_break / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 2.12 ±0.09 |
-| `task05_signature_break / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 19 | 0 | 0.0000 | 4.31 ±0.13 |
-| `task05_signature_break / order-alphabetical-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 0.0 | 14 | 0 | 7 | 0 | 0.0000 | 1.43 ±0.04 |
-| `task05_signature_break / order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.05 ±0.08 |
-| `task05_signature_break / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 13 | 0 | 0.0000 | 2.84 ±0.02 |
-| `task05_signature_break / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 3.67 ±0.19 |
-| `task05_signature_break / order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 78.6 | 3 | 0 | 9 | 0 | 0.0000 | 1.79 ±0.04 |
+| `task01_datetime / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.02 |
+| `task01_datetime / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.02 |
+| `task01_datetime / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.01 |
+| `task01_datetime / no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.01 |
+| `task01_datetime / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.91 ±0.38 |
+| `task01_datetime / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.81 ±0.03 |
+| `task01_datetime / order-alphabetical-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.91 ±0.27 |
+| `task01_datetime / order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.95 ±0.33 |
+| `task01_datetime / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.01 |
+| `task01_datetime / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.01 |
+| `task01_datetime / order-fr3-violating-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.01 |
+| `task02_datetime_aliased / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.61 ±0.04 |
+| `task02_datetime_aliased / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.63 ±0.04 |
+| `task02_datetime_aliased / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.69 ±0.12 |
+| `task02_datetime_aliased / no-recovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.81 ±0.04 |
+| `task02_datetime_aliased / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.93 ±0.24 |
+| `task02_datetime_aliased / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.66 ±0.06 |
+| `task02_datetime_aliased / order-alphabetical-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.98 ±0.27 |
+| `task02_datetime_aliased / order-dependency-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 1.08 ±0.24 |
+| `task02_datetime_aliased / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.61 ±0.03 |
+| `task02_datetime_aliased / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.71 ±0.31 |
+| `task02_datetime_aliased / order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.85 ±0.10 |
+| `task03_half_migration / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.71 ±0.02 |
+| `task03_half_migration / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.08 ±0.13 |
+| `task03_half_migration / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.74 ±0.06 |
+| `task03_half_migration / no-recovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.82 ±0.03 |
+| `task03_half_migration / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.88 ±0.04 |
+| `task03_half_migration / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.14 ±0.23 |
+| `task03_half_migration / order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.28 ±0.03 |
+| `task03_half_migration / order-dependency-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.92 ±0.07 |
+| `task03_half_migration / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.74 ±0.02 |
+| `task03_half_migration / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.16 ±0.09 |
+| `task03_half_migration / order-fr3-violating-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.24 ±0.04 |
+| `task04_multimodule / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.83 ±0.19 |
+| `task04_multimodule / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.90 ±0.02 |
+| `task04_multimodule / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.91 ±0.13 |
+| `task04_multimodule / no-recovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 1.89 ±0.18 |
+| `task04_multimodule / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 7 | 0 | 0.0000 | 1.55 ±0.06 |
+| `task04_multimodule / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 3.74 ±0.11 |
+| `task04_multimodule / order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 11 | 0 | 0.0000 | 2.34 ±0.13 |
+| `task04_multimodule / order-dependency-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 2.04 ±0.07 |
+| `task04_multimodule / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 4.53 ±0.07 |
+| `task04_multimodule / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 6.21 ±4.75 |
+| `task04_multimodule / order-fr3-violating-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 72.7 | 3 | 0 | 7 | 0 | 0.0000 | 1.43 ±0.05 |
+| `task05_signature_break / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.25 ±0.03 |
+| `task05_signature_break / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.10 ±0.03 |
+| `task05_signature_break / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.39 ±0.27 |
+| `task05_signature_break / no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.23 ±0.03 |
+| `task05_signature_break / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 2.07 ±0.07 |
+| `task05_signature_break / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 19 | 0 | 0.0000 | 4.43 ±0.18 |
+| `task05_signature_break / order-alphabetical-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 0.0 | 14 | 0 | 7 | 0 | 0.0000 | 1.42 ±0.01 |
+| `task05_signature_break / order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.23 ±0.10 |
+| `task05_signature_break / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 13 | 0 | 0.0000 | 3.02 ±0.28 |
+| `task05_signature_break / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 4.34 ±0.46 |
+| `task05_signature_break / order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 78.6 | 3 | 0 | 9 | 0 | 0.0000 | 1.78 ±0.02 |
 
 Spread is `0` on every metric except wall clock in all 55 rows, as expected of
 a path with no model call.
@@ -751,6 +792,12 @@ regression the agent cannot repair; with it enabled all 5 finish at M1 100 % /
 M2 100 % / 0 regressions — and the two tasks that do not move are the two
 where nothing ever breaks, which is what makes them controls rather than
 counter-evidence.**
+
+![Fig. 2. Recovery loop on and off, for each task: M1 recall and M2 pass rate, computed from `results.json`. Three repeats per bar; the spread is zero.](figures/loop_ablation.svg)
+
+Figure 2 and Table 5 show the result for each task.
+
+*Table 5. Recovery loop on and off.*
 
 | task | loop on (`baseline`) | loop off (`no-recovery`) |
 |---|---|---|
@@ -787,6 +834,8 @@ added it (§3.5), and its only measurement is the second blind task (§7.10).
 and rewrites zero of them, so its M1 recall after running with `--fix` is 0 %
 on every task — and because it changes nothing, the suite stays green, which
 is exactly why M2 alone cannot tell you a migration did not happen.**
+
+*Table 6. Static tools on the five tasks.*
 
 | task | \|A\| | ruff detected | ruff fixed | M1 after fix | suite after fix | pyupgrade detected |
 |---|---|---|---|---|---|---|
@@ -830,6 +879,8 @@ With the CORRECT loop disabled and one file per batch, dependency order
 completes `task05_signature_break` green while both arbitrary orders give up
 with a red suite; on the other four tasks all three orders break, so this
 half of the claim rests on `task05` alone.
+
+*Table 7. Edit order with the loop off, one file per batch.*
 
 | task | dependency | file-name | dependents-first |
 |---|---|---|---|
@@ -884,6 +935,8 @@ weaker claim than (c-i).
 
 Mean corrective edits, one file per batch, recovery on (lower is better):
 
+*Table 8. Corrective edits by edit order, one file per batch, loop on.*
+
 | task | dependency (`batch-1`) | file-name (`-b1`) | dependents-first (`-b1`) |
 |---|---|---|---|
 | `task01_datetime` | 0 | 0 | 0 |
@@ -924,6 +977,8 @@ Batch size caps how many files one EDIT touches before the suite runs again:
 smaller batches localize a failure more precisely and cost more TEST steps.
 On this corpus the effect on *outcome* is nil and the effect on *cost* is
 small and confined to two tasks.
+
+*Table 9. Batch size: steps and corrective edits.*
 
 | task | steps @ batch 1 | steps @ batch 3 | steps @ batch 5 | corrective edits (all three) |
 |---|---|---|---|---|
@@ -976,14 +1031,14 @@ Unlike §7.1–§7.6, this subsection and the three after it draw on
 `corpus/edge/results.json`, `runs/benchmark/ablation-e/results.json`, the two
 blind tasks' `results.json` and the archived live evidence, not on the P5 matrix.
 
-The agent at version 0.4.1 gives the expected verdict for the expected
-reason on **39 of 39** edge cases (generated 2026-12-26T05:25:02Z). Building
+The agent at version 0.4.2 gives the expected verdict for the expected
+reason on **39 of 39** edge cases (generated 2026-12-26T06:30:12Z). Building
 the suite surfaced 17 defects in the verdict path, each now pinned by a
 regression test that fails on the pre-fix code and passes on the current agent
 (§8.1).
 
-<!-- SOURCE: corpus/edge/results.json — agent_version "0.4.1", generated_at
-     2026-12-26T05:25:02+00:00, passed 39, total 39 (also corpus/edge/RESULTS.md line 3).
+<!-- SOURCE: corpus/edge/results.json — agent_version "0.4.2", generated_at
+     2026-12-26T06:30:12+00:00, passed 39, total 39 (also corpus/edge/RESULTS.md line 3).
      Defect count: the rows of the §8.1 fix table. -->
 
 ## 7.8 Ablation E — experience store
@@ -1000,6 +1055,8 @@ gains from hints.
 <!-- SOURCE: runs/benchmark/ablation-e/results.json experience_warmup — 27 train_tasks, fixes 1,
      by_class {"behaviour": 1}; runs/benchmark/ablation-e/results.md §2E prose. -->
 
+*Table 10. Ablation E: experience store off and warm.*
+
 | task | config | outcome | corrections | tokens | hints served | hint chars |
 |---|---|---|---|---|---|---|
 | task01_datetime | `memory-off` | 3× success | 0.0 | 0 | 0.0 | 0 |
@@ -1014,7 +1071,7 @@ gains from hints.
 | task05_signature_break | `memory-warm` | 3× success | 0.0 | 0 | 0.0 | 0 |
 
 <!-- SOURCE: runs/benchmark/ablation-e/results.md §2E "Experience store OFF vs pre-warmed", spliced
-     verbatim (generated 2026-12-26T05:21:52Z, 3 repeats per task and config). -->
+     verbatim (generated 2026-12-26T06:26:56Z, 3 repeats per task and config). -->
 
 With nothing to replay, the control gives up on the three tasks that need a
 corrective edit: `task02`, `task03` and `task04`. The warm store turns two of
@@ -1045,6 +1102,8 @@ criteria, failing the same way every time. The codemod migrates both call
 sites correctly. The one failing test is the `EPOCH` subtraction in
 `report.py`, and no corrective edit is ever made: with recover tokens 0 in
 every run, the patch-writing role is never called (§8.2).
+
+*Table 11. Blind task 1: pass criteria and evidence.*
 
 | # | pass criterion | result | evidence (r1 / r2 / r3) |
 |---|---|---|---|
@@ -1220,6 +1279,8 @@ the timeout is what gets reported.
 <!-- SOURCE: commit bb1dd07, "sandbox" bullet; src/mra/sandbox/runner.py, the stale pytest_raw.json /
      ruff.json / coverage.json unlink before each run; found by edge case edit_causes_infinite_loop. -->
 
+*Table 12. Verdict defects found by the edge suite.*
+
 | class | defect fixed | regression test |
 |---|---|---|
 | test oracle | a suite killed by the timeout was read from the stale pre-migration report | `test_sandbox.py::test_timeout_after_a_green_run_is_not_read_as_green` |
@@ -1311,14 +1372,14 @@ proxy variable or a redirect, unredacted. No logged defects remain open (§9).
      re-derived by verify_paper.py. -->
 
 **None of the bugs affected a published number.** `results.json`, the source
-of every figure in §7.1–§7.6, was re-run on v0.4.1 with every fix in
-(commit `4cf3463`). Its scientific payload is identical to the one first published
+of every figure in §7.1–§7.6, was re-run on v0.4.2 with every fix in
+(commit `d9d0345`). Its scientific payload is identical to the one first published
 in commit `c4815e8` in 165 of 165 rows; only timestamps, run IDs and wall-clock
 times moved. The live and blind figures (§7.8–§7.10) come from runs whose final trees the gold
 check compared with gold: all 36 are clean, so no dropped file tail,
 overwritten module or copied-in outside file reached them.
 
-<!-- SOURCE: runs/benchmark/results.json at commit 4cf3463 and at commit c4815e8, compared row by row by
+<!-- SOURCE: runs/benchmark/results.json at commit d9d0345 and at commit c4815e8, compared row by row by
      verify_paper.py; BUGS.md "Fixed" (matrix
      re-run line); runs/benchmark/live/evidence/GOLD_CHECK.md "Result: 36 runs, 36 clean". -->
 
@@ -1448,25 +1509,82 @@ reported as a count alongside the percentage (§5.2).
 
 # 10. Conclusion
 
-> **STUB — outline only. Do not ghost-write.**
+We built an agent that carries out a version migration across a Python codebase. It
+finds every call site, plans the edits in dependency order, applies them as
+codemods, runs the project's tests in a sandbox after each batch, and repairs what
+its own edits broke. Every run ends in a verdict with its evidence.
 
-- Restate what was built and what was measured, in two sentences, without
-  new claims.
-- The one-line version of each result: loop load-bearing; static tools detect
-  but do not fix; ordering is cost in general and correctness in the
-  constructed case.
-- The methodological point worth generalizing: an ablation is only as good as
-  the fixture that can separate its arms — `task01`–`task04` could not
-  separate the orders, and building `task05` was a *result*, not a detour.
-- Future work, one clause each: Tier-B external validity; a second migration
-  family to exercise the rest of the failure taxonomy; the live-model arms;
-  an editor expressive enough to represent arity changes.
-- Closing sentence — no new claims.
+On five controlled tasks, all five migrations finish with the recovery loop on, and
+three of the five fail with it off (§7.2). Ruff detects the old calls but
+fixes none, and pyupgrade detects none (§7.3). Edit order is mostly a cost. With the loop on, no order
+changed a verdict; with it off, dependency order was the only one that completed
+`task05` (§7.4). We learned as much from the corpus as from the agent. The first four
+tasks could not separate the edit orders, and only a task built for that purpose
+showed the difference. An ablation is only as good as the tasks that can tell its
+arms apart.
+
+The limits are plain. The evidence covers one migration family, on small
+repositories that the author wrote. No real open-source project has been migrated
+yet. The benchmark uses a deterministic corrector, so it measures the loop and not a
+model's skill. The live-model results are archived runs of a model that is no longer
+available to this project, so they cannot be repeated on that model. Repair of
+breaks outside the call sites rests on a single task (§9).
+
+Future work follows from these limits: real migration pull requests as test cases;
+a second migration family, with an editor that can express changes in a function's
+arguments; the live experiments on a model that others can also run; and more
+tasks that break outside the call sites, including a new run of `task06` with the
+repair that v0.3.0 added.
+
+<!-- SOURCE: restates §7.2, §7.3, §7.4 and §9; no new figure. -->
+
+---
+
+# Acknowledgements
+
+The author thanks Dr Nimrita Koul, REVA University, who guided this project.
+
+AI coding assistants (Claude Code) were used for parts of the code, tests and
+drafting; the author reviewed, ran and verified all of it.
 
 ---
 
 # References
 
-> **STUB.** To be filled from `docs/02_LITERATURE_REVIEW.md` once each entry
-> is verified. Every `[CITE: ...]` placeholder in §2 must resolve to an entry
-> here. Do not add a reference that has not been checked against the source.
+[1] M. Monperrus, "Automatic software repair: A bibliography," *ACM Comput. Surv.*, vol. 51, no. 1, pp. 1–24, 2018. <https://doi.org/10.1145/3105906>
+
+[2] C. Le Goues, M. Pradel, and A. Roychoudhury, "Automated program repair," *Commun. ACM*, vol. 62, no. 12, pp. 56–65, 2019. <https://doi.org/10.1145/3318162>
+
+[3] C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, and K. Narasimhan, "SWE-bench: Can language models resolve real-world GitHub issues?" in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2024. <https://arxiv.org/abs/2310.06770>
+
+[4] S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. Narasimhan, and Y. Cao, "ReAct: Synergizing reasoning and acting in language models," arXiv:2210.03629, 2022. <https://arxiv.org/abs/2210.03629>
+
+[5] J. Yang, C. E. Jimenez, A. Wettig, K. Lieret, S. Yao, K. Narasimhan, and O. Press, "SWE-agent: Agent-computer interfaces enable automated software engineering," in *Adv. Neural Inf. Process. Syst.*, vol. 37, 2024, pp. 50528–50652. <https://arxiv.org/abs/2405.15793>
+
+[6] X. Wang, Y. Chen, L. Yuan, Y. Zhang, Y. Li, H. Peng, and H. Ji, "Executable code actions elicit better LLM agents," in *Proc. 41st Int. Conf. Mach. Learn. (ICML)*, PMLR vol. 235, 2024, pp. 50208–50232. <https://proceedings.mlr.press/v235/wang24h.html>
+
+[7] X. Wang *et al.*, "OpenHands: An open platform for AI software developers as generalist agents," in *Proc. Int. Conf. Learn. Represent. (ICLR)*, 2025. <https://arxiv.org/abs/2407.16741>
+
+[8] C. S. Xia, Y. Deng, S. Dunn, and L. Zhang, "Demystifying LLM-based software engineering agents," *Proc. ACM Softw. Eng.*, vol. 2, no. FSE, pp. 801–824, 2025. <https://doi.org/10.1145/3715754>
+
+[9] LangChain, "LangGraph overview." Accessed: Dec. 26, 2026. <https://docs.langchain.com/oss/python/langgraph/overview>
+
+[10] M. Lamothe, Y.-G. Guéhéneuc, and W. Shang, "A systematic review of API evolution literature," *ACM Comput. Surv.*, vol. 54, no. 8, pp. 1–36, 2021. <https://doi.org/10.1145/3470133>
+
+[11] "LibCST documentation." Accessed: Dec. 26, 2026. <https://libcst.readthedocs.io/en/latest/>
+
+[12] Astral, "Ruff rules." Accessed: Dec. 26, 2026. <https://docs.astral.sh/ruff/rules/>
+
+[13] A. Sottile, "pyupgrade." GitHub repository. Accessed: Dec. 26, 2026. <https://github.com/asottile/pyupgrade>
+
+[14] M. M. Islam, A. K. Jha, M. Mahmoud, I. Akhmetov, and S. Nadi, "An empirical study of Python library migration using large language models," arXiv:2504.13272, 2025. <https://arxiv.org/abs/2504.13272>
+
+[15] C. Ziftci, S. Nikolov, A. Sjövall, B. Kim, D. Codecasa, and M. Kim, "Migrating code at scale with LLMs at Google," in *Proc. 33rd ACM Int. Conf. Found. Softw. Eng.*, 2025, pp. 162–173. <https://doi.org/10.1145/3696630.3728542>
+
+[16] S. Nikolov, D. Codecasa, A. Sjovall, M. Tabachnyk, S. Chandra, S. Taneja, and C. Ziftci, "How is Google using AI for internal code migrations?" arXiv:2501.06972, 2025. <https://arxiv.org/abs/2501.06972>
+
+[17] B. Li, X. Sun, H. Leung, and S. Zhang, "A survey of code-based change impact analysis techniques," *Softw. Test. Verif. Reliab.*, vol. 23, no. 8, pp. 613–646, 2013. <https://doi.org/10.1002/stvr.1475>
+
+[18] X. Ren, F. Shah, F. Tip, B. G. Ryder, and O. Chesley, "Chianti: A tool for change impact analysis of Java programs," in *Proc. 19th ACM SIGPLAN Conf. Object-Oriented Program., Syst., Lang., Appl. (OOPSLA)*, 2004, pp. 432–448. <https://doi.org/10.1145/1028976.1029012>
+
+[19] R. Bairi, A. Sonwane, A. Kanade, V. D. C., A. Iyer, S. Parthasarathy, S. Rajamani, B. Ashok, and S. Shet, "CodePlan: Repository-level coding using LLMs and planning," *Proc. ACM Softw. Eng.*, vol. 1, no. FSE, pp. 675–698, 2024. <https://doi.org/10.1145/3643757>

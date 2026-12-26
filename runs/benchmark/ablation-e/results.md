@@ -1,6 +1,6 @@
 # Benchmark results — Tier A
 
-Generated 2026-12-26T05:21:52.341528+00:00 · 3 repeat(s) per (task, config) · mean ±spread across repeats.
+Generated 2026-12-26T06:26:56.906417+00:00 · 3 repeat(s) per (task, config) · mean ±spread across repeats.
 
 Every row is one agent configuration on one task. `baseline` is the reference (recovery on, dependency-ordered batches of 3, deterministic corrector); every other configuration changes exactly one thing about it (docs/05 §3).
 
@@ -10,16 +10,16 @@ Every (task, configuration) pair in one table — the paper's reference grid. Th
 
 | task / config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `task01_datetime / memory-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.77 ±0.02 |
-| `task01_datetime / memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.04 |
-| `task02_datetime_aliased / memory-off` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 3 | 11 | 0 | 0.0000 | 2.00 ±0.09 |
-| `task02_datetime_aliased / memory-warm` | 3× gave_up | 100.0 | 100.0 | 100.0 | 80.0 | 1 | 4 | 13 | 0 | 0.0000 | 2.52 ±0.20 |
-| `task03_half_migration / memory-off` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 3 | 11 | 0 | 0.0000 | 2.11 ±0.01 |
-| `task03_half_migration / memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.03 |
-| `task04_multimodule / memory-off` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 9 | 27 | 0 | 0.0000 | 6.60 ±0.04 |
-| `task04_multimodule / memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.76 ±0.02 |
-| `task05_signature_break / memory-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.29 ±0.03 |
-| `task05_signature_break / memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.27 ±0.07 |
+| `task01_datetime / memory-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.06 |
+| `task01_datetime / memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.76 ±0.02 |
+| `task02_datetime_aliased / memory-off` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 3 | 11 | 0 | 0.0000 | 1.98 ±0.02 |
+| `task02_datetime_aliased / memory-warm` | 3× gave_up | 100.0 | 100.0 | 100.0 | 80.0 | 1 | 4 | 13 | 0 | 0.0000 | 2.42 ±0.03 |
+| `task03_half_migration / memory-off` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 3 | 11 | 0 | 0.0000 | 2.07 ±0.03 |
+| `task03_half_migration / memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.04 |
+| `task04_multimodule / memory-off` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 9 | 27 | 0 | 0.0000 | 6.46 ±0.06 |
+| `task04_multimodule / memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.78 ±0.34 |
+| `task05_signature_break / memory-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.22 ±0.03 |
+| `task05_signature_break / memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.22 ±0.02 |
 
 ## 1b. Per task, per configuration
 
@@ -27,36 +27,36 @@ Every (task, configuration) pair in one table — the paper's reference grid. Th
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `memory-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.77 ±0.02 |
-| `memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.04 |
+| `memory-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.06 |
+| `memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.76 ±0.02 |
 
 ### task02_datetime_aliased
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `memory-off` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 3 | 11 | 0 | 0.0000 | 2.00 ±0.09 |
-| `memory-warm` | 3× gave_up | 100.0 | 100.0 | 100.0 | 80.0 | 1 | 4 | 13 | 0 | 0.0000 | 2.52 ±0.20 |
+| `memory-off` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 3 | 11 | 0 | 0.0000 | 1.98 ±0.02 |
+| `memory-warm` | 3× gave_up | 100.0 | 100.0 | 100.0 | 80.0 | 1 | 4 | 13 | 0 | 0.0000 | 2.42 ±0.03 |
 
 ### task03_half_migration
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `memory-off` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 3 | 11 | 0 | 0.0000 | 2.11 ±0.01 |
-| `memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.03 |
+| `memory-off` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 3 | 11 | 0 | 0.0000 | 2.07 ±0.03 |
+| `memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.04 |
 
 ### task04_multimodule
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `memory-off` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 9 | 27 | 0 | 0.0000 | 6.60 ±0.04 |
-| `memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.76 ±0.02 |
+| `memory-off` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 9 | 27 | 0 | 0.0000 | 6.46 ±0.06 |
+| `memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.78 ±0.34 |
 
 ### task05_signature_break
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `memory-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.29 ±0.03 |
-| `memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.27 ±0.07 |
+| `memory-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.22 ±0.03 |
+| `memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.22 ±0.02 |
 
 ## 2. Ablations
 

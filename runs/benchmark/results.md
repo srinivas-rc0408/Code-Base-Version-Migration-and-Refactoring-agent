@@ -1,6 +1,6 @@
 # Benchmark results — Tier A
 
-Generated 2026-12-26T05:19:31.057924+00:00 · 3 repeat(s) per (task, config) · mean ±spread across repeats.
+Generated 2026-12-26T06:24:37.406220+00:00 · 3 repeat(s) per (task, config) · mean ±spread across repeats.
 
 Every row is one agent configuration on one task. `baseline` is the reference (recovery on, dependency-ordered batches of 3, deterministic corrector); every other configuration changes exactly one thing about it (docs/05 §3).
 
@@ -10,61 +10,61 @@ Every (task, configuration) pair in one table — the paper's reference grid. Th
 
 | task / config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `task01_datetime / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.02 |
-| `task01_datetime / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.04 |
-| `task01_datetime / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.04 |
-| `task01_datetime / no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.77 ±0.03 |
-| `task01_datetime / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.03 |
-| `task01_datetime / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.03 |
-| `task01_datetime / order-alphabetical-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.01 |
-| `task01_datetime / order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.02 |
-| `task01_datetime / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.03 |
-| `task01_datetime / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.81 ±0.01 |
-| `task01_datetime / order-fr3-violating-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.85 ±0.13 |
-| `task02_datetime_aliased / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.22 |
-| `task02_datetime_aliased / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.20 |
-| `task02_datetime_aliased / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.62 ±0.04 |
-| `task02_datetime_aliased / no-recovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.01 |
-| `task02_datetime_aliased / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.84 ±0.06 |
-| `task02_datetime_aliased / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.64 ±0.14 |
-| `task02_datetime_aliased / order-alphabetical-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.01 |
-| `task02_datetime_aliased / order-dependency-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.88 ±0.21 |
-| `task02_datetime_aliased / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.65 ±0.16 |
-| `task02_datetime_aliased / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.62 ±0.03 |
-| `task02_datetime_aliased / order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.03 |
-| `task03_half_migration / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.69 ±0.08 |
-| `task03_half_migration / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.14 ±0.23 |
-| `task03_half_migration / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.73 ±0.04 |
-| `task03_half_migration / no-recovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.88 ±0.23 |
-| `task03_half_migration / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.85 ±0.01 |
-| `task03_half_migration / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.16 ±0.34 |
-| `task03_half_migration / order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.31 ±0.16 |
-| `task03_half_migration / order-dependency-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.83 ±0.02 |
-| `task03_half_migration / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.69 ±0.06 |
-| `task03_half_migration / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.15 ±0.18 |
-| `task03_half_migration / order-fr3-violating-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.26 ±0.03 |
-| `task04_multimodule / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.77 ±0.06 |
-| `task04_multimodule / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.86 ±0.04 |
-| `task04_multimodule / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.83 ±0.03 |
-| `task04_multimodule / no-recovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 1.84 ±0.07 |
-| `task04_multimodule / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 7 | 0 | 0.0000 | 1.55 ±0.05 |
-| `task04_multimodule / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 3.66 ±0.09 |
-| `task04_multimodule / order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 11 | 0 | 0.0000 | 2.29 ±0.15 |
-| `task04_multimodule / order-dependency-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 1.90 ±0.10 |
-| `task04_multimodule / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 4.43 ±0.07 |
-| `task04_multimodule / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 4.47 ±0.18 |
-| `task04_multimodule / order-fr3-violating-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 72.7 | 3 | 0 | 7 | 0 | 0.0000 | 1.39 ±0.02 |
-| `task05_signature_break / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.25 ±0.07 |
-| `task05_signature_break / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.11 ±0.14 |
-| `task05_signature_break / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.26 ±0.05 |
-| `task05_signature_break / no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.27 ±0.07 |
-| `task05_signature_break / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 2.12 ±0.09 |
-| `task05_signature_break / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 19 | 0 | 0.0000 | 4.31 ±0.13 |
-| `task05_signature_break / order-alphabetical-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 0.0 | 14 | 0 | 7 | 0 | 0.0000 | 1.43 ±0.04 |
-| `task05_signature_break / order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.05 ±0.08 |
-| `task05_signature_break / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 13 | 0 | 0.0000 | 2.84 ±0.02 |
-| `task05_signature_break / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 3.67 ±0.19 |
-| `task05_signature_break / order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 78.6 | 3 | 0 | 9 | 0 | 0.0000 | 1.79 ±0.04 |
+| `task01_datetime / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.02 |
+| `task01_datetime / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.02 |
+| `task01_datetime / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.01 |
+| `task01_datetime / no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.01 |
+| `task01_datetime / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.91 ±0.38 |
+| `task01_datetime / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.81 ±0.03 |
+| `task01_datetime / order-alphabetical-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.91 ±0.27 |
+| `task01_datetime / order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.95 ±0.33 |
+| `task01_datetime / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.01 |
+| `task01_datetime / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.01 |
+| `task01_datetime / order-fr3-violating-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.01 |
+| `task02_datetime_aliased / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.61 ±0.04 |
+| `task02_datetime_aliased / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.63 ±0.04 |
+| `task02_datetime_aliased / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.69 ±0.12 |
+| `task02_datetime_aliased / no-recovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.81 ±0.04 |
+| `task02_datetime_aliased / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.93 ±0.24 |
+| `task02_datetime_aliased / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.66 ±0.06 |
+| `task02_datetime_aliased / order-alphabetical-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.98 ±0.27 |
+| `task02_datetime_aliased / order-dependency-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 1.08 ±0.24 |
+| `task02_datetime_aliased / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.61 ±0.03 |
+| `task02_datetime_aliased / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.71 ±0.31 |
+| `task02_datetime_aliased / order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.85 ±0.10 |
+| `task03_half_migration / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.71 ±0.02 |
+| `task03_half_migration / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.08 ±0.13 |
+| `task03_half_migration / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.74 ±0.06 |
+| `task03_half_migration / no-recovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.82 ±0.03 |
+| `task03_half_migration / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.88 ±0.04 |
+| `task03_half_migration / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.14 ±0.23 |
+| `task03_half_migration / order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.28 ±0.03 |
+| `task03_half_migration / order-dependency-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.92 ±0.07 |
+| `task03_half_migration / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.74 ±0.02 |
+| `task03_half_migration / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.16 ±0.09 |
+| `task03_half_migration / order-fr3-violating-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.24 ±0.04 |
+| `task04_multimodule / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.83 ±0.19 |
+| `task04_multimodule / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.90 ±0.02 |
+| `task04_multimodule / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.91 ±0.13 |
+| `task04_multimodule / no-recovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 1.89 ±0.18 |
+| `task04_multimodule / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 7 | 0 | 0.0000 | 1.55 ±0.06 |
+| `task04_multimodule / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 3.74 ±0.11 |
+| `task04_multimodule / order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 11 | 0 | 0.0000 | 2.34 ±0.13 |
+| `task04_multimodule / order-dependency-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 2.04 ±0.07 |
+| `task04_multimodule / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 4.53 ±0.07 |
+| `task04_multimodule / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 6.21 ±4.75 |
+| `task04_multimodule / order-fr3-violating-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 72.7 | 3 | 0 | 7 | 0 | 0.0000 | 1.43 ±0.05 |
+| `task05_signature_break / baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.25 ±0.03 |
+| `task05_signature_break / batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.10 ±0.03 |
+| `task05_signature_break / batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.39 ±0.27 |
+| `task05_signature_break / no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.23 ±0.03 |
+| `task05_signature_break / order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 2.07 ±0.07 |
+| `task05_signature_break / order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 19 | 0 | 0.0000 | 4.43 ±0.18 |
+| `task05_signature_break / order-alphabetical-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 0.0 | 14 | 0 | 7 | 0 | 0.0000 | 1.42 ±0.01 |
+| `task05_signature_break / order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.23 ±0.10 |
+| `task05_signature_break / order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 13 | 0 | 0.0000 | 3.02 ±0.28 |
+| `task05_signature_break / order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 4.34 ±0.46 |
+| `task05_signature_break / order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 78.6 | 3 | 0 | 9 | 0 | 0.0000 | 1.78 ±0.02 |
 
 ## 1b. Per task, per configuration
 
@@ -72,81 +72,81 @@ Every (task, configuration) pair in one table — the paper's reference grid. Th
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.02 |
-| `no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.77 ±0.03 |
-| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.03 |
-| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.03 |
-| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.03 |
-| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.81 ±0.01 |
-| `order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.02 |
-| `order-alphabetical-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.01 |
-| `order-fr3-violating-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.85 ±0.13 |
-| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.04 |
-| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.04 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.02 |
+| `no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.01 |
+| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.91 ±0.38 |
+| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.01 |
+| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.81 ±0.03 |
+| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.01 |
+| `order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.95 ±0.33 |
+| `order-alphabetical-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.91 ±0.27 |
+| `order-fr3-violating-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.01 |
+| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.02 |
+| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.01 |
 
 ### task02_datetime_aliased
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.22 |
-| `no-recovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.01 |
-| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.84 ±0.06 |
-| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.65 ±0.16 |
-| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.64 ±0.14 |
-| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.62 ±0.03 |
-| `order-dependency-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.88 ±0.21 |
-| `order-alphabetical-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.01 |
-| `order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.03 |
-| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.20 |
-| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.62 ±0.04 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.61 ±0.04 |
+| `no-recovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.81 ±0.04 |
+| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.93 ±0.24 |
+| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.61 ±0.03 |
+| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.66 ±0.06 |
+| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.71 ±0.31 |
+| `order-dependency-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 1.08 ±0.24 |
+| `order-alphabetical-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.98 ±0.27 |
+| `order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.85 ±0.10 |
+| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.63 ±0.04 |
+| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.69 ±0.12 |
 
 ### task03_half_migration
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.69 ±0.08 |
-| `no-recovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.88 ±0.23 |
-| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.85 ±0.01 |
-| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.69 ±0.06 |
-| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.16 ±0.34 |
-| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.15 ±0.18 |
-| `order-dependency-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.83 ±0.02 |
-| `order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.31 ±0.16 |
-| `order-fr3-violating-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.26 ±0.03 |
-| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.14 ±0.23 |
-| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.73 ±0.04 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.71 ±0.02 |
+| `no-recovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.82 ±0.03 |
+| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.88 ±0.04 |
+| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.74 ±0.02 |
+| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.14 ±0.23 |
+| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.16 ±0.09 |
+| `order-dependency-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.92 ±0.07 |
+| `order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.28 ±0.03 |
+| `order-fr3-violating-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.24 ±0.04 |
+| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.08 ±0.13 |
+| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.74 ±0.06 |
 
 ### task04_multimodule
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.77 ±0.06 |
-| `no-recovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 1.84 ±0.07 |
-| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 7 | 0 | 0.0000 | 1.55 ±0.05 |
-| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 4.43 ±0.07 |
-| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 3.66 ±0.09 |
-| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 4.47 ±0.18 |
-| `order-dependency-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 1.90 ±0.10 |
-| `order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 11 | 0 | 0.0000 | 2.29 ±0.15 |
-| `order-fr3-violating-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 72.7 | 3 | 0 | 7 | 0 | 0.0000 | 1.39 ±0.02 |
-| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.86 ±0.04 |
-| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.83 ±0.03 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.83 ±0.19 |
+| `no-recovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 1.89 ±0.18 |
+| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 7 | 0 | 0.0000 | 1.55 ±0.06 |
+| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 4.53 ±0.07 |
+| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 3.74 ±0.11 |
+| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 6.21 ±4.75 |
+| `order-dependency-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 2.04 ±0.07 |
+| `order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 11 | 0 | 0.0000 | 2.34 ±0.13 |
+| `order-fr3-violating-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 72.7 | 3 | 0 | 7 | 0 | 0.0000 | 1.43 ±0.05 |
+| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.90 ±0.02 |
+| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.91 ±0.13 |
 
 ### task05_signature_break
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.25 ±0.07 |
-| `no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.27 ±0.07 |
-| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 2.12 ±0.09 |
-| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 13 | 0 | 0.0000 | 2.84 ±0.02 |
-| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 19 | 0 | 0.0000 | 4.31 ±0.13 |
-| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 3.67 ±0.19 |
-| `order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.05 ±0.08 |
-| `order-alphabetical-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 0.0 | 14 | 0 | 7 | 0 | 0.0000 | 1.43 ±0.04 |
-| `order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 78.6 | 3 | 0 | 9 | 0 | 0.0000 | 1.79 ±0.04 |
-| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.11 ±0.14 |
-| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.26 ±0.05 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.25 ±0.03 |
+| `no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.23 ±0.03 |
+| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 2.07 ±0.07 |
+| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 13 | 0 | 0.0000 | 3.02 ±0.28 |
+| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 19 | 0 | 0.0000 | 4.43 ±0.18 |
+| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 4.34 ±0.46 |
+| `order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.23 ±0.10 |
+| `order-alphabetical-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 0.0 | 14 | 0 | 7 | 0 | 0.0000 | 1.42 ±0.01 |
+| `order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 78.6 | 3 | 0 | 9 | 0 | 0.0000 | 1.78 ±0.02 |
+| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.10 ±0.03 |
+| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.39 ±0.27 |
 
 ## 2. Ablations
 
@@ -158,36 +158,36 @@ The only variable is whether the CORRECT loop may run. Both arms use the determi
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.02 |
-| `no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.77 ±0.03 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.02 |
+| `no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.01 |
 
 **task02_datetime_aliased**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.22 |
-| `no-recovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.01 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.61 ±0.04 |
+| `no-recovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.81 ±0.04 |
 
 **task03_half_migration**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.69 ±0.08 |
-| `no-recovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.88 ±0.23 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.71 ±0.02 |
+| `no-recovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.82 ±0.03 |
 
 **task04_multimodule**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.77 ±0.06 |
-| `no-recovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 1.84 ±0.07 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.83 ±0.19 |
+| `no-recovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 1.89 ±0.18 |
 
 **task05_signature_break**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.25 ±0.07 |
-| `no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.27 ±0.07 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.25 ±0.03 |
+| `no-recovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.23 ±0.03 |
 
 ### B. Dependency-ordered batching vs arbitrary order
 
@@ -201,41 +201,41 @@ Read the three groups separately. At batch 3 a small task is only one or two bat
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.02 |
-| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.03 |
-| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.03 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.02 |
+| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.91 ±0.38 |
+| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.01 |
 
 **task02_datetime_aliased**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.22 |
-| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.84 ±0.06 |
-| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.65 ±0.16 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.61 ±0.04 |
+| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.93 ±0.24 |
+| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.61 ±0.03 |
 
 **task03_half_migration**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.69 ±0.08 |
-| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.85 ±0.01 |
-| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.69 ±0.06 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.71 ±0.02 |
+| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.88 ±0.04 |
+| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.74 ±0.02 |
 
 **task04_multimodule**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.77 ±0.06 |
-| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 7 | 0 | 0.0000 | 1.55 ±0.05 |
-| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 4.43 ±0.07 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.83 ±0.19 |
+| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 7 | 0 | 0.0000 | 1.55 ±0.06 |
+| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 4.53 ±0.07 |
 
 **task05_signature_break**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.25 ±0.07 |
-| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 2.12 ±0.09 |
-| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 13 | 0 | 0.0000 | 2.84 ±0.02 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.25 ±0.03 |
+| `order-alphabetical` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 2.07 ±0.07 |
+| `order-fr3-violating` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 13 | 0 | 0.0000 | 3.02 ±0.28 |
 
 #### batch size 1, recovery on
 
@@ -243,41 +243,41 @@ Read the three groups separately. At batch 3 a small task is only one or two bat
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.04 |
-| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.03 |
-| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.81 ±0.01 |
+| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.02 |
+| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.81 ±0.03 |
+| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.01 |
 
 **task02_datetime_aliased**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.20 |
-| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.64 ±0.14 |
-| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.62 ±0.03 |
+| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.63 ±0.04 |
+| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.66 ±0.06 |
+| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.71 ±0.31 |
 
 **task03_half_migration**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.14 ±0.23 |
-| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.16 ±0.34 |
-| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.15 ±0.18 |
+| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.08 ±0.13 |
+| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.14 ±0.23 |
+| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.16 ±0.09 |
 
 **task04_multimodule**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.86 ±0.04 |
-| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 3.66 ±0.09 |
-| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 4.47 ±0.18 |
+| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.90 ±0.02 |
+| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 3.74 ±0.11 |
+| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 3 | 19 | 0 | 0.0000 | 6.21 ±4.75 |
 
 **task05_signature_break**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.11 ±0.14 |
-| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 19 | 0 | 0.0000 | 4.31 ±0.13 |
-| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 3.67 ±0.19 |
+| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.10 ±0.03 |
+| `order-alphabetical-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 19 | 0 | 0.0000 | 4.43 ±0.18 |
+| `order-fr3-violating-b1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 17 | 0 | 0.0000 | 4.34 ±0.46 |
 
 #### batch size 1, recovery OFF
 
@@ -285,41 +285,41 @@ Read the three groups separately. At batch 3 a small task is only one or two bat
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.02 |
-| `order-alphabetical-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.01 |
-| `order-fr3-violating-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.85 ±0.13 |
+| `order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.95 ±0.33 |
+| `order-alphabetical-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.91 ±0.27 |
+| `order-fr3-violating-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.01 |
 
 **task02_datetime_aliased**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `order-dependency-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.88 ±0.21 |
-| `order-alphabetical-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.01 |
-| `order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.03 |
+| `order-dependency-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 1.08 ±0.24 |
+| `order-alphabetical-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.98 ±0.27 |
+| `order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 0 | 5 | 0 | 0.0000 | 0.85 ±0.10 |
 
 **task03_half_migration**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `order-dependency-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.83 ±0.02 |
-| `order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.31 ±0.16 |
-| `order-fr3-violating-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.26 ±0.03 |
+| `order-dependency-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 0 | 5 | 0 | 0.0000 | 0.92 ±0.07 |
+| `order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.28 ±0.03 |
+| `order-fr3-violating-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 85.7 | 1 | 0 | 7 | 0 | 0.0000 | 1.24 ±0.04 |
 
 **task04_multimodule**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `order-dependency-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 1.90 ±0.10 |
-| `order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 11 | 0 | 0.0000 | 2.29 ±0.15 |
-| `order-fr3-violating-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 72.7 | 3 | 0 | 7 | 0 | 0.0000 | 1.39 ±0.02 |
+| `order-dependency-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 9 | 0 | 0.0000 | 2.04 ±0.07 |
+| `order-alphabetical-b1-norecovery` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 0 | 11 | 0 | 0.0000 | 2.34 ±0.13 |
+| `order-fr3-violating-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 72.7 | 3 | 0 | 7 | 0 | 0.0000 | 1.43 ±0.05 |
 
 **task05_signature_break**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.05 ±0.08 |
-| `order-alphabetical-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 0.0 | 14 | 0 | 7 | 0 | 0.0000 | 1.43 ±0.04 |
-| `order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 78.6 | 3 | 0 | 9 | 0 | 0.0000 | 1.79 ±0.04 |
+| `order-dependency-b1-norecovery` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.23 ±0.10 |
+| `order-alphabetical-b1-norecovery` | 3× gave_up | 33.3 | 100.0 | 50.0 | 0.0 | 14 | 0 | 7 | 0 | 0.0000 | 1.42 ±0.01 |
+| `order-fr3-violating-b1-norecovery` | 3× gave_up | 50.0 | 100.0 | 66.7 | 78.6 | 3 | 0 | 9 | 0 | 0.0000 | 1.78 ±0.02 |
 
 #### What the data says
 
@@ -357,41 +357,41 @@ Batch size caps how many files one EDIT touches before the suite runs again (NFR
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.80 ±0.04 |
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.02 |
-| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.04 |
+| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.02 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.02 |
+| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.01 |
 
 **task02_datetime_aliased**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.20 |
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.22 |
-| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.62 ±0.04 |
+| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.63 ±0.04 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.61 ±0.04 |
+| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.69 ±0.12 |
 
 **task03_half_migration**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.14 ±0.23 |
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.69 ±0.08 |
-| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.73 ±0.04 |
+| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 11 | 0 | 0.0000 | 2.08 ±0.13 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.71 ±0.02 |
+| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.74 ±0.06 |
 
 **task04_multimodule**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.86 ±0.04 |
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.77 ±0.06 |
-| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.83 ±0.03 |
+| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.90 ±0.02 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.83 ±0.19 |
+| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.91 ±0.13 |
 
 **task05_signature_break**
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.11 ±0.14 |
-| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.25 ±0.07 |
-| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.26 ±0.05 |
+| `batch-1` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 15 | 0 | 0.0000 | 3.10 ±0.03 |
+| `baseline` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.25 ±0.03 |
+| `batch-5` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.39 ±0.27 |
 
 ### C. Edit model — V4-Pro vs V4-Flash
 

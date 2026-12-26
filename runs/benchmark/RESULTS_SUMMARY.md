@@ -1,6 +1,6 @@
 # What the Tier-A benchmark shows
 
-Source: `results.json` generated 2026-12-26T05:19:31Z — 5 tasks × 11 offline
+Source: `results.json` generated 2026-12-26T06:24:37Z — 5 tasks × 11 offline
 configurations × 3 repeats = 165 runs, every one deterministic (the corrector
 is the codemod, not a model, so the spread across repeats is zero on every
 metric but wall clock). The two live-model arms (ablation C) are skipped

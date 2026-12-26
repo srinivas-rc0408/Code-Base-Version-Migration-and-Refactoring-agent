@@ -3,7 +3,9 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [Semantic Versioning](https://semver.org/). The bugs are described in [BUGS.md](BUGS.md).
 
-## [Unreleased]
+## [0.4.2] - 2026-12-26
+
+A privacy fix release, with a complete draft of the paper. No published figure changed.
 
 ### Security
 
@@ -21,6 +23,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 - `python -m mra.benchmark` runs the published matrix by default. Ablations E and F need
   `--configs`. The offline command is now `MRA_PRIVACY=local-only python -m mra.benchmark`.
+- The offline benchmark, ablations E and F, and the edge suite were re-run on this version.
+
+### Added
+
+- The paper is a complete draft: Related Work, Conclusion, 19 checked references and two figures.
+  `scripts/build_paper.sh` builds the PDF.
+- The README and the SRS (NB-10) say why a repository with skipped or xfailed tests is refused, and
+  what to do about it.
 
 ## [0.4.1] - 2026-12-26
 
@@ -74,5 +84,6 @@ A bug-fix release. All 20 bugs found by the v0.3.0 bug hunt are now fixed.
 
 Earlier versions are recorded in the git history only.
 
+[0.4.2]: https://github.com/srinivas-rc0408/Code-Base-Version-Migration-and-Refactoring-agent/releases/tag/v0.4.2
 [0.4.1]: https://github.com/srinivas-rc0408/Code-Base-Version-Migration-and-Refactoring-agent/releases/tag/v0.4.1
 [0.4.0]: https://github.com/srinivas-rc0408/Code-Base-Version-Migration-and-Refactoring-agent/releases/tag/v0.4.0

@@ -16,6 +16,7 @@
 | 0.1 | 24 Aug 2026 | Initial draft; contracts, boundaries, and NFRs defined |
 | 0.2 | 1 Oct 2026 | §4.1 `contract.expected_lint`: ruff rules the target API itself triggers, exempted (and listed) by the run report |
 | 0.3 | 6 Oct 2026 | §4.1 `contract.forbidden_patterns`: regexes a corrective patch may not add (anti-reversal guard, v0.3.0 consequence repair) |
+| 0.4 | 26 Dec 2026 | §5 NB-10: a suite with skipped or xfailed tests is refused, why, and what the user should do |
 
 > This SRS deliberately departs from a prose-heavy template. For an LLM-agent system the highest-risk ambiguity is **data-shape ambiguity**: agents cannot reliably infer types from prose. Section 4 therefore fixes the exact JSON contracts, Section 5 fixes the functional boundaries (what the agent must *not* do), and Section 6 fixes the non-functional constraints (budgets, retries, timeouts). These three sections are the load-bearing part of the document.
 
@@ -385,7 +386,7 @@ Explicit non-goals. These bound the LLM's authority and prevent scope creep and 
 - **NB-7** The agent will **not** attempt migrations not on the finalized target list (§Charter 3) without a new contract.
 - **NB-8** The agent will **not** proceed past the retry ceiling; unresolved failures are logged and flagged for human review, never silently accepted.
 - **NB-9** The agent handles **single-language (Python)** repositories only; polyglot repos are out of scope for this project.
-- **NB-10** The agent assumes the pre-migration suite is green; repairing a repo that fails *before* migration is out of scope (M2 would be undefined).
+- **NB-10** The agent assumes the pre-migration suite is green; repairing a repo that fails *before* migration is out of scope (M2 would be undefined). A skipped or xfailed test counts as not passed, so a repository whose original suite has one is refused (RED) before any edit. **Why:** a GREEN verdict must rest on a fully passing original suite; a test that did not run cannot show that the migration kept its behaviour. **What the user does:** fix the test, or remove the skip or xfail, then run the agent again.
 
 ## 6. Non-functional requirements (constraints)
 

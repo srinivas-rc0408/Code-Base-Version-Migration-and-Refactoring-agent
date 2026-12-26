@@ -1,6 +1,6 @@
 {
   "schema": "mra:benchmark_results/1",
-  "generated_at": "2026-12-26T05:24:11.679604+00:00",
+  "generated_at": "2026-12-26T06:29:20.113240+00:00",
   "out_dir": "runs/benchmark/ablation-f",
   "repeats": 3,
   "tasks": [
@@ -64,7 +64,7 @@
       "ablation": "F",
       "task_id": "task01_datetime",
       "repeat": 0,
-      "run_id": "rules-off-task01_datetime-r0-6d228e",
+      "run_id": "rules-off-task01_datetime-r0-277f93",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -80,7 +80,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 0.78,
+      "wall_clock_s": 0.77,
       "batches": [
         [
           "src/pkg/core.py"
@@ -99,7 +99,7 @@
       "ablation": "F",
       "task_id": "task01_datetime",
       "repeat": 1,
-      "run_id": "rules-off-task01_datetime-r1-4855eb",
+      "run_id": "rules-off-task01_datetime-r1-45af4e",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -115,7 +115,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 0.81,
+      "wall_clock_s": 0.8,
       "batches": [
         [
           "src/pkg/core.py"
@@ -134,7 +134,7 @@
       "ablation": "F",
       "task_id": "task01_datetime",
       "repeat": 2,
-      "run_id": "rules-off-task01_datetime-r2-c7e26a",
+      "run_id": "rules-off-task01_datetime-r2-267189",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -169,7 +169,7 @@
       "ablation": "F",
       "task_id": "task02_datetime_aliased",
       "repeat": 0,
-      "run_id": "rules-off-task02_datetime_aliased-r0-5b40c4",
+      "run_id": "rules-off-task02_datetime_aliased-r0-1f1a5a",
       "outcome": "gave_up",
       "m1_recall": 50.0,
       "m1_precision": 100.0,
@@ -185,7 +185,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 1.88,
+      "wall_clock_s": 1.85,
       "batches": [
         [
           "src/pkg/core.py"
@@ -218,7 +218,56 @@
       "ablation": "F",
       "task_id": "task02_datetime_aliased",
       "repeat": 1,
-      "run_id": "rules-off-task02_datetime_aliased-r1-ce6c8e",
+      "run_id": "rules-off-task02_datetime_aliased-r1-c86285",
+      "outcome": "gave_up",
+      "m1_recall": 50.0,
+      "m1_precision": 100.0,
+      "m1_f1": 66.66666666666667,
+      "m2_pass_rate": 80.0,
+      "m2_regressions": 1,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 3,
+      "wall_clock_s": 2.09,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py"
+      ],
+      "fix_attempts": {
+        "7769f4e867263e8d": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
+          "signature": "7769f4e867263e8d",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-off",
+      "ablation": "F",
+      "task_id": "task02_datetime_aliased",
+      "repeat": 2,
+      "run_id": "rules-off-task02_datetime_aliased-r2-c7207b",
       "outcome": "gave_up",
       "m1_recall": 50.0,
       "m1_precision": 100.0,
@@ -265,108 +314,9 @@
     {
       "config": "rules-off",
       "ablation": "F",
-      "task_id": "task02_datetime_aliased",
-      "repeat": 2,
-      "run_id": "rules-off-task02_datetime_aliased-r2-58177e",
-      "outcome": "gave_up",
-      "m1_recall": 50.0,
-      "m1_precision": 100.0,
-      "m1_f1": 66.66666666666667,
-      "m2_pass_rate": 80.0,
-      "m2_regressions": 1,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 3,
-      "wall_clock_s": 2.43,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py"
-      ],
-      "fix_attempts": {
-        "7769f4e867263e8d": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
-          "signature": "7769f4e867263e8d",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 1/2",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-off",
-      "ablation": "F",
       "task_id": "task03_half_migration",
       "repeat": 0,
-      "run_id": "rules-off-task03_half_migration-r0-f828f3",
-      "outcome": "gave_up",
-      "m1_recall": 33.333333333333336,
-      "m1_precision": 100.0,
-      "m1_f1": 50.0,
-      "m2_pass_rate": 85.71428571428571,
-      "m2_regressions": 1,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 3,
-      "wall_clock_s": 1.98,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ],
-        [
-          "src/pkg/audit.py",
-          "src/pkg/report.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py"
-      ],
-      "fix_attempts": {
-        "7769f4e867263e8d": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
-          "signature": "7769f4e867263e8d",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 1/2",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-off",
-      "ablation": "F",
-      "task_id": "task03_half_migration",
-      "repeat": 1,
-      "run_id": "rules-off-task03_half_migration-r1-0d0a89",
+      "run_id": "rules-off-task03_half_migration-r0-28ee49",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -415,8 +365,8 @@
       "config": "rules-off",
       "ablation": "F",
       "task_id": "task03_half_migration",
-      "repeat": 2,
-      "run_id": "rules-off-task03_half_migration-r2-7ea959",
+      "repeat": 1,
+      "run_id": "rules-off-task03_half_migration-r1-390fda",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -432,7 +382,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 2.13,
+      "wall_clock_s": 2.36,
       "batches": [
         [
           "src/pkg/core.py"
@@ -463,660 +413,661 @@
     },
     {
       "config": "rules-off",
-      "ablation": "F",
-      "task_id": "task04_multimodule",
-      "repeat": 0,
-      "run_id": "rules-off-task04_multimodule-r0-731097",
-      "outcome": "gave_up",
-      "m1_recall": 66.66666666666667,
-      "m1_precision": 100.0,
-      "m1_f1": 80.0,
-      "m2_pass_rate": 72.72727272727273,
-      "m2_regressions": 3,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 27,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 9,
-      "wall_clock_s": 5.25,
-      "batches": [
-        [
-          "src/pkg/clock.py"
-        ],
-        [
-          "src/pkg/audit.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/invoice.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/audit.py",
-        "src/pkg/clock.py",
-        "src/pkg/invoice.py",
-        "src/pkg/ledger.py"
-      ],
-      "fix_attempts": {
-        "2773f89c64a8ae65": 3,
-        "06db386a6ac883bc": 3,
-        "910006be8e460f47": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_api.py::test_handle_serves_a_complete_response",
-          "signature": "2773f89c64a8ae65",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        },
-        {
-          "nodeid": "tests/test_report.py::test_invoice_age_is_non_negative",
-          "signature": "06db386a6ac883bc",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        },
-        {
-          "nodeid": "tests/test_report.py::test_summary_reports_the_invoice_and_its_age",
-          "signature": "910006be8e460f47",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 3/5",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-off",
-      "ablation": "F",
-      "task_id": "task04_multimodule",
-      "repeat": 1,
-      "run_id": "rules-off-task04_multimodule-r1-391856",
-      "outcome": "gave_up",
-      "m1_recall": 66.66666666666667,
-      "m1_precision": 100.0,
-      "m1_f1": 80.0,
-      "m2_pass_rate": 72.72727272727273,
-      "m2_regressions": 3,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 27,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 9,
-      "wall_clock_s": 5.69,
-      "batches": [
-        [
-          "src/pkg/clock.py"
-        ],
-        [
-          "src/pkg/audit.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/invoice.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/audit.py",
-        "src/pkg/clock.py",
-        "src/pkg/invoice.py",
-        "src/pkg/ledger.py"
-      ],
-      "fix_attempts": {
-        "2773f89c64a8ae65": 3,
-        "06db386a6ac883bc": 3,
-        "910006be8e460f47": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_api.py::test_handle_serves_a_complete_response",
-          "signature": "2773f89c64a8ae65",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        },
-        {
-          "nodeid": "tests/test_report.py::test_invoice_age_is_non_negative",
-          "signature": "06db386a6ac883bc",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        },
-        {
-          "nodeid": "tests/test_report.py::test_summary_reports_the_invoice_and_its_age",
-          "signature": "910006be8e460f47",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 3/5",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-off",
-      "ablation": "F",
-      "task_id": "task04_multimodule",
-      "repeat": 2,
-      "run_id": "rules-off-task04_multimodule-r2-887507",
-      "outcome": "gave_up",
-      "m1_recall": 66.66666666666667,
-      "m1_precision": 100.0,
-      "m1_f1": 80.0,
-      "m2_pass_rate": 72.72727272727273,
-      "m2_regressions": 3,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 27,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 9,
-      "wall_clock_s": 5.4,
-      "batches": [
-        [
-          "src/pkg/clock.py"
-        ],
-        [
-          "src/pkg/audit.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/invoice.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/audit.py",
-        "src/pkg/clock.py",
-        "src/pkg/invoice.py",
-        "src/pkg/ledger.py"
-      ],
-      "fix_attempts": {
-        "2773f89c64a8ae65": 3,
-        "06db386a6ac883bc": 3,
-        "910006be8e460f47": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_api.py::test_handle_serves_a_complete_response",
-          "signature": "2773f89c64a8ae65",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        },
-        {
-          "nodeid": "tests/test_report.py::test_invoice_age_is_non_negative",
-          "signature": "06db386a6ac883bc",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        },
-        {
-          "nodeid": "tests/test_report.py::test_summary_reports_the_invoice_and_its_age",
-          "signature": "910006be8e460f47",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 3/5",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-off",
-      "ablation": "F",
-      "task_id": "task05_signature_break",
-      "repeat": 0,
-      "run_id": "rules-off-task05_signature_break-r0-370512",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": false,
-      "corrections": 0,
-      "wall_clock_s": 2.2,
-      "batches": [
-        [
-          "src/pkg/timebase.py"
-        ],
-        [
-          "src/pkg/boot.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/handler.py",
-          "src/pkg/metrics.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/api.py",
-        "src/pkg/boot.py",
-        "src/pkg/handler.py",
-        "src/pkg/ledger.py",
-        "src/pkg/metrics.py",
-        "src/pkg/timebase.py"
-      ],
-      "fix_attempts": {},
-      "failures": [],
-      "stopped_at_batch": "success after batch 4/4",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-off",
-      "ablation": "F",
-      "task_id": "task05_signature_break",
-      "repeat": 1,
-      "run_id": "rules-off-task05_signature_break-r1-597fd4",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": false,
-      "corrections": 0,
-      "wall_clock_s": 2.27,
-      "batches": [
-        [
-          "src/pkg/timebase.py"
-        ],
-        [
-          "src/pkg/boot.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/handler.py",
-          "src/pkg/metrics.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/api.py",
-        "src/pkg/boot.py",
-        "src/pkg/handler.py",
-        "src/pkg/ledger.py",
-        "src/pkg/metrics.py",
-        "src/pkg/timebase.py"
-      ],
-      "fix_attempts": {},
-      "failures": [],
-      "stopped_at_batch": "success after batch 4/4",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-off",
-      "ablation": "F",
-      "task_id": "task05_signature_break",
-      "repeat": 2,
-      "run_id": "rules-off-task05_signature_break-r2-dbd159",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": false,
-      "corrections": 0,
-      "wall_clock_s": 2.2,
-      "batches": [
-        [
-          "src/pkg/timebase.py"
-        ],
-        [
-          "src/pkg/boot.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/handler.py",
-          "src/pkg/metrics.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/api.py",
-        "src/pkg/boot.py",
-        "src/pkg/handler.py",
-        "src/pkg/ledger.py",
-        "src/pkg/metrics.py",
-        "src/pkg/timebase.py"
-      ],
-      "fix_attempts": {},
-      "failures": [],
-      "stopped_at_batch": "success after batch 4/4",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-on",
-      "ablation": "F",
-      "task_id": "task01_datetime",
-      "repeat": 0,
-      "run_id": "rules-on-task01_datetime-r0-36639b",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 5,
-      "cost_usd": 0.0,
-      "recovery_used": false,
-      "corrections": 0,
-      "wall_clock_s": 0.77,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py"
-      ],
-      "fix_attempts": {},
-      "failures": [],
-      "stopped_at_batch": "success after batch 1/1",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-on",
-      "ablation": "F",
-      "task_id": "task01_datetime",
-      "repeat": 1,
-      "run_id": "rules-on-task01_datetime-r1-390355",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 5,
-      "cost_usd": 0.0,
-      "recovery_used": false,
-      "corrections": 0,
-      "wall_clock_s": 0.77,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py"
-      ],
-      "fix_attempts": {},
-      "failures": [],
-      "stopped_at_batch": "success after batch 1/1",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-on",
-      "ablation": "F",
-      "task_id": "task01_datetime",
-      "repeat": 2,
-      "run_id": "rules-on-task01_datetime-r2-d78288",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 5,
-      "cost_usd": 0.0,
-      "recovery_used": false,
-      "corrections": 0,
-      "wall_clock_s": 0.8,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py"
-      ],
-      "fix_attempts": {},
-      "failures": [],
-      "stopped_at_batch": "success after batch 1/1",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-on",
-      "ablation": "F",
-      "task_id": "task02_datetime_aliased",
-      "repeat": 0,
-      "run_id": "rules-on-task02_datetime_aliased-r0-e79786",
-      "outcome": "gave_up",
-      "m1_recall": 50.0,
-      "m1_precision": 100.0,
-      "m1_f1": 66.66666666666667,
-      "m2_pass_rate": 80.0,
-      "m2_regressions": 1,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 3,
-      "wall_clock_s": 1.88,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py"
-      ],
-      "fix_attempts": {
-        "7769f4e867263e8d": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
-          "signature": "7769f4e867263e8d",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 1/2",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-on",
-      "ablation": "F",
-      "task_id": "task02_datetime_aliased",
-      "repeat": 1,
-      "run_id": "rules-on-task02_datetime_aliased-r1-07c003",
-      "outcome": "gave_up",
-      "m1_recall": 50.0,
-      "m1_precision": 100.0,
-      "m1_f1": 66.66666666666667,
-      "m2_pass_rate": 80.0,
-      "m2_regressions": 1,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 3,
-      "wall_clock_s": 1.85,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py"
-      ],
-      "fix_attempts": {
-        "7769f4e867263e8d": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
-          "signature": "7769f4e867263e8d",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 1/2",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-on",
-      "ablation": "F",
-      "task_id": "task02_datetime_aliased",
-      "repeat": 2,
-      "run_id": "rules-on-task02_datetime_aliased-r2-a95034",
-      "outcome": "gave_up",
-      "m1_recall": 50.0,
-      "m1_precision": 100.0,
-      "m1_f1": 66.66666666666667,
-      "m2_pass_rate": 80.0,
-      "m2_regressions": 1,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 3,
-      "wall_clock_s": 1.86,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py"
-      ],
-      "fix_attempts": {
-        "7769f4e867263e8d": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
-          "signature": "7769f4e867263e8d",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 1/2",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-on",
       "ablation": "F",
       "task_id": "task03_half_migration",
-      "repeat": 0,
-      "run_id": "rules-on-task03_half_migration-r0-adf106",
+      "repeat": 2,
+      "run_id": "rules-off-task03_half_migration-r2-b9443c",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
       "m1_f1": 50.0,
       "m2_pass_rate": 85.71428571428571,
+      "m2_regressions": 1,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 3,
+      "wall_clock_s": 1.89,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ],
+        [
+          "src/pkg/audit.py",
+          "src/pkg/report.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py"
+      ],
+      "fix_attempts": {
+        "7769f4e867263e8d": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
+          "signature": "7769f4e867263e8d",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-off",
+      "ablation": "F",
+      "task_id": "task04_multimodule",
+      "repeat": 0,
+      "run_id": "rules-off-task04_multimodule-r0-6ace04",
+      "outcome": "gave_up",
+      "m1_recall": 66.66666666666667,
+      "m1_precision": 100.0,
+      "m1_f1": 80.0,
+      "m2_pass_rate": 72.72727272727273,
+      "m2_regressions": 3,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 27,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 9,
+      "wall_clock_s": 5.85,
+      "batches": [
+        [
+          "src/pkg/clock.py"
+        ],
+        [
+          "src/pkg/audit.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/invoice.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/audit.py",
+        "src/pkg/clock.py",
+        "src/pkg/invoice.py",
+        "src/pkg/ledger.py"
+      ],
+      "fix_attempts": {
+        "2773f89c64a8ae65": 3,
+        "06db386a6ac883bc": 3,
+        "910006be8e460f47": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_api.py::test_handle_serves_a_complete_response",
+          "signature": "2773f89c64a8ae65",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        },
+        {
+          "nodeid": "tests/test_report.py::test_invoice_age_is_non_negative",
+          "signature": "06db386a6ac883bc",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        },
+        {
+          "nodeid": "tests/test_report.py::test_summary_reports_the_invoice_and_its_age",
+          "signature": "910006be8e460f47",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 3/5",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-off",
+      "ablation": "F",
+      "task_id": "task04_multimodule",
+      "repeat": 1,
+      "run_id": "rules-off-task04_multimodule-r1-ddbc25",
+      "outcome": "gave_up",
+      "m1_recall": 66.66666666666667,
+      "m1_precision": 100.0,
+      "m1_f1": 80.0,
+      "m2_pass_rate": 72.72727272727273,
+      "m2_regressions": 3,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 27,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 9,
+      "wall_clock_s": 5.53,
+      "batches": [
+        [
+          "src/pkg/clock.py"
+        ],
+        [
+          "src/pkg/audit.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/invoice.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/audit.py",
+        "src/pkg/clock.py",
+        "src/pkg/invoice.py",
+        "src/pkg/ledger.py"
+      ],
+      "fix_attempts": {
+        "2773f89c64a8ae65": 3,
+        "06db386a6ac883bc": 3,
+        "910006be8e460f47": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_api.py::test_handle_serves_a_complete_response",
+          "signature": "2773f89c64a8ae65",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        },
+        {
+          "nodeid": "tests/test_report.py::test_invoice_age_is_non_negative",
+          "signature": "06db386a6ac883bc",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        },
+        {
+          "nodeid": "tests/test_report.py::test_summary_reports_the_invoice_and_its_age",
+          "signature": "910006be8e460f47",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 3/5",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-off",
+      "ablation": "F",
+      "task_id": "task04_multimodule",
+      "repeat": 2,
+      "run_id": "rules-off-task04_multimodule-r2-8edd14",
+      "outcome": "gave_up",
+      "m1_recall": 66.66666666666667,
+      "m1_precision": 100.0,
+      "m1_f1": 80.0,
+      "m2_pass_rate": 72.72727272727273,
+      "m2_regressions": 3,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 27,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 9,
+      "wall_clock_s": 5.53,
+      "batches": [
+        [
+          "src/pkg/clock.py"
+        ],
+        [
+          "src/pkg/audit.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/invoice.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/audit.py",
+        "src/pkg/clock.py",
+        "src/pkg/invoice.py",
+        "src/pkg/ledger.py"
+      ],
+      "fix_attempts": {
+        "2773f89c64a8ae65": 3,
+        "06db386a6ac883bc": 3,
+        "910006be8e460f47": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_api.py::test_handle_serves_a_complete_response",
+          "signature": "2773f89c64a8ae65",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        },
+        {
+          "nodeid": "tests/test_report.py::test_invoice_age_is_non_negative",
+          "signature": "06db386a6ac883bc",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        },
+        {
+          "nodeid": "tests/test_report.py::test_summary_reports_the_invoice_and_its_age",
+          "signature": "910006be8e460f47",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 3/5",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-off",
+      "ablation": "F",
+      "task_id": "task05_signature_break",
+      "repeat": 0,
+      "run_id": "rules-off-task05_signature_break-r0-8659e7",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": false,
+      "corrections": 0,
+      "wall_clock_s": 2.54,
+      "batches": [
+        [
+          "src/pkg/timebase.py"
+        ],
+        [
+          "src/pkg/boot.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/handler.py",
+          "src/pkg/metrics.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/api.py",
+        "src/pkg/boot.py",
+        "src/pkg/handler.py",
+        "src/pkg/ledger.py",
+        "src/pkg/metrics.py",
+        "src/pkg/timebase.py"
+      ],
+      "fix_attempts": {},
+      "failures": [],
+      "stopped_at_batch": "success after batch 4/4",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-off",
+      "ablation": "F",
+      "task_id": "task05_signature_break",
+      "repeat": 1,
+      "run_id": "rules-off-task05_signature_break-r1-85a4d6",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": false,
+      "corrections": 0,
+      "wall_clock_s": 2.38,
+      "batches": [
+        [
+          "src/pkg/timebase.py"
+        ],
+        [
+          "src/pkg/boot.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/handler.py",
+          "src/pkg/metrics.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/api.py",
+        "src/pkg/boot.py",
+        "src/pkg/handler.py",
+        "src/pkg/ledger.py",
+        "src/pkg/metrics.py",
+        "src/pkg/timebase.py"
+      ],
+      "fix_attempts": {},
+      "failures": [],
+      "stopped_at_batch": "success after batch 4/4",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-off",
+      "ablation": "F",
+      "task_id": "task05_signature_break",
+      "repeat": 2,
+      "run_id": "rules-off-task05_signature_break-r2-c185fd",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": false,
+      "corrections": 0,
+      "wall_clock_s": 2.32,
+      "batches": [
+        [
+          "src/pkg/timebase.py"
+        ],
+        [
+          "src/pkg/boot.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/handler.py",
+          "src/pkg/metrics.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/api.py",
+        "src/pkg/boot.py",
+        "src/pkg/handler.py",
+        "src/pkg/ledger.py",
+        "src/pkg/metrics.py",
+        "src/pkg/timebase.py"
+      ],
+      "fix_attempts": {},
+      "failures": [],
+      "stopped_at_batch": "success after batch 4/4",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-on",
+      "ablation": "F",
+      "task_id": "task01_datetime",
+      "repeat": 0,
+      "run_id": "rules-on-task01_datetime-r0-508212",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 5,
+      "cost_usd": 0.0,
+      "recovery_used": false,
+      "corrections": 0,
+      "wall_clock_s": 0.81,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py"
+      ],
+      "fix_attempts": {},
+      "failures": [],
+      "stopped_at_batch": "success after batch 1/1",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-on",
+      "ablation": "F",
+      "task_id": "task01_datetime",
+      "repeat": 1,
+      "run_id": "rules-on-task01_datetime-r1-e4756e",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 5,
+      "cost_usd": 0.0,
+      "recovery_used": false,
+      "corrections": 0,
+      "wall_clock_s": 0.81,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py"
+      ],
+      "fix_attempts": {},
+      "failures": [],
+      "stopped_at_batch": "success after batch 1/1",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-on",
+      "ablation": "F",
+      "task_id": "task01_datetime",
+      "repeat": 2,
+      "run_id": "rules-on-task01_datetime-r2-e3238a",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 5,
+      "cost_usd": 0.0,
+      "recovery_used": false,
+      "corrections": 0,
+      "wall_clock_s": 0.82,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py"
+      ],
+      "fix_attempts": {},
+      "failures": [],
+      "stopped_at_batch": "success after batch 1/1",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-on",
+      "ablation": "F",
+      "task_id": "task02_datetime_aliased",
+      "repeat": 0,
+      "run_id": "rules-on-task02_datetime_aliased-r0-555a28",
+      "outcome": "gave_up",
+      "m1_recall": 50.0,
+      "m1_precision": 100.0,
+      "m1_f1": 66.66666666666667,
+      "m2_pass_rate": 80.0,
+      "m2_regressions": 1,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 3,
+      "wall_clock_s": 1.89,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py"
+      ],
+      "fix_attempts": {
+        "7769f4e867263e8d": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
+          "signature": "7769f4e867263e8d",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-on",
+      "ablation": "F",
+      "task_id": "task02_datetime_aliased",
+      "repeat": 1,
+      "run_id": "rules-on-task02_datetime_aliased-r1-f4f675",
+      "outcome": "gave_up",
+      "m1_recall": 50.0,
+      "m1_precision": 100.0,
+      "m1_f1": 66.66666666666667,
+      "m2_pass_rate": 80.0,
+      "m2_regressions": 1,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 3,
+      "wall_clock_s": 2.14,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py"
+      ],
+      "fix_attempts": {
+        "7769f4e867263e8d": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
+          "signature": "7769f4e867263e8d",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-on",
+      "ablation": "F",
+      "task_id": "task02_datetime_aliased",
+      "repeat": 2,
+      "run_id": "rules-on-task02_datetime_aliased-r2-51846d",
+      "outcome": "gave_up",
+      "m1_recall": 50.0,
+      "m1_precision": 100.0,
+      "m1_f1": 66.66666666666667,
+      "m2_pass_rate": 80.0,
       "m2_regressions": 1,
       "m3_tokens": 0,
       "pro_in": 0,
@@ -1133,7 +1084,6 @@
           "src/pkg/core.py"
         ],
         [
-          "src/pkg/audit.py",
           "src/pkg/report.py"
         ]
       ],
@@ -1160,8 +1110,8 @@
       "config": "rules-on",
       "ablation": "F",
       "task_id": "task03_half_migration",
-      "repeat": 1,
-      "run_id": "rules-on-task03_half_migration-r1-ac26a2",
+      "repeat": 0,
+      "run_id": "rules-on-task03_half_migration-r0-40abc8",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -1177,7 +1127,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 1.92,
+      "wall_clock_s": 1.99,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1210,8 +1160,8 @@
       "config": "rules-on",
       "ablation": "F",
       "task_id": "task03_half_migration",
-      "repeat": 2,
-      "run_id": "rules-on-task03_half_migration-r2-0c1463",
+      "repeat": 1,
+      "run_id": "rules-on-task03_half_migration-r1-8e2e24",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -1259,318 +1209,368 @@
     {
       "config": "rules-on",
       "ablation": "F",
-      "task_id": "task04_multimodule",
-      "repeat": 0,
-      "run_id": "rules-on-task04_multimodule-r0-59e31f",
-      "outcome": "gave_up",
-      "m1_recall": 66.66666666666667,
-      "m1_precision": 100.0,
-      "m1_f1": 80.0,
-      "m2_pass_rate": 72.72727272727273,
-      "m2_regressions": 3,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 27,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 9,
-      "wall_clock_s": 5.48,
-      "batches": [
-        [
-          "src/pkg/clock.py"
-        ],
-        [
-          "src/pkg/audit.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/invoice.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/audit.py",
-        "src/pkg/clock.py",
-        "src/pkg/invoice.py",
-        "src/pkg/ledger.py"
-      ],
-      "fix_attempts": {
-        "2773f89c64a8ae65": 3,
-        "06db386a6ac883bc": 3,
-        "910006be8e460f47": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_api.py::test_handle_serves_a_complete_response",
-          "signature": "2773f89c64a8ae65",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        },
-        {
-          "nodeid": "tests/test_report.py::test_invoice_age_is_non_negative",
-          "signature": "06db386a6ac883bc",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        },
-        {
-          "nodeid": "tests/test_report.py::test_summary_reports_the_invoice_and_its_age",
-          "signature": "910006be8e460f47",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 3/5",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-on",
-      "ablation": "F",
-      "task_id": "task04_multimodule",
-      "repeat": 1,
-      "run_id": "rules-on-task04_multimodule-r1-09c66a",
-      "outcome": "gave_up",
-      "m1_recall": 66.66666666666667,
-      "m1_precision": 100.0,
-      "m1_f1": 80.0,
-      "m2_pass_rate": 72.72727272727273,
-      "m2_regressions": 3,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 27,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 9,
-      "wall_clock_s": 5.27,
-      "batches": [
-        [
-          "src/pkg/clock.py"
-        ],
-        [
-          "src/pkg/audit.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/invoice.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/audit.py",
-        "src/pkg/clock.py",
-        "src/pkg/invoice.py",
-        "src/pkg/ledger.py"
-      ],
-      "fix_attempts": {
-        "2773f89c64a8ae65": 3,
-        "06db386a6ac883bc": 3,
-        "910006be8e460f47": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_api.py::test_handle_serves_a_complete_response",
-          "signature": "2773f89c64a8ae65",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        },
-        {
-          "nodeid": "tests/test_report.py::test_invoice_age_is_non_negative",
-          "signature": "06db386a6ac883bc",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        },
-        {
-          "nodeid": "tests/test_report.py::test_summary_reports_the_invoice_and_its_age",
-          "signature": "910006be8e460f47",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 3/5",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-on",
-      "ablation": "F",
-      "task_id": "task04_multimodule",
+      "task_id": "task03_half_migration",
       "repeat": 2,
-      "run_id": "rules-on-task04_multimodule-r2-32f576",
+      "run_id": "rules-on-task03_half_migration-r2-bd1991",
       "outcome": "gave_up",
-      "m1_recall": 66.66666666666667,
+      "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
-      "m1_f1": 80.0,
-      "m2_pass_rate": 72.72727272727273,
-      "m2_regressions": 3,
+      "m1_f1": 50.0,
+      "m2_pass_rate": 85.71428571428571,
+      "m2_regressions": 1,
       "m3_tokens": 0,
       "pro_in": 0,
       "pro_out": 0,
       "flash_in": 0,
       "flash_out": 0,
-      "m3_steps": 27,
+      "m3_steps": 11,
       "cost_usd": 0.0,
       "recovery_used": true,
-      "corrections": 9,
-      "wall_clock_s": 5.32,
-      "batches": [
-        [
-          "src/pkg/clock.py"
-        ],
-        [
-          "src/pkg/audit.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/invoice.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/audit.py",
-        "src/pkg/clock.py",
-        "src/pkg/invoice.py",
-        "src/pkg/ledger.py"
-      ],
-      "fix_attempts": {
-        "2773f89c64a8ae65": 3,
-        "06db386a6ac883bc": 3,
-        "910006be8e460f47": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_api.py::test_handle_serves_a_complete_response",
-          "signature": "2773f89c64a8ae65",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        },
-        {
-          "nodeid": "tests/test_report.py::test_invoice_age_is_non_negative",
-          "signature": "06db386a6ac883bc",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        },
-        {
-          "nodeid": "tests/test_report.py::test_summary_reports_the_invoice_and_its_age",
-          "signature": "910006be8e460f47",
-          "exc_type": "TypeError",
-          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 3/5",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-on",
-      "ablation": "F",
-      "task_id": "task05_signature_break",
-      "repeat": 0,
-      "run_id": "rules-on-task05_signature_break-r0-b74a18",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": false,
-      "corrections": 0,
-      "wall_clock_s": 2.2,
-      "batches": [
-        [
-          "src/pkg/timebase.py"
-        ],
-        [
-          "src/pkg/boot.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/handler.py",
-          "src/pkg/metrics.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/api.py",
-        "src/pkg/boot.py",
-        "src/pkg/handler.py",
-        "src/pkg/ledger.py",
-        "src/pkg/metrics.py",
-        "src/pkg/timebase.py"
-      ],
-      "fix_attempts": {},
-      "failures": [],
-      "stopped_at_batch": "success after batch 4/4",
-      "rules_fired": 0
-    },
-    {
-      "config": "rules-on",
-      "ablation": "F",
-      "task_id": "task05_signature_break",
-      "repeat": 1,
-      "run_id": "rules-on-task05_signature_break-r1-8d45d3",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": false,
-      "corrections": 0,
+      "corrections": 3,
       "wall_clock_s": 2.26,
       "batches": [
         [
+          "src/pkg/core.py"
+        ],
+        [
+          "src/pkg/audit.py",
+          "src/pkg/report.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py"
+      ],
+      "fix_attempts": {
+        "7769f4e867263e8d": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
+          "signature": "7769f4e867263e8d",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-on",
+      "ablation": "F",
+      "task_id": "task04_multimodule",
+      "repeat": 0,
+      "run_id": "rules-on-task04_multimodule-r0-e833d3",
+      "outcome": "gave_up",
+      "m1_recall": 66.66666666666667,
+      "m1_precision": 100.0,
+      "m1_f1": 80.0,
+      "m2_pass_rate": 72.72727272727273,
+      "m2_regressions": 3,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 27,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 9,
+      "wall_clock_s": 5.91,
+      "batches": [
+        [
+          "src/pkg/clock.py"
+        ],
+        [
+          "src/pkg/audit.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/invoice.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/audit.py",
+        "src/pkg/clock.py",
+        "src/pkg/invoice.py",
+        "src/pkg/ledger.py"
+      ],
+      "fix_attempts": {
+        "2773f89c64a8ae65": 3,
+        "06db386a6ac883bc": 3,
+        "910006be8e460f47": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_api.py::test_handle_serves_a_complete_response",
+          "signature": "2773f89c64a8ae65",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        },
+        {
+          "nodeid": "tests/test_report.py::test_invoice_age_is_non_negative",
+          "signature": "06db386a6ac883bc",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        },
+        {
+          "nodeid": "tests/test_report.py::test_summary_reports_the_invoice_and_its_age",
+          "signature": "910006be8e460f47",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 3/5",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-on",
+      "ablation": "F",
+      "task_id": "task04_multimodule",
+      "repeat": 1,
+      "run_id": "rules-on-task04_multimodule-r1-30b43c",
+      "outcome": "gave_up",
+      "m1_recall": 66.66666666666667,
+      "m1_precision": 100.0,
+      "m1_f1": 80.0,
+      "m2_pass_rate": 72.72727272727273,
+      "m2_regressions": 3,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 27,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 9,
+      "wall_clock_s": 5.97,
+      "batches": [
+        [
+          "src/pkg/clock.py"
+        ],
+        [
+          "src/pkg/audit.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/invoice.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/audit.py",
+        "src/pkg/clock.py",
+        "src/pkg/invoice.py",
+        "src/pkg/ledger.py"
+      ],
+      "fix_attempts": {
+        "2773f89c64a8ae65": 3,
+        "06db386a6ac883bc": 3,
+        "910006be8e460f47": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_api.py::test_handle_serves_a_complete_response",
+          "signature": "2773f89c64a8ae65",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        },
+        {
+          "nodeid": "tests/test_report.py::test_invoice_age_is_non_negative",
+          "signature": "06db386a6ac883bc",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        },
+        {
+          "nodeid": "tests/test_report.py::test_summary_reports_the_invoice_and_its_age",
+          "signature": "910006be8e460f47",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 3/5",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-on",
+      "ablation": "F",
+      "task_id": "task04_multimodule",
+      "repeat": 2,
+      "run_id": "rules-on-task04_multimodule-r2-ab60f1",
+      "outcome": "gave_up",
+      "m1_recall": 66.66666666666667,
+      "m1_precision": 100.0,
+      "m1_f1": 80.0,
+      "m2_pass_rate": 72.72727272727273,
+      "m2_regressions": 3,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 27,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 9,
+      "wall_clock_s": 5.36,
+      "batches": [
+        [
+          "src/pkg/clock.py"
+        ],
+        [
+          "src/pkg/audit.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/invoice.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/audit.py",
+        "src/pkg/clock.py",
+        "src/pkg/invoice.py",
+        "src/pkg/ledger.py"
+      ],
+      "fix_attempts": {
+        "2773f89c64a8ae65": 3,
+        "06db386a6ac883bc": 3,
+        "910006be8e460f47": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_api.py::test_handle_serves_a_complete_response",
+          "signature": "2773f89c64a8ae65",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        },
+        {
+          "nodeid": "tests/test_report.py::test_invoice_age_is_non_negative",
+          "signature": "06db386a6ac883bc",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        },
+        {
+          "nodeid": "tests/test_report.py::test_summary_reports_the_invoice_and_its_age",
+          "signature": "910006be8e460f47",
+          "exc_type": "TypeError",
+          "message": "TypeError: can't subtract offset-naive and offset-aware datetimes",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 3/5",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-on",
+      "ablation": "F",
+      "task_id": "task05_signature_break",
+      "repeat": 0,
+      "run_id": "rules-on-task05_signature_break-r0-5babb0",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": false,
+      "corrections": 0,
+      "wall_clock_s": 2.34,
+      "batches": [
+        [
+          "src/pkg/timebase.py"
+        ],
+        [
+          "src/pkg/boot.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/handler.py",
+          "src/pkg/metrics.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/api.py",
+        "src/pkg/boot.py",
+        "src/pkg/handler.py",
+        "src/pkg/ledger.py",
+        "src/pkg/metrics.py",
+        "src/pkg/timebase.py"
+      ],
+      "fix_attempts": {},
+      "failures": [],
+      "stopped_at_batch": "success after batch 4/4",
+      "rules_fired": 0
+    },
+    {
+      "config": "rules-on",
+      "ablation": "F",
+      "task_id": "task05_signature_break",
+      "repeat": 1,
+      "run_id": "rules-on-task05_signature_break-r1-db7346",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": false,
+      "corrections": 0,
+      "wall_clock_s": 2.28,
+      "batches": [
+        [
           "src/pkg/timebase.py"
         ],
         [
@@ -1603,7 +1603,7 @@
       "ablation": "F",
       "task_id": "task05_signature_break",
       "repeat": 2,
-      "run_id": "rules-on-task05_signature_break-r2-e804ed",
+      "run_id": "rules-on-task05_signature_break-r2-5d2276",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1619,7 +1619,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 2.25,
+      "wall_clock_s": 2.36,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -1654,52 +1654,52 @@
     {
       "config": "rules-off-llm",
       "task_id": "task01_datetime",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "rules-off-llm",
       "task_id": "task02_datetime_aliased",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "rules-off-llm",
       "task_id": "task03_half_migration",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "rules-off-llm",
       "task_id": "task04_multimodule",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "rules-off-llm",
       "task_id": "task05_signature_break",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "rules-on-llm",
       "task_id": "task01_datetime",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "rules-on-llm",
       "task_id": "task02_datetime_aliased",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "rules-on-llm",
       "task_id": "task03_half_migration",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "rules-on-llm",
       "task_id": "task04_multimodule",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "rules-on-llm",
       "task_id": "task05_signature_break",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     }
   ],
   "aggregates": [
@@ -1730,8 +1730,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 0.8066666666666666,
-      "wall_clock_s_spread": 0.04999999999999993
+      "wall_clock_s_mean": 0.7999999999999999,
+      "wall_clock_s_spread": 0.05999999999999994
     },
     {
       "config": "rules-off",
@@ -1760,8 +1760,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 2.06,
-      "wall_clock_s_spread": 0.56
+      "wall_clock_s_mean": 1.9366666666666668,
+      "wall_clock_s_spread": 0.23999999999999977
     },
     {
       "config": "rules-off",
@@ -1790,8 +1790,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 2.0033333333333334,
-      "wall_clock_s_spread": 0.22999999999999998
+      "wall_clock_s_mean": 2.05,
+      "wall_clock_s_spread": 0.47
     },
     {
       "config": "rules-off",
@@ -1820,8 +1820,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 5.446666666666666,
-      "wall_clock_s_spread": 0.4400000000000004
+      "wall_clock_s_mean": 5.636666666666667,
+      "wall_clock_s_spread": 0.3199999999999994
     },
     {
       "config": "rules-off",
@@ -1850,8 +1850,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 2.223333333333333,
-      "wall_clock_s_spread": 0.06999999999999984
+      "wall_clock_s_mean": 2.4133333333333336,
+      "wall_clock_s_spread": 0.2200000000000002
     },
     {
       "config": "rules-on",
@@ -1880,8 +1880,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 0.7799999999999999,
-      "wall_clock_s_spread": 0.030000000000000027
+      "wall_clock_s_mean": 0.8133333333333334,
+      "wall_clock_s_spread": 0.009999999999999898
     },
     {
       "config": "rules-on",
@@ -1910,8 +1910,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 1.8633333333333333,
-      "wall_clock_s_spread": 0.029999999999999805
+      "wall_clock_s_mean": 1.9766666666666666,
+      "wall_clock_s_spread": 0.2500000000000002
     },
     {
       "config": "rules-on",
@@ -1940,8 +1940,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 1.92,
-      "wall_clock_s_spread": 0.040000000000000036
+      "wall_clock_s_mean": 2.063333333333333,
+      "wall_clock_s_spread": 0.31999999999999984
     },
     {
       "config": "rules-on",
@@ -1970,8 +1970,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 5.3566666666666665,
-      "wall_clock_s_spread": 0.21000000000000085
+      "wall_clock_s_mean": 5.746666666666667,
+      "wall_clock_s_spread": 0.6099999999999994
     },
     {
       "config": "rules-on",
@@ -2000,8 +2000,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 2.236666666666667,
-      "wall_clock_s_spread": 0.05999999999999961
+      "wall_clock_s_mean": 2.3266666666666667,
+      "wall_clock_s_spread": 0.08000000000000007
     }
   ],
   "experience_warmup": {

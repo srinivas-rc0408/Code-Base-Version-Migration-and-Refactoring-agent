@@ -101,7 +101,8 @@ mra/
 │   ├── PRD.md
 │   ├── Project_Explained_Simply.pdf
 │   └── paper/
-│       ├── paper.md              # the P5 write-up
+│       ├── paper.md              # the paper (scripts/build_paper.sh -> build/paper.pdf)
+│       ├── figures/              # drawn by make_figures.py, Figure 2 from results.json
 │       └── verify_paper.py       # checks it against runs/benchmark/
 ├── src/mra/
 │   ├── __init__.py
@@ -199,6 +200,11 @@ terminal summary (exit code 0 GREEN, 1 YELLOW, 2 RED):
   or missing verification evidence.
 - **GREEN** — none of the above.
 
+**Skipped tests.** The agent refuses a repository whose original suite has a skipped or xfailed
+test. A GREEN verdict must rest on a fully passing original suite: a test that did not run cannot
+show that the migration kept its behaviour. If you get this RED, fix the test or remove the skip or
+xfail first, then run the agent again (SRS [NB-10](docs/03_SRS.md)).
+
 `runs/<run_id>/<Repo>_MigrationReport_v<version>_<YYYYMMDD-HHMM>.pdf` is at most 14
 pages (summary, repository map + dependency graph, plan, timeline, changes,
 verification, metrics charts, issues with recommended actions, final banner);
@@ -268,7 +274,7 @@ Three metrics, defined formally in [`docs/05_DATA_EVALUATION_PROTOCOL.md`](docs/
 | [Resource Pack](docs/RESOURCE_PACK.md) | Verified stack, migration data, reference code |
 | [PRD](docs/PRD.md) | One-page problem/scope/success framing |
 | [Project, Explained Simply](docs/Project_Explained_Simply.pdf) | Plain-English walkthrough of the whole system, glossary included (14 pp, PDF) |
-| [Paper draft v1](docs/paper/paper.md) | The write-up of the P5 results; §1 and §3–§9 written, Abstract/§2/§10/References stubbed |
+| [Paper draft](docs/paper/paper.md) ([PDF](docs/paper/build/paper.pdf)) | The complete draft, not submitted anywhere; `scripts/build_paper.sh` builds the PDF |
 | [Bug log](BUGS.md) | Every known bug, its root cause and its fix (22 found, 22 fixed) |
 | [Changelog](CHANGELOG.md) | What changed in each release |
 | [CLAUDE.md](CLAUDE.md) | Conventions & guardrails for AI coding assistants |
