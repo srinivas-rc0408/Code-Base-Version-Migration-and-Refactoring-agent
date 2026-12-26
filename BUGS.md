@@ -67,6 +67,9 @@ with no tests; `.env` contents never reached a prompt or an artifact.
 * **BUG-16** (v0.4.1): the PDF uses a Unicode-capable fallback for filenames outside its default font's encoding. Regression fixtures cover Cyrillic and Chinese filenames.
 * **BUG-20** (v0.4.1): the PDF formats the start timestamp using its own UTC zone.
 
+**Matrix re-run on v0.4.1** (2026-12-26, same 11 offline configs): again (165/165) rows and 55/55 aggregates equal to the
+published ones; ablations E and F equal in 30/30 rows each; edge suite 39/39.
+
 **Matrix re-run on v0.4.0** (2026-10-29, the 11 offline configs, no provider key): results.json scientific payload identical (165/165) rows, every field except `wall_clock_s`, `run_id` and the post-P5 `rules_fired` (0 in every row); 55/55 aggregates equal on the compared fields.
 
 ## Root causes

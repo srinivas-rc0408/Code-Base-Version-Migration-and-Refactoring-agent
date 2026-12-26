@@ -1,0 +1,59 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
+[Semantic Versioning](https://semver.org/). The bugs are described in [BUGS.md](BUGS.md).
+
+## [0.4.1] - 2026-12-26
+
+A bug-fix release. All 20 bugs found by the v0.3.0 bug hunt are now fixed.
+
+### Fixed
+
+- **Codemod:** a `datetime` class reached through another module of the repo is migrated correctly
+  (BUG-01); an existing name `timezone` is never overwritten (BUG-02); links that leave the repo
+  are not followed or written through (BUG-15); comments stay beside the code they describe.
+- **Recovery:** a model reply that is not valid Python costs one attempt instead of ending the run
+  (BUG-03); a patch that removes one old-API call and adds another is rejected (BUG-06).
+- **Verdict and scoring:** a sandbox that cannot start is reported as such, not as failing tests
+  (BUG-08); M1 counts a call site only when a correct replacement is found in its place; a run is
+  green only if every test of the original suite was collected and passed again; missing or damaged
+  evidence gives YELLOW or RED, never GREEN.
+- **Report:** secrets in diff excerpts are redacted (BUG-13); Cyrillic and Chinese file names are
+  shown in the PDF (BUG-16); the start time has the right time-zone label (BUG-20); a report that
+  cannot fit in 14 pages falls back to a one-page summary.
+- **Command line:** an output folder that cannot be written gives a one-line error (BUG-14).
+
+### Changed
+
+- A repository whose original suite has a skipped or xfailed test is refused (RED) before any edit.
+- `python -m mra.run` refuses a run ID whose folder already holds files, and no run may write inside
+  its input repository.
+- The offline benchmark, ablations E and F, and the edge suite were re-run on this version.
+
+### Added
+
+- `docs/DATASET.md` and `scripts/dataset_stats.py`: the corpus description, with generated counts.
+- `pytest-cov` as a development dependency, and this changelog.
+
+## [0.4.0] - 2026-10-29
+
+### Fixed
+
+- Ten bugs from the hunt, including all 8 of critical or high severity: BUG-04, 05, 07, 09, 10, 11,
+  12, 17, 18 and 19.
+
+### Changed
+
+- The default test run is parallel (`pytest-xdist`); Docker-heavy tests moved to `pytest -m slow`.
+
+## [0.3.0] - 2026-10-06
+
+### Added
+
+- Consequence repair: recovery can fix a break in a file that holds no old-API call.
+- A guard that rejects patches which undo the migration.
+
+Earlier versions are recorded in the git history only.
+
+[0.4.1]: https://github.com/srinivas-rc0408/Code-Base-Version-Migration-and-Refactoring-agent/releases/tag/v0.4.1
+[0.4.0]: https://github.com/srinivas-rc0408/Code-Base-Version-Migration-and-Refactoring-agent/releases/tag/v0.4.0

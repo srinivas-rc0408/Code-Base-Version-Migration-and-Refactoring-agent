@@ -29,9 +29,9 @@ gives the sentence as it stands, the correct fact, and the source for it.
 3. > "recovery from such breaks is not supported in this version."
 
    **Now false.** Consequence repair has been supported since v0.3.0 (commit
-   `06da274`), and the current version is 0.4.0. Its only measurement is
+   `06da274`), and the current version is 0.4.1. Its only measurement is
    `task07` (3/3 GREEN). `task06` has not been re-run since then.
-   *Source:* commit `06da274`; `pyproject.toml` `version = "0.4.0"`; paper
+   *Source:* commit `06da274`; `pyproject.toml` `version = "0.4.1"`; paper
    §3.5, §7.10, §9 item 7.
 
 ## §1 Introduction
