@@ -2,8 +2,8 @@
 
 ``before/`` and ``after/`` hold every file the run changed, ``side_by_side.html`` and
 ``BEFORE_AFTER.md`` show them. The page is one file with no script and no link to the
-network, so it opens anywhere. Secret-shaped strings are masked in both views, as in
-the PDF; the copies are exact.
+network, so it opens anywhere. Secret-shaped strings are masked, as in the PDF, because
+people share these files; a file without one is copied byte for byte.
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ td.diff_header { width: 1%; color: #59636e; text-align: right; background: #f6f8
 
 
 def copy_changed(base: Path, repo: Path, files: list[str], out_dir: Path) -> None:
-    """``before/`` and ``after/``: exact copies of each changed file, and of nothing else."""
+    """``before/`` and ``after/``: a copy of each changed file, and of nothing else."""
     for name, root in (("before", base), ("after", repo)):
         shutil.rmtree(out_dir / name, ignore_errors=True)
         (out_dir / name).mkdir()
@@ -54,7 +54,9 @@ def copy_changed(base: Path, repo: Path, files: list[str], out_dir: Path) -> Non
             if source.is_file() and not source.is_symlink():
                 target = out_dir / name / file
                 target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(source, target)
+                data = source.read_bytes()
+                text, masked = redact_secrets(data.decode("utf-8", "surrogateescape"))
+                target.write_bytes(text.encode("utf-8", "surrogateescape") if masked else data)
 
 
 def facts(model: dict[str, Any]) -> list[tuple[str, str]]:
@@ -83,7 +85,7 @@ def facts(model: dict[str, Any]) -> list[tuple[str, str]]:
 def _lines(path: Path) -> list[str]:
     if not path.is_file():
         return []
-    return redact_secrets(path.read_bytes().decode("utf-8", "replace"))[0].splitlines()
+    return path.read_bytes().decode("utf-8", "replace").splitlines()
 
 
 def write_views(out_dir: Path, model: dict[str, Any]) -> None:
