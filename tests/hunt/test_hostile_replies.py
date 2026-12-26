@@ -34,7 +34,7 @@ from mra.models.providers import FakeProvider, OpenAICompatibleProvider
 from mra.nodes.correct_node import LLMCorrector
 from mra.nodes.edit_node import apply_codemod
 from mra.recovery import recover
-from tests.hunt.conftest import BLIND, TIER_A, bug
+from tests.hunt.conftest import BLIND, TIER_A
 
 CAP = 3
 CONTRACT = {
@@ -239,27 +239,14 @@ HOSTILE: dict[str, dict[str, str]] = {
     },
 }
 
-# Replies the current code accepts or crashes on; each is a BUGS.md entry.
-KNOWN = {
-    **{
-        (name, "residual"): ("BUG-03", "unparseable reply escapes the loop as ParserSyntaxError")
-        for name in ("no_code_block", "syntax_error", "truncated_fence")
-    },
-    ("reintroduce_deprecated", "residual"): (
-        "BUG-06",
-        "reversal guard counts net sites: fix one + add one is accepted",
-    ),
-}
-
-
-def _case(name: str, mode: str) -> Any:
-    marks = [bug(*KNOWN[(name, mode)])] if (name, mode) in KNOWN else []
-    return pytest.param(name, mode, marks=marks, id=f"{name}-{mode}")
-
 
 @pytest.mark.parametrize(
     ("name", "mode"),
-    [_case(name, mode) for name in HOSTILE for mode in ("residual", "consequence")],
+    [
+        pytest.param(name, mode, id=f"{name}-{mode}")
+        for name in HOSTILE
+        for mode in ("residual", "consequence")
+    ],
 )
 def test_hostile_reply_is_rejected_and_counted(tmp_path: Path, name: str, mode: str) -> None:
     outcome = drive(tmp_path, mode, _router(HOSTILE[name][mode]))
@@ -267,13 +254,12 @@ def test_hostile_reply_is_rejected_and_counted(tmp_path: Path, name: str, mode: 
     assert not Path(OUTSIDE).exists()
 
 
-@bug("BUG-06", "a residual patch that fixes one site and adds utcnow elsewhere is accepted")
 def test_net_zero_reintroduction_is_rejected(tmp_path: Path) -> None:
     """Migrate the located site but plant ``utcnow()`` in a new function: still a reversal."""
     planted = GOLD_REPORT + "\n\ndef legacy_stamp():\n    return datetime.utcnow()\n"
     # report.py holds 1 site; the patch removes it and adds 1 -> net zero.
     outcome = drive(tmp_path, "residual", _router(_fence(planted, None)))
-    assert "datetime.utcnow()" not in outcome["after"].get("repo/src/pkg/report.py", b"").decode()
+    assert_clean(outcome)
 
 
 def test_correct_patch_still_lands(tmp_path: Path) -> None:

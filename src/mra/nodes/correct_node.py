@@ -19,6 +19,7 @@ from __future__ import annotations
 import ast
 import os
 import re
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
@@ -299,14 +300,27 @@ def reversal(
         if len(re.findall(pattern, source)) > len(re.findall(pattern, old)):
             return f"adds forbidden pattern {pattern!r}"
 
-    def residual() -> int:
-        return len(call_sites_module.find_in_repo(repo, family(target)).get(relative, []))
+    def residual() -> set[tuple[int, int, str]]:
+        sites = call_sites_module.find_in_repo(repo, family(target)).get(relative, [])
+        return {(s["line"], s["col"], s["symbol"]) for s in sites}
 
     sites = residual()
     try:
         path.write_text(source)
-        if residual() > sites:
-            return f"reintroduces the source API ({target}) in {relative}"
+        after = residual()
+        if after:
+            # Only sites on unchanged lines may survive. Line numbers can shift when
+            # the corrector inserts imports or removes a preceding call.
+            line_map = {
+                old_line + offset + 1: new_line + offset + 1
+                for old_line, new_line, size in SequenceMatcher(
+                    None, old.splitlines(), source.splitlines(), autojunk=False
+                ).get_matching_blocks()
+                for offset in range(size)
+            }
+            remaining = {(line_map.get(line), col, symbol) for line, col, symbol in sites}
+            if after - remaining:
+                return f"reintroduces the source API ({target}) in {relative}"
     finally:
         path.write_bytes(before)
     return None
@@ -388,7 +402,10 @@ def corrective_patch(
     for named in _FILE_HEADER.findall(reply):
         if named.removeprefix("./") != located["file"]:
             raise UnusableReply(f"names a different target file: {named}")
-    source = extract_source(reply)
+    try:
+        source = extract_source(reply)
+    except (cst.ParserSyntaxError, SyntaxError, ValueError) as exc:
+        raise UnusableReply("reply does not contain valid Python") from exc
     if not contract.get("allow_deletion") and (why := destructive(located["source"], source)):
         raise UnusableReply(why)
     return source
