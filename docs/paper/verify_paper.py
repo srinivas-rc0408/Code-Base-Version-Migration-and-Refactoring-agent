@@ -528,7 +528,7 @@ def bug_hunt(lines: list[str]) -> tuple[dict[str, list[str]], list[str]]:
         )[2:]
     ]
     severity = {row[0]: row[2] for row in table}
-    fixed = set(re.findall(r"^\* \*\*(BUG-\d+)\*\* \(v0\.4\.0\)", text, re.M))
+    fixed = set(re.findall(r"^\* \*\*(BUG-\d+)\*\* \(v0\.4\.\d\)", text, re.M))
     marked = {
         m
         for f in HUNT.glob("*.py")
@@ -557,7 +557,9 @@ def bug_hunt(lines: list[str]) -> tuple[dict[str, list[str]], list[str]]:
             + ", ".join(f"{count(lv, severity)} {lv}" for lv in levels[:3])
             + f" and {count('low', severity)} low",
             f"**All {len(severe)} critical and high bugs are fixed in",
-            f"{count('medium', open_)} medium and {count('low', open_)} low remain open",
+            f"{count('medium', open_)} medium and {count('low', open_)} low remain open"
+            if open_
+            else "No logged defects remain open",
             f"`{RESULTS_COMMIT}`"
             if unchanged(RESULTS_COMMIT, "HEAD", "runs/benchmark/results.json")
             else f"<results.json changed since {RESULTS_COMMIT}>",
@@ -573,7 +575,9 @@ def bug_hunt(lines: list[str]) -> tuple[dict[str, list[str]], list[str]]:
             f"commit {SILENT_CHECK_COMMIT}",
         ],
         "§9 open bugs": [
-            f"{count('medium', open_)} medium and {count('low', open_)} low are open",
+            f"{count('medium', open_)} medium and {count('low', open_)} low are open"
+            if open_
+            else "No logged defects are open",
         ],
     }, problems
 

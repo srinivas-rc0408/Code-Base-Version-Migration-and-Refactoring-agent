@@ -96,6 +96,13 @@ $$
 - **Precision** = of what it touched, how much was correct and necessary? (over-editing / wrong edits hurt this)
 - Report both; the $F_1$ is the single headline number.
 
+Current runs match edited source blocks against before-and-after resolved calls.
+For the datetime migration, a block earns credit when its old calls are gone
+and the corresponding replacement calls account for the change. Ambiguous
+partial blocks receive no credit until the replacements can be attributed.
+Semantic verification runs independently. The published benchmark uses the
+scoring implementation from the recorded benchmark run.
+
 ### 2.2 M2 — Post-Migration Test Pass Rate
 Precondition: $T_{\text{pre}} = T$ (suite green before migration).
 
@@ -107,6 +114,8 @@ $$
 
 - $M_2 = 100\%$ with $R = 0$ is a fully successful migration.
 - Report $R$ separately: a single regression is more informative than a percentage for small suites.
+  If the final suite collects a different number of tests, the migration fails
+  verification and the report marks the M2 comparison as unavailable.
 
 ### 2.3 M3 — Token / Step Overhead
 Let $t^{\text{in}}_m, t^{\text{out}}_m$ be input/output tokens for model $m$, and $p^{\text{in}}_m, p^{\text{out}}_m$ the per-token prices.
