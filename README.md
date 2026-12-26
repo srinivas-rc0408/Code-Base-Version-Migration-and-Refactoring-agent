@@ -29,6 +29,9 @@ checkout, there are no new ruff findings, and every edited file is exercised by 
 (exit code 0; YELLOW is 1, RED is 2; the full rules are under
 [Run report and verdict](#run-report-and-verdict)).
 
+The [run guide](docs/RUN_GUIDE.md) covers setup, a two-minute demo, the checks, the benchmark, your own
+repository, verdict meanings and troubleshooting.
+
 ---
 
 ## What this is
