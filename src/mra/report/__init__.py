@@ -25,6 +25,7 @@ from mra import __version__
 from mra.codemods.datetime_utcnow import TARGET
 from mra.metrics.m2 import comparable_counts
 from mra.report import evidence
+from mra.report.before_after import write_views
 from mra.report.model import build_model, load_run
 from mra.report.pdf import render
 from mra.sandbox.workspace import run_path
@@ -56,6 +57,7 @@ def build_report(out_dir: Path | str) -> tuple[Path, dict[str, Any]]:
     (out_dir / "report.json").write_text(json.dumps(model, indent=2, default=str) + "\n")
     path = out_dir / report_filename(model["meta"].get("repo_name") or out_dir.name, now)
     path.write_bytes(data)
+    write_views(out_dir, model)
     return path, model
 
 

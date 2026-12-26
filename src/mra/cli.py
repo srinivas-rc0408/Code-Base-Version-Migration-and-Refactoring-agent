@@ -1,7 +1,10 @@
 """The ``mra`` command.
 
 * ``mra run --task-dir DIR`` — migrate, verify, and write the run report.
+* ``mra run --repo DIR --contract FILE`` — the same for any repository. DIR is only read.
 * ``mra report RUN_ID`` — rebuild a run's report from its artifacts.
+* ``mra show RUN`` — a past run's verdict, metrics and changed files, and the page
+  that shows the old and new code side by side (``--open`` opens it).
 * ``mra memory stats|export|purge`` — inspect or wipe the opt-in experience
   store (``[experience]`` in mra.toml; off by default). Purge removes its
   promoted skills too.
@@ -18,7 +21,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import tempfile
 import uuid
+import webbrowser
 from pathlib import Path
 
 from mra import __version__
@@ -55,6 +60,34 @@ def providers_check(path: str | None) -> int:
             key = f"  key ${result['key_env']}" if result.get("key_env") else ""
             print(f"reachable    {where}  {result['latency_s']:.2f}s{key}")
     return 0
+
+
+def run_repo(repo: str, contract: str, run_id: str | None, runs_dir: str, llm: bool) -> int:
+    """Present a repository and its contract as a task directory, then run that."""
+    from mra.sandbox.workspace import run_path
+
+    source, run_id = Path(repo).resolve(), run_id or uuid.uuid4().hex[:12]
+    try:
+        if not source.is_dir():
+            raise ValueError(f"no such repository: {source}")
+        text = Path(contract).read_text()
+        wanted = json.loads(text)
+        missing = [k for k in ("source_api", "target_api", "call_sites") if k not in dict(wanted)]
+        if missing:
+            raise ValueError(f"{contract} has no {', '.join(missing)}")
+        if not TARGET.endswith(wanted["source_api"]):
+            raise ValueError(f"only {TARGET} can be migrated, not {wanted['source_api']}")
+        if run_path(runs_dir, run_id).is_relative_to(source):
+            raise ValueError("the runs directory is inside the repository; pass --runs-dir")
+    except (OSError, ValueError, TypeError) as exc:
+        print(f"Migration refused: {exc}")
+        return 2
+    with tempfile.TemporaryDirectory() as tmp:
+        task = Path(tmp) / source.name
+        task.mkdir()
+        (task / "old").symlink_to(source, target_is_directory=True)
+        (task / "ground_truth.json").write_text(text)
+        return run(str(task), run_id, runs_dir, llm)
 
 
 def run(task_dir: str, run_id: str | None, runs_dir: str, llm: bool) -> int:
@@ -122,6 +155,33 @@ def report(run_id: str, runs_dir: str) -> int:
         return 2
     print(terminal_summary(model, pdf))
     return EXIT[model["verdict"]["status"]]
+
+
+def show(run: str, runs_dir: str, open_page: bool) -> int:
+    from mra.report.before_after import facts
+    from mra.sandbox.workspace import run_path
+
+    try:
+        out_dir = Path(run).resolve() if Path(run).is_dir() else run_path(runs_dir, run)
+        model = json.loads((out_dir / "report.json").read_text())
+    except (OSError, ValueError) as exc:
+        print(f"cannot show run {run!r}: {exc}")
+        return 2
+    for name, value in facts(model):
+        print(f"{name + ':':<23}{value}")
+    print("Changed files:")
+    for change in model["changes"]:
+        print(f"  {change['file']}  +{change['added']} -{change['removed']}")
+    for update in model.get("docstring_updates") or []:
+        print(f"  docstring of {update['name']} in {update['file']}, line {update['line']}")
+    page = out_dir / "side_by_side.html"
+    if not page.is_file():
+        print("No side-by-side page: this run is older than v0.4.3. Run the task again.")
+        return 2
+    print(f"Side by side:          {page}")
+    if open_page and not webbrowser.open(page.as_uri()):
+        print("No browser could be started. Open the file above yourself.")
+    return 0
 
 
 def memory(action: str) -> int:
@@ -200,7 +260,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--version", action="version", version=f"mra {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
     run_cmd = commands.add_parser("run", help="migrate a task, verify it, write the report")
-    run_cmd.add_argument("--task-dir", required=True)
+    source = run_cmd.add_mutually_exclusive_group(required=True)
+    source.add_argument("--task-dir", help="a directory with old/ and ground_truth.json")
+    source.add_argument("--repo", help="a repository to migrate; needs --contract")
+    run_cmd.add_argument("--contract", help="JSON: source_api, target_api, call_sites")
     run_cmd.add_argument("--run-id")
     run_cmd.add_argument("--runs-dir", default="runs")
     run_cmd.add_argument(
@@ -211,6 +274,10 @@ def main(argv: list[str] | None = None) -> int:
     report_cmd = commands.add_parser("report", help="rebuild a run's report from its artifacts")
     report_cmd.add_argument("run_id")
     report_cmd.add_argument("--runs-dir", default="runs")
+    show_cmd = commands.add_parser("show", help="show a run's old and new code")
+    show_cmd.add_argument("run", help="run ID or run directory")
+    show_cmd.add_argument("--runs-dir", default="runs")
+    show_cmd.add_argument("--open", action="store_true", help="open the page in the browser")
     providers = commands.add_parser("providers", help="LLM provider tools")
     actions = providers.add_subparsers(dest="action", required=True)
     check = actions.add_parser("check", help="ping each configured provider")
@@ -228,9 +295,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "skills":
         return skills(args.action, getattr(args, "id", None))
     if args.command == "run":
+        if bool(args.repo) != bool(args.contract):
+            parser.error("--repo and --contract go together")
+        if args.repo:
+            return run_repo(args.repo, args.contract, args.run_id, args.runs_dir, args.llm)
         return run(args.task_dir, args.run_id, args.runs_dir, args.llm)
     if args.command == "report":
         return report(args.run_id, args.runs_dir)
+    if args.command == "show":
+        return show(args.run, args.runs_dir, args.open)
     return providers_check(args.config)
 
 

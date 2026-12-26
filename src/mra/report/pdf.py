@@ -3,10 +3,11 @@
 White page, black text, one grey for rules. Colour appears only where it
 means something: the status (green / amber / red) and diff +/- markers, and
 status always carries its word and symbol too, so it survives a black-and-white
-printer. Amber is only ever a light fill behind dark text. Helvetica for text,
-Courier for diffs (all three built into every PDF reader), and the three glyphs
-Helvetica lacks (check, cross, arrow) from a 2 KB DejaVu Sans subset that is
-embedded, so they print on any reader. One type scale; spacing on a 4 pt grid.
+printer. Amber is only ever a light fill behind dark text. Liberation Sans for text,
+Liberation Mono for diffs, and the three glyphs Sans lacks (check, cross, arrow)
+from a 2 KB DejaVu Sans subset. All are embedded, so the page looks the same in any
+reader. Only text in a script none of them covers (Chinese, say) falls back to a
+font the reader must supply. One type scale; spacing on a 4 pt grid.
 
 Every page but the first carries a header (repo, contract, status pill,
 version); every page a footer (run id, the run's *recorded* completion time,
@@ -31,7 +32,7 @@ from xml.sax.saxutils import escape
 import networkx as nx
 from reportlab.graphics.charts.barcharts import HorizontalBarChart
 from reportlab.graphics.charts.lineplots import LinePlot
-from reportlab.graphics.shapes import Circle, Drawing, Line, String
+from reportlab.graphics.shapes import STATE_DEFAULTS, Circle, Drawing, Line, String
 from reportlab.graphics.widgets.markers import makeMarker
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_RIGHT
@@ -39,7 +40,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase.cidfonts import UnicodeCIDFont
-from reportlab.pdfbase.pdfmetrics import registerFont, stringWidth
+from reportlab.pdfbase.pdfmetrics import getFont, registerFont, stringWidth
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import (
@@ -58,17 +59,26 @@ from mra.metrics.m2 import comparable_counts
 MAX_PAGES = 14
 GRAPH_NODE_CAP = 30
 
-FONT, BOLD, MONO, GLYPHS = "Helvetica", "Helvetica-Bold", "Courier", "MRAGlyphs"
-#: U+2713, U+2715, U+2192 only (fonts/DejaVu-LICENSE.txt). Embedded, never referenced.
-registerFont(TTFont(GLYPHS, Path(__file__).with_name("fonts") / "DejaVuSans-symbols.ttf"))
+FONT, BOLD, MONO, GLYPHS = "LiberationSans", "LiberationSans-Bold", "LiberationMono", "MRAGlyphs"
+#: The same widths as Helvetica and Courier (fonts/Liberation-LICENSE.txt); the glyph file
+#: holds U+2713, U+2715 and U+2192 only (fonts/DejaVu-LICENSE.txt).
+for _name, _file in (
+    (FONT, "LiberationSans-Regular.ttf"),
+    (BOLD, "LiberationSans-Bold.ttf"),
+    (MONO, "LiberationMono-Regular.ttf"),
+    (GLYPHS, "DejaVuSans-symbols.ttf"),
+):
+    registerFont(TTFont(_name, Path(__file__).with_name("fonts") / _file))
 UNICODE_FONT = "STSong-Light"
 registerFont(UnicodeCIDFont(UNICODE_FONT))
+#: A chart starts in this font even when it draws no text with it.
+STATE_DEFAULTS["fontName"] = FONT
 INK = colors.black
 #: Strong colour (rules, banner edge, diff +/-), dark text, and light fill per status.
 STATUS_HEX = {"GREEN": "#1E7B34", "YELLOW": "#B7791F", "RED": "#B42318"}
 STATUS_INK = {"GREEN": "#14532D", "YELLOW": "#5C3D00", "RED": "#7F1D1D"}
 STATUS_FILL = {"GREEN": "#E3F2E6", "YELLOW": "#FDF0CC", "RED": "#FBE3E1"}
-#: (font, glyph) — Helvetica has no check or cross, so they come from GLYPHS.
+#: (font, glyph) — Liberation Sans has no check or cross, so they come from GLYPHS.
 SYMBOL = {"GREEN": (GLYPHS, "\u2713"), "YELLOW": (BOLD, "!"), "RED": (GLYPHS, "\u2715")}
 STATUS = {name: colors.HexColor(value) for name, value in STATUS_HEX.items()}
 ADD_HEX, DEL_HEX, GREY_HEX = STATUS_HEX["GREEN"], STATUS_HEX["RED"], "#9A9A9A"
@@ -157,11 +167,8 @@ def status_label(status: str, size: float | None = None) -> str:
 
 
 def _text_font(value: str, default: str) -> str:
-    try:
-        value.encode("cp1252")
-    except UnicodeEncodeError:
-        return UNICODE_FONT
-    return default
+    covered = getFont(default).face.charToGlyph
+    return default if all(ord(c) in covered or c.isspace() for c in value) else UNICODE_FONT
 
 
 def _p(text: Any, style: ParagraphStyle = BODY) -> Paragraph:
@@ -202,6 +209,7 @@ def _table(
     table.setStyle(
         TableStyle(
             [
+                ("FONTNAME", (0, 0), (-1, -1), FONT),
                 ("LINEBELOW", (0, 0), (-1, 0), 0.8, GREY),
                 ("LINEBELOW", (0, 1), (-1, -1), 0.3, GREY),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -242,6 +250,7 @@ def banner(model: dict[str, Any]) -> Table:
     table.setStyle(
         TableStyle(
             [
+                ("FONTNAME", (0, 0), (-1, -1), FONT),
                 ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor(STATUS_FILL[status])),
                 ("LINEBEFORE", (0, 0), (0, -1), 4, STATUS[status]),
                 ("LEFTPADDING", (0, 0), (-1, -1), 12),
@@ -508,6 +517,7 @@ def _changes(model: dict[str, Any], limits: dict[str, int]) -> list[Any]:
     ]
     if (hidden := len(changes) - limits.get("change_rows", len(changes))) > 0:
         flow.append(_p(f"+{hidden} more file(s) — see migration.patch", SMALL))
+    flow.append(Spacer(1, 4))
     updates = model.get("docstring_updates") or []
     named = ", ".join(f"{u['name']} in {u['file']}" for u in updates[:5])
     more = f", +{len(updates) - 5} more in report.json" if len(updates) > 5 else ""
@@ -723,6 +733,7 @@ def _canvas_maker(model: dict[str, Any]) -> type[Canvas]:
 
     class NumberedCanvas(Canvas):
         def __init__(self, *args: Any, **kwargs: Any) -> None:
+            kwargs["initialFontName"] = FONT  # else every page names Helvetica, unembedded
             super().__init__(*args, **kwargs)
             self._pages: list[dict[str, Any]] = []
 
