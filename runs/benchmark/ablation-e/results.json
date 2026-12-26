@@ -1,6 +1,6 @@
 {
   "schema": "mra:benchmark_results/1",
-  "generated_at": "2026-12-26T05:21:52.341528+00:00",
+  "generated_at": "2026-12-26T06:26:56.906417+00:00",
   "out_dir": "runs/benchmark/ablation-e",
   "repeats": 3,
   "tasks": [
@@ -64,7 +64,44 @@
       "ablation": "E",
       "task_id": "task01_datetime",
       "repeat": 0,
-      "run_id": "memory-off-task01_datetime-r0-e5a59d",
+      "run_id": "memory-off-task01_datetime-r0-06dbbf",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 5,
+      "cost_usd": 0.0,
+      "recovery_used": false,
+      "corrections": 0,
+      "wall_clock_s": 0.78,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py"
+      ],
+      "fix_attempts": {},
+      "failures": [],
+      "stopped_at_batch": "success after batch 1/1",
+      "rules_fired": 0,
+      "memory_hints": 0,
+      "hint_chars": 0
+    },
+    {
+      "config": "memory-off",
+      "ablation": "E",
+      "task_id": "task01_datetime",
+      "repeat": 1,
+      "run_id": "memory-off-task01_datetime-r1-4760c0",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -100,45 +137,8 @@
       "config": "memory-off",
       "ablation": "E",
       "task_id": "task01_datetime",
-      "repeat": 1,
-      "run_id": "memory-off-task01_datetime-r1-9b925f",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 5,
-      "cost_usd": 0.0,
-      "recovery_used": false,
-      "corrections": 0,
-      "wall_clock_s": 0.77,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py"
-      ],
-      "fix_attempts": {},
-      "failures": [],
-      "stopped_at_batch": "success after batch 1/1",
-      "rules_fired": 0,
-      "memory_hints": 0,
-      "hint_chars": 0
-    },
-    {
-      "config": "memory-off",
-      "ablation": "E",
-      "task_id": "task01_datetime",
       "repeat": 2,
-      "run_id": "memory-off-task01_datetime-r2-dd67ae",
+      "run_id": "memory-off-task01_datetime-r2-91dd5f",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -154,7 +154,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 0.78,
+      "wall_clock_s": 0.82,
       "batches": [
         [
           "src/pkg/core.py"
@@ -175,7 +175,7 @@
       "ablation": "E",
       "task_id": "task02_datetime_aliased",
       "repeat": 0,
-      "run_id": "memory-off-task02_datetime_aliased-r0-1cc3e3",
+      "run_id": "memory-off-task02_datetime_aliased-r0-27f122",
       "outcome": "gave_up",
       "m1_recall": 50.0,
       "m1_precision": 100.0,
@@ -191,7 +191,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 2.02,
+      "wall_clock_s": 1.98,
       "batches": [
         [
           "src/pkg/core.py"
@@ -226,7 +226,7 @@
       "ablation": "E",
       "task_id": "task02_datetime_aliased",
       "repeat": 1,
-      "run_id": "memory-off-task02_datetime_aliased-r1-162a29",
+      "run_id": "memory-off-task02_datetime_aliased-r1-e1dbf1",
       "outcome": "gave_up",
       "m1_recall": 50.0,
       "m1_precision": 100.0,
@@ -242,7 +242,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 1.94,
+      "wall_clock_s": 1.97,
       "batches": [
         [
           "src/pkg/core.py"
@@ -277,7 +277,7 @@
       "ablation": "E",
       "task_id": "task02_datetime_aliased",
       "repeat": 2,
-      "run_id": "memory-off-task02_datetime_aliased-r2-e26a2c",
+      "run_id": "memory-off-task02_datetime_aliased-r2-784925",
       "outcome": "gave_up",
       "m1_recall": 50.0,
       "m1_precision": 100.0,
@@ -293,7 +293,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 2.03,
+      "wall_clock_s": 1.99,
       "batches": [
         [
           "src/pkg/core.py"
@@ -328,7 +328,7 @@
       "ablation": "E",
       "task_id": "task03_half_migration",
       "repeat": 0,
-      "run_id": "memory-off-task03_half_migration-r0-576554",
+      "run_id": "memory-off-task03_half_migration-r0-f7d530",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -344,7 +344,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 2.12,
+      "wall_clock_s": 2.08,
       "batches": [
         [
           "src/pkg/core.py"
@@ -380,7 +380,7 @@
       "ablation": "E",
       "task_id": "task03_half_migration",
       "repeat": 1,
-      "run_id": "memory-off-task03_half_migration-r1-1fe024",
+      "run_id": "memory-off-task03_half_migration-r1-cb57c9",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -396,7 +396,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 2.11,
+      "wall_clock_s": 2.05,
       "batches": [
         [
           "src/pkg/core.py"
@@ -432,7 +432,7 @@
       "ablation": "E",
       "task_id": "task03_half_migration",
       "repeat": 2,
-      "run_id": "memory-off-task03_half_migration-r2-dc75d6",
+      "run_id": "memory-off-task03_half_migration-r2-e61851",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -448,7 +448,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 2.11,
+      "wall_clock_s": 2.08,
       "batches": [
         [
           "src/pkg/core.py"
@@ -484,7 +484,7 @@
       "ablation": "E",
       "task_id": "task04_multimodule",
       "repeat": 0,
-      "run_id": "memory-off-task04_multimodule-r0-c009df",
+      "run_id": "memory-off-task04_multimodule-r0-8c14cf",
       "outcome": "gave_up",
       "m1_recall": 66.66666666666667,
       "m1_precision": 100.0,
@@ -500,7 +500,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 9,
-      "wall_clock_s": 6.59,
+      "wall_clock_s": 6.45,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -566,7 +566,7 @@
       "ablation": "E",
       "task_id": "task04_multimodule",
       "repeat": 1,
-      "run_id": "memory-off-task04_multimodule-r1-bcf233",
+      "run_id": "memory-off-task04_multimodule-r1-8d7bde",
       "outcome": "gave_up",
       "m1_recall": 66.66666666666667,
       "m1_precision": 100.0,
@@ -582,7 +582,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 9,
-      "wall_clock_s": 6.63,
+      "wall_clock_s": 6.5,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -648,7 +648,7 @@
       "ablation": "E",
       "task_id": "task04_multimodule",
       "repeat": 2,
-      "run_id": "memory-off-task04_multimodule-r2-6f60eb",
+      "run_id": "memory-off-task04_multimodule-r2-af5cde",
       "outcome": "gave_up",
       "m1_recall": 66.66666666666667,
       "m1_precision": 100.0,
@@ -664,7 +664,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 9,
-      "wall_clock_s": 6.59,
+      "wall_clock_s": 6.44,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -730,795 +730,7 @@
       "ablation": "E",
       "task_id": "task05_signature_break",
       "repeat": 0,
-      "run_id": "memory-off-task05_signature_break-r0-bfd1b1",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": false,
-      "corrections": 0,
-      "wall_clock_s": 2.31,
-      "batches": [
-        [
-          "src/pkg/timebase.py"
-        ],
-        [
-          "src/pkg/boot.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/handler.py",
-          "src/pkg/metrics.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/api.py",
-        "src/pkg/boot.py",
-        "src/pkg/handler.py",
-        "src/pkg/ledger.py",
-        "src/pkg/metrics.py",
-        "src/pkg/timebase.py"
-      ],
-      "fix_attempts": {},
-      "failures": [],
-      "stopped_at_batch": "success after batch 4/4",
-      "rules_fired": 0,
-      "memory_hints": 0,
-      "hint_chars": 0
-    },
-    {
-      "config": "memory-off",
-      "ablation": "E",
-      "task_id": "task05_signature_break",
-      "repeat": 1,
-      "run_id": "memory-off-task05_signature_break-r1-f9cad1",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": false,
-      "corrections": 0,
-      "wall_clock_s": 2.28,
-      "batches": [
-        [
-          "src/pkg/timebase.py"
-        ],
-        [
-          "src/pkg/boot.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/handler.py",
-          "src/pkg/metrics.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/api.py",
-        "src/pkg/boot.py",
-        "src/pkg/handler.py",
-        "src/pkg/ledger.py",
-        "src/pkg/metrics.py",
-        "src/pkg/timebase.py"
-      ],
-      "fix_attempts": {},
-      "failures": [],
-      "stopped_at_batch": "success after batch 4/4",
-      "rules_fired": 0,
-      "memory_hints": 0,
-      "hint_chars": 0
-    },
-    {
-      "config": "memory-off",
-      "ablation": "E",
-      "task_id": "task05_signature_break",
-      "repeat": 2,
-      "run_id": "memory-off-task05_signature_break-r2-548a59",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": false,
-      "corrections": 0,
-      "wall_clock_s": 2.29,
-      "batches": [
-        [
-          "src/pkg/timebase.py"
-        ],
-        [
-          "src/pkg/boot.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/handler.py",
-          "src/pkg/metrics.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/api.py",
-        "src/pkg/boot.py",
-        "src/pkg/handler.py",
-        "src/pkg/ledger.py",
-        "src/pkg/metrics.py",
-        "src/pkg/timebase.py"
-      ],
-      "fix_attempts": {},
-      "failures": [],
-      "stopped_at_batch": "success after batch 4/4",
-      "rules_fired": 0,
-      "memory_hints": 0,
-      "hint_chars": 0
-    },
-    {
-      "config": "memory-warm",
-      "ablation": "E",
-      "task_id": "task01_datetime",
-      "repeat": 0,
-      "run_id": "memory-warm-task01_datetime-r0-276b96",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 5,
-      "cost_usd": 0.0,
-      "recovery_used": false,
-      "corrections": 0,
-      "wall_clock_s": 0.78,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py"
-      ],
-      "fix_attempts": {},
-      "failures": [],
-      "stopped_at_batch": "success after batch 1/1",
-      "rules_fired": 0,
-      "memory_hints": 0,
-      "hint_chars": 0
-    },
-    {
-      "config": "memory-warm",
-      "ablation": "E",
-      "task_id": "task01_datetime",
-      "repeat": 1,
-      "run_id": "memory-warm-task01_datetime-r1-f89b8d",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 5,
-      "cost_usd": 0.0,
-      "recovery_used": false,
-      "corrections": 0,
-      "wall_clock_s": 0.81,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py"
-      ],
-      "fix_attempts": {},
-      "failures": [],
-      "stopped_at_batch": "success after batch 1/1",
-      "rules_fired": 0,
-      "memory_hints": 0,
-      "hint_chars": 0
-    },
-    {
-      "config": "memory-warm",
-      "ablation": "E",
-      "task_id": "task01_datetime",
-      "repeat": 2,
-      "run_id": "memory-warm-task01_datetime-r2-1dd860",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 5,
-      "cost_usd": 0.0,
-      "recovery_used": false,
-      "corrections": 0,
-      "wall_clock_s": 0.77,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py"
-      ],
-      "fix_attempts": {},
-      "failures": [],
-      "stopped_at_batch": "success after batch 1/1",
-      "rules_fired": 0,
-      "memory_hints": 0,
-      "hint_chars": 0
-    },
-    {
-      "config": "memory-warm",
-      "ablation": "E",
-      "task_id": "task02_datetime_aliased",
-      "repeat": 0,
-      "run_id": "memory-warm-task02_datetime_aliased-r0-adfa48",
-      "outcome": "gave_up",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 80.0,
-      "m2_regressions": 1,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 13,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 4,
-      "wall_clock_s": 2.46,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py",
-        "src/pkg/report.py"
-      ],
-      "fix_attempts": {
-        "7769f4e867263e8d": 1,
-        "49513b9bbc38ad0b": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
-          "signature": "49513b9bbc38ad0b",
-          "exc_type": "NameError",
-          "message": "NameError: name 'timezone' is not defined",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 1/2",
-      "rules_fired": 0,
-      "memory_hints": 1,
-      "hint_chars": 285
-    },
-    {
-      "config": "memory-warm",
-      "ablation": "E",
-      "task_id": "task02_datetime_aliased",
-      "repeat": 1,
-      "run_id": "memory-warm-task02_datetime_aliased-r1-02a439",
-      "outcome": "gave_up",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 80.0,
-      "m2_regressions": 1,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 13,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 4,
-      "wall_clock_s": 2.45,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py",
-        "src/pkg/report.py"
-      ],
-      "fix_attempts": {
-        "7769f4e867263e8d": 1,
-        "49513b9bbc38ad0b": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
-          "signature": "49513b9bbc38ad0b",
-          "exc_type": "NameError",
-          "message": "NameError: name 'timezone' is not defined",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 1/2",
-      "rules_fired": 0,
-      "memory_hints": 1,
-      "hint_chars": 285
-    },
-    {
-      "config": "memory-warm",
-      "ablation": "E",
-      "task_id": "task02_datetime_aliased",
-      "repeat": 2,
-      "run_id": "memory-warm-task02_datetime_aliased-r2-278f2e",
-      "outcome": "gave_up",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 80.0,
-      "m2_regressions": 1,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 13,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 4,
-      "wall_clock_s": 2.65,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/core.py",
-        "src/pkg/report.py"
-      ],
-      "fix_attempts": {
-        "7769f4e867263e8d": 1,
-        "49513b9bbc38ad0b": 3
-      },
-      "failures": [
-        {
-          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
-          "signature": "49513b9bbc38ad0b",
-          "exc_type": "NameError",
-          "message": "NameError: name 'timezone' is not defined",
-          "file": "src/pkg/report.py",
-          "failure_class": "behaviour"
-        }
-      ],
-      "stopped_at_batch": "gave_up after batch 1/2",
-      "rules_fired": 0,
-      "memory_hints": 1,
-      "hint_chars": 285
-    },
-    {
-      "config": "memory-warm",
-      "ablation": "E",
-      "task_id": "task03_half_migration",
-      "repeat": 0,
-      "run_id": "memory-warm-task03_half_migration-r0-08db88",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 9,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 1,
-      "wall_clock_s": 1.67,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ],
-        [
-          "src/pkg/audit.py",
-          "src/pkg/report.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/audit.py",
-        "src/pkg/core.py",
-        "src/pkg/report.py"
-      ],
-      "fix_attempts": {
-        "7769f4e867263e8d": 1
-      },
-      "failures": [],
-      "stopped_at_batch": "success after batch 2/2",
-      "rules_fired": 0,
-      "memory_hints": 1,
-      "hint_chars": 285
-    },
-    {
-      "config": "memory-warm",
-      "ablation": "E",
-      "task_id": "task03_half_migration",
-      "repeat": 1,
-      "run_id": "memory-warm-task03_half_migration-r1-50ce29",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 9,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 1,
-      "wall_clock_s": 1.69,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ],
-        [
-          "src/pkg/audit.py",
-          "src/pkg/report.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/audit.py",
-        "src/pkg/core.py",
-        "src/pkg/report.py"
-      ],
-      "fix_attempts": {
-        "7769f4e867263e8d": 1
-      },
-      "failures": [],
-      "stopped_at_batch": "success after batch 2/2",
-      "rules_fired": 0,
-      "memory_hints": 1,
-      "hint_chars": 285
-    },
-    {
-      "config": "memory-warm",
-      "ablation": "E",
-      "task_id": "task03_half_migration",
-      "repeat": 2,
-      "run_id": "memory-warm-task03_half_migration-r2-ae53f0",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 9,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 1,
-      "wall_clock_s": 1.66,
-      "batches": [
-        [
-          "src/pkg/core.py"
-        ],
-        [
-          "src/pkg/audit.py",
-          "src/pkg/report.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/audit.py",
-        "src/pkg/core.py",
-        "src/pkg/report.py"
-      ],
-      "fix_attempts": {
-        "7769f4e867263e8d": 1
-      },
-      "failures": [],
-      "stopped_at_batch": "success after batch 2/2",
-      "rules_fired": 0,
-      "memory_hints": 1,
-      "hint_chars": 285
-    },
-    {
-      "config": "memory-warm",
-      "ablation": "E",
-      "task_id": "task04_multimodule",
-      "repeat": 0,
-      "run_id": "memory-warm-task04_multimodule-r0-980325",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 17,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 2,
-      "wall_clock_s": 3.77,
-      "batches": [
-        [
-          "src/pkg/clock.py"
-        ],
-        [
-          "src/pkg/audit.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/invoice.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/api.py",
-        "src/pkg/audit.py",
-        "src/pkg/clock.py",
-        "src/pkg/invoice.py",
-        "src/pkg/ledger.py",
-        "src/pkg/report.py"
-      ],
-      "fix_attempts": {
-        "2773f89c64a8ae65": 2
-      },
-      "failures": [],
-      "stopped_at_batch": "success after batch 5/5",
-      "rules_fired": 0,
-      "memory_hints": 2,
-      "hint_chars": 570
-    },
-    {
-      "config": "memory-warm",
-      "ablation": "E",
-      "task_id": "task04_multimodule",
-      "repeat": 1,
-      "run_id": "memory-warm-task04_multimodule-r1-549042",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 17,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 2,
-      "wall_clock_s": 3.76,
-      "batches": [
-        [
-          "src/pkg/clock.py"
-        ],
-        [
-          "src/pkg/audit.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/invoice.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/api.py",
-        "src/pkg/audit.py",
-        "src/pkg/clock.py",
-        "src/pkg/invoice.py",
-        "src/pkg/ledger.py",
-        "src/pkg/report.py"
-      ],
-      "fix_attempts": {
-        "2773f89c64a8ae65": 2
-      },
-      "failures": [],
-      "stopped_at_batch": "success after batch 5/5",
-      "rules_fired": 0,
-      "memory_hints": 2,
-      "hint_chars": 570
-    },
-    {
-      "config": "memory-warm",
-      "ablation": "E",
-      "task_id": "task04_multimodule",
-      "repeat": 2,
-      "run_id": "memory-warm-task04_multimodule-r2-933ed4",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 17,
-      "cost_usd": 0.0,
-      "recovery_used": true,
-      "corrections": 2,
-      "wall_clock_s": 3.75,
-      "batches": [
-        [
-          "src/pkg/clock.py"
-        ],
-        [
-          "src/pkg/audit.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/invoice.py"
-        ],
-        [
-          "src/pkg/report.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/api.py",
-        "src/pkg/audit.py",
-        "src/pkg/clock.py",
-        "src/pkg/invoice.py",
-        "src/pkg/ledger.py",
-        "src/pkg/report.py"
-      ],
-      "fix_attempts": {
-        "2773f89c64a8ae65": 2
-      },
-      "failures": [],
-      "stopped_at_batch": "success after batch 5/5",
-      "rules_fired": 0,
-      "memory_hints": 2,
-      "hint_chars": 570
-    },
-    {
-      "config": "memory-warm",
-      "ablation": "E",
-      "task_id": "task05_signature_break",
-      "repeat": 0,
-      "run_id": "memory-warm-task05_signature_break-r0-08b646",
-      "outcome": "success",
-      "m1_recall": 100.0,
-      "m1_precision": 100.0,
-      "m1_f1": 100.0,
-      "m2_pass_rate": 100.0,
-      "m2_regressions": 0,
-      "m3_tokens": 0,
-      "pro_in": 0,
-      "pro_out": 0,
-      "flash_in": 0,
-      "flash_out": 0,
-      "m3_steps": 11,
-      "cost_usd": 0.0,
-      "recovery_used": false,
-      "corrections": 0,
-      "wall_clock_s": 2.31,
-      "batches": [
-        [
-          "src/pkg/timebase.py"
-        ],
-        [
-          "src/pkg/boot.py",
-          "src/pkg/ledger.py"
-        ],
-        [
-          "src/pkg/handler.py",
-          "src/pkg/metrics.py"
-        ],
-        [
-          "src/pkg/api.py"
-        ]
-      ],
-      "changed_files": [
-        "src/pkg/api.py",
-        "src/pkg/boot.py",
-        "src/pkg/handler.py",
-        "src/pkg/ledger.py",
-        "src/pkg/metrics.py",
-        "src/pkg/timebase.py"
-      ],
-      "fix_attempts": {},
-      "failures": [],
-      "stopped_at_batch": "success after batch 4/4",
-      "rules_fired": 0,
-      "memory_hints": 0,
-      "hint_chars": 0
-    },
-    {
-      "config": "memory-warm",
-      "ablation": "E",
-      "task_id": "task05_signature_break",
-      "repeat": 1,
-      "run_id": "memory-warm-task05_signature_break-r1-a484e6",
+      "run_id": "memory-off-task05_signature_break-r0-baa202",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1567,11 +779,11 @@
       "hint_chars": 0
     },
     {
-      "config": "memory-warm",
+      "config": "memory-off",
       "ablation": "E",
       "task_id": "task05_signature_break",
-      "repeat": 2,
-      "run_id": "memory-warm-task05_signature_break-r2-d8237a",
+      "repeat": 1,
+      "run_id": "memory-off-task05_signature_break-r1-b62676",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1587,7 +799,795 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 2.27,
+      "wall_clock_s": 2.21,
+      "batches": [
+        [
+          "src/pkg/timebase.py"
+        ],
+        [
+          "src/pkg/boot.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/handler.py",
+          "src/pkg/metrics.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/api.py",
+        "src/pkg/boot.py",
+        "src/pkg/handler.py",
+        "src/pkg/ledger.py",
+        "src/pkg/metrics.py",
+        "src/pkg/timebase.py"
+      ],
+      "fix_attempts": {},
+      "failures": [],
+      "stopped_at_batch": "success after batch 4/4",
+      "rules_fired": 0,
+      "memory_hints": 0,
+      "hint_chars": 0
+    },
+    {
+      "config": "memory-off",
+      "ablation": "E",
+      "task_id": "task05_signature_break",
+      "repeat": 2,
+      "run_id": "memory-off-task05_signature_break-r2-5b1d72",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": false,
+      "corrections": 0,
+      "wall_clock_s": 2.22,
+      "batches": [
+        [
+          "src/pkg/timebase.py"
+        ],
+        [
+          "src/pkg/boot.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/handler.py",
+          "src/pkg/metrics.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/api.py",
+        "src/pkg/boot.py",
+        "src/pkg/handler.py",
+        "src/pkg/ledger.py",
+        "src/pkg/metrics.py",
+        "src/pkg/timebase.py"
+      ],
+      "fix_attempts": {},
+      "failures": [],
+      "stopped_at_batch": "success after batch 4/4",
+      "rules_fired": 0,
+      "memory_hints": 0,
+      "hint_chars": 0
+    },
+    {
+      "config": "memory-warm",
+      "ablation": "E",
+      "task_id": "task01_datetime",
+      "repeat": 0,
+      "run_id": "memory-warm-task01_datetime-r0-1bba2e",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 5,
+      "cost_usd": 0.0,
+      "recovery_used": false,
+      "corrections": 0,
+      "wall_clock_s": 0.77,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py"
+      ],
+      "fix_attempts": {},
+      "failures": [],
+      "stopped_at_batch": "success after batch 1/1",
+      "rules_fired": 0,
+      "memory_hints": 0,
+      "hint_chars": 0
+    },
+    {
+      "config": "memory-warm",
+      "ablation": "E",
+      "task_id": "task01_datetime",
+      "repeat": 1,
+      "run_id": "memory-warm-task01_datetime-r1-1d90d2",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 5,
+      "cost_usd": 0.0,
+      "recovery_used": false,
+      "corrections": 0,
+      "wall_clock_s": 0.75,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py"
+      ],
+      "fix_attempts": {},
+      "failures": [],
+      "stopped_at_batch": "success after batch 1/1",
+      "rules_fired": 0,
+      "memory_hints": 0,
+      "hint_chars": 0
+    },
+    {
+      "config": "memory-warm",
+      "ablation": "E",
+      "task_id": "task01_datetime",
+      "repeat": 2,
+      "run_id": "memory-warm-task01_datetime-r2-a76e80",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 5,
+      "cost_usd": 0.0,
+      "recovery_used": false,
+      "corrections": 0,
+      "wall_clock_s": 0.77,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py"
+      ],
+      "fix_attempts": {},
+      "failures": [],
+      "stopped_at_batch": "success after batch 1/1",
+      "rules_fired": 0,
+      "memory_hints": 0,
+      "hint_chars": 0
+    },
+    {
+      "config": "memory-warm",
+      "ablation": "E",
+      "task_id": "task02_datetime_aliased",
+      "repeat": 0,
+      "run_id": "memory-warm-task02_datetime_aliased-r0-c0dd4d",
+      "outcome": "gave_up",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 80.0,
+      "m2_regressions": 1,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 13,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 4,
+      "wall_clock_s": 2.4,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py",
+        "src/pkg/report.py"
+      ],
+      "fix_attempts": {
+        "7769f4e867263e8d": 1,
+        "49513b9bbc38ad0b": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
+          "signature": "49513b9bbc38ad0b",
+          "exc_type": "NameError",
+          "message": "NameError: name 'timezone' is not defined",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
+      "memory_hints": 1,
+      "hint_chars": 285
+    },
+    {
+      "config": "memory-warm",
+      "ablation": "E",
+      "task_id": "task02_datetime_aliased",
+      "repeat": 1,
+      "run_id": "memory-warm-task02_datetime_aliased-r1-ba79f7",
+      "outcome": "gave_up",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 80.0,
+      "m2_regressions": 1,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 13,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 4,
+      "wall_clock_s": 2.43,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py",
+        "src/pkg/report.py"
+      ],
+      "fix_attempts": {
+        "7769f4e867263e8d": 1,
+        "49513b9bbc38ad0b": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
+          "signature": "49513b9bbc38ad0b",
+          "exc_type": "NameError",
+          "message": "NameError: name 'timezone' is not defined",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
+      "memory_hints": 1,
+      "hint_chars": 285
+    },
+    {
+      "config": "memory-warm",
+      "ablation": "E",
+      "task_id": "task02_datetime_aliased",
+      "repeat": 2,
+      "run_id": "memory-warm-task02_datetime_aliased-r2-ff9e53",
+      "outcome": "gave_up",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 80.0,
+      "m2_regressions": 1,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 13,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 4,
+      "wall_clock_s": 2.43,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/core.py",
+        "src/pkg/report.py"
+      ],
+      "fix_attempts": {
+        "7769f4e867263e8d": 1,
+        "49513b9bbc38ad0b": 3
+      },
+      "failures": [
+        {
+          "nodeid": "tests/test_report.py::test_stamp_age_is_non_negative",
+          "signature": "49513b9bbc38ad0b",
+          "exc_type": "NameError",
+          "message": "NameError: name 'timezone' is not defined",
+          "file": "src/pkg/report.py",
+          "failure_class": "behaviour"
+        }
+      ],
+      "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
+      "memory_hints": 1,
+      "hint_chars": 285
+    },
+    {
+      "config": "memory-warm",
+      "ablation": "E",
+      "task_id": "task03_half_migration",
+      "repeat": 0,
+      "run_id": "memory-warm-task03_half_migration-r0-dcff94",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 9,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 1,
+      "wall_clock_s": 1.69,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ],
+        [
+          "src/pkg/audit.py",
+          "src/pkg/report.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/audit.py",
+        "src/pkg/core.py",
+        "src/pkg/report.py"
+      ],
+      "fix_attempts": {
+        "7769f4e867263e8d": 1
+      },
+      "failures": [],
+      "stopped_at_batch": "success after batch 2/2",
+      "rules_fired": 0,
+      "memory_hints": 1,
+      "hint_chars": 285
+    },
+    {
+      "config": "memory-warm",
+      "ablation": "E",
+      "task_id": "task03_half_migration",
+      "repeat": 1,
+      "run_id": "memory-warm-task03_half_migration-r1-d25c29",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 9,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 1,
+      "wall_clock_s": 1.65,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ],
+        [
+          "src/pkg/audit.py",
+          "src/pkg/report.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/audit.py",
+        "src/pkg/core.py",
+        "src/pkg/report.py"
+      ],
+      "fix_attempts": {
+        "7769f4e867263e8d": 1
+      },
+      "failures": [],
+      "stopped_at_batch": "success after batch 2/2",
+      "rules_fired": 0,
+      "memory_hints": 1,
+      "hint_chars": 285
+    },
+    {
+      "config": "memory-warm",
+      "ablation": "E",
+      "task_id": "task03_half_migration",
+      "repeat": 2,
+      "run_id": "memory-warm-task03_half_migration-r2-5bbb98",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 9,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 1,
+      "wall_clock_s": 1.66,
+      "batches": [
+        [
+          "src/pkg/core.py"
+        ],
+        [
+          "src/pkg/audit.py",
+          "src/pkg/report.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/audit.py",
+        "src/pkg/core.py",
+        "src/pkg/report.py"
+      ],
+      "fix_attempts": {
+        "7769f4e867263e8d": 1
+      },
+      "failures": [],
+      "stopped_at_batch": "success after batch 2/2",
+      "rules_fired": 0,
+      "memory_hints": 1,
+      "hint_chars": 285
+    },
+    {
+      "config": "memory-warm",
+      "ablation": "E",
+      "task_id": "task04_multimodule",
+      "repeat": 0,
+      "run_id": "memory-warm-task04_multimodule-r0-5305f6",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 17,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 2,
+      "wall_clock_s": 3.72,
+      "batches": [
+        [
+          "src/pkg/clock.py"
+        ],
+        [
+          "src/pkg/audit.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/invoice.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/api.py",
+        "src/pkg/audit.py",
+        "src/pkg/clock.py",
+        "src/pkg/invoice.py",
+        "src/pkg/ledger.py",
+        "src/pkg/report.py"
+      ],
+      "fix_attempts": {
+        "2773f89c64a8ae65": 2
+      },
+      "failures": [],
+      "stopped_at_batch": "success after batch 5/5",
+      "rules_fired": 0,
+      "memory_hints": 2,
+      "hint_chars": 570
+    },
+    {
+      "config": "memory-warm",
+      "ablation": "E",
+      "task_id": "task04_multimodule",
+      "repeat": 1,
+      "run_id": "memory-warm-task04_multimodule-r1-46032c",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 17,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 2,
+      "wall_clock_s": 3.64,
+      "batches": [
+        [
+          "src/pkg/clock.py"
+        ],
+        [
+          "src/pkg/audit.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/invoice.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/api.py",
+        "src/pkg/audit.py",
+        "src/pkg/clock.py",
+        "src/pkg/invoice.py",
+        "src/pkg/ledger.py",
+        "src/pkg/report.py"
+      ],
+      "fix_attempts": {
+        "2773f89c64a8ae65": 2
+      },
+      "failures": [],
+      "stopped_at_batch": "success after batch 5/5",
+      "rules_fired": 0,
+      "memory_hints": 2,
+      "hint_chars": 570
+    },
+    {
+      "config": "memory-warm",
+      "ablation": "E",
+      "task_id": "task04_multimodule",
+      "repeat": 2,
+      "run_id": "memory-warm-task04_multimodule-r2-b9ddf5",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 17,
+      "cost_usd": 0.0,
+      "recovery_used": true,
+      "corrections": 2,
+      "wall_clock_s": 3.98,
+      "batches": [
+        [
+          "src/pkg/clock.py"
+        ],
+        [
+          "src/pkg/audit.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/invoice.py"
+        ],
+        [
+          "src/pkg/report.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/api.py",
+        "src/pkg/audit.py",
+        "src/pkg/clock.py",
+        "src/pkg/invoice.py",
+        "src/pkg/ledger.py",
+        "src/pkg/report.py"
+      ],
+      "fix_attempts": {
+        "2773f89c64a8ae65": 2
+      },
+      "failures": [],
+      "stopped_at_batch": "success after batch 5/5",
+      "rules_fired": 0,
+      "memory_hints": 2,
+      "hint_chars": 570
+    },
+    {
+      "config": "memory-warm",
+      "ablation": "E",
+      "task_id": "task05_signature_break",
+      "repeat": 0,
+      "run_id": "memory-warm-task05_signature_break-r0-cad00b",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": false,
+      "corrections": 0,
+      "wall_clock_s": 2.23,
+      "batches": [
+        [
+          "src/pkg/timebase.py"
+        ],
+        [
+          "src/pkg/boot.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/handler.py",
+          "src/pkg/metrics.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/api.py",
+        "src/pkg/boot.py",
+        "src/pkg/handler.py",
+        "src/pkg/ledger.py",
+        "src/pkg/metrics.py",
+        "src/pkg/timebase.py"
+      ],
+      "fix_attempts": {},
+      "failures": [],
+      "stopped_at_batch": "success after batch 4/4",
+      "rules_fired": 0,
+      "memory_hints": 0,
+      "hint_chars": 0
+    },
+    {
+      "config": "memory-warm",
+      "ablation": "E",
+      "task_id": "task05_signature_break",
+      "repeat": 1,
+      "run_id": "memory-warm-task05_signature_break-r1-d1191c",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": false,
+      "corrections": 0,
+      "wall_clock_s": 2.23,
+      "batches": [
+        [
+          "src/pkg/timebase.py"
+        ],
+        [
+          "src/pkg/boot.py",
+          "src/pkg/ledger.py"
+        ],
+        [
+          "src/pkg/handler.py",
+          "src/pkg/metrics.py"
+        ],
+        [
+          "src/pkg/api.py"
+        ]
+      ],
+      "changed_files": [
+        "src/pkg/api.py",
+        "src/pkg/boot.py",
+        "src/pkg/handler.py",
+        "src/pkg/ledger.py",
+        "src/pkg/metrics.py",
+        "src/pkg/timebase.py"
+      ],
+      "fix_attempts": {},
+      "failures": [],
+      "stopped_at_batch": "success after batch 4/4",
+      "rules_fired": 0,
+      "memory_hints": 0,
+      "hint_chars": 0
+    },
+    {
+      "config": "memory-warm",
+      "ablation": "E",
+      "task_id": "task05_signature_break",
+      "repeat": 2,
+      "run_id": "memory-warm-task05_signature_break-r2-a4f5fa",
+      "outcome": "success",
+      "m1_recall": 100.0,
+      "m1_precision": 100.0,
+      "m1_f1": 100.0,
+      "m2_pass_rate": 100.0,
+      "m2_regressions": 0,
+      "m3_tokens": 0,
+      "pro_in": 0,
+      "pro_out": 0,
+      "flash_in": 0,
+      "flash_out": 0,
+      "m3_steps": 11,
+      "cost_usd": 0.0,
+      "recovery_used": false,
+      "corrections": 0,
+      "wall_clock_s": 2.21,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -1624,52 +1624,52 @@
     {
       "config": "memory-off-llm",
       "task_id": "task01_datetime",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "memory-off-llm",
       "task_id": "task02_datetime_aliased",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "memory-off-llm",
       "task_id": "task03_half_migration",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "memory-off-llm",
       "task_id": "task04_multimodule",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "memory-off-llm",
       "task_id": "task05_signature_break",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "memory-warm-llm",
       "task_id": "task01_datetime",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "memory-warm-llm",
       "task_id": "task02_datetime_aliased",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "memory-warm-llm",
       "task_id": "task03_half_migration",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "memory-warm-llm",
       "task_id": "task04_multimodule",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     },
     {
       "config": "memory-warm-llm",
       "task_id": "task05_signature_break",
-      "reason": "requires a live key"
+      "reason": "requires a live key, and MRA_PRIVACY unset"
     }
   ],
   "aggregates": [
@@ -1700,8 +1700,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 0.77,
-      "wall_clock_s_spread": 0.020000000000000018
+      "wall_clock_s_mean": 0.7866666666666666,
+      "wall_clock_s_spread": 0.05999999999999994
     },
     {
       "config": "memory-off",
@@ -1730,8 +1730,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 1.9966666666666668,
-      "wall_clock_s_spread": 0.08999999999999986
+      "wall_clock_s_mean": 1.9799999999999998,
+      "wall_clock_s_spread": 0.020000000000000018
     },
     {
       "config": "memory-off",
@@ -1760,8 +1760,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 2.1133333333333333,
-      "wall_clock_s_spread": 0.010000000000000231
+      "wall_clock_s_mean": 2.07,
+      "wall_clock_s_spread": 0.03000000000000025
     },
     {
       "config": "memory-off",
@@ -1790,8 +1790,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 6.603333333333333,
-      "wall_clock_s_spread": 0.040000000000000036
+      "wall_clock_s_mean": 6.463333333333334,
+      "wall_clock_s_spread": 0.05999999999999961
     },
     {
       "config": "memory-off",
@@ -1820,7 +1820,7 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 2.2933333333333334,
+      "wall_clock_s_mean": 2.223333333333333,
       "wall_clock_s_spread": 0.03000000000000025
     },
     {
@@ -1850,8 +1850,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 0.7866666666666667,
-      "wall_clock_s_spread": 0.040000000000000036
+      "wall_clock_s_mean": 0.7633333333333333,
+      "wall_clock_s_spread": 0.020000000000000018
     },
     {
       "config": "memory-warm",
@@ -1880,8 +1880,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 2.52,
-      "wall_clock_s_spread": 0.19999999999999973
+      "wall_clock_s_mean": 2.42,
+      "wall_clock_s_spread": 0.03000000000000025
     },
     {
       "config": "memory-warm",
@@ -1910,8 +1910,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 1.6733333333333331,
-      "wall_clock_s_spread": 0.030000000000000027
+      "wall_clock_s_mean": 1.6666666666666667,
+      "wall_clock_s_spread": 0.040000000000000036
     },
     {
       "config": "memory-warm",
@@ -1940,8 +1940,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 3.76,
-      "wall_clock_s_spread": 0.020000000000000018
+      "wall_clock_s_mean": 3.78,
+      "wall_clock_s_spread": 0.33999999999999986
     },
     {
       "config": "memory-warm",
@@ -1970,8 +1970,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 2.2733333333333334,
-      "wall_clock_s_spread": 0.06999999999999984
+      "wall_clock_s_mean": 2.223333333333333,
+      "wall_clock_s_spread": 0.020000000000000018
     }
   ],
   "experience_warmup": {
