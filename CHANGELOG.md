@@ -3,15 +3,17 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [Semantic Versioning](https://semver.org/). The bugs are described in [BUGS.md](BUGS.md).
 
-## [Unreleased]
+## [0.4.3] - 2026-12-26
 
-No published result changed.
+Readable results: the old and new code side by side, and a guide to run everything. No published
+result changed.
 
 ### Added
 
 - Each run writes `side_by_side.html`, `BEFORE_AFTER.md`, `before/` and `after/`, which show the old
   and the new code of every changed file. `mra show RUN [--open]` prints the result and opens the page.
 - `mra run --repo DIR --contract FILE` migrates any repository without a corpus-style task directory.
+- [Run guide](docs/RUN_GUIDE.md): setup, demo, checks, benchmark, your own repository, troubleshooting.
 - `scripts/check_report.py RUN_DIR` checks the PDF report against the run's JSON files.
 
 ### Changed
@@ -107,6 +109,7 @@ A bug-fix release. All 20 bugs found by the v0.3.0 bug hunt are now fixed.
 
 Earlier versions are recorded in the git history only.
 
+[0.4.3]: https://github.com/srinivas-rc0408/Code-Base-Version-Migration-and-Refactoring-agent/releases/tag/v0.4.3
 [0.4.2]: https://github.com/srinivas-rc0408/Code-Base-Version-Migration-and-Refactoring-agent/releases/tag/v0.4.2
 [0.4.1]: https://github.com/srinivas-rc0408/Code-Base-Version-Migration-and-Refactoring-agent/releases/tag/v0.4.1
 [0.4.0]: https://github.com/srinivas-rc0408/Code-Base-Version-Migration-and-Refactoring-agent/releases/tag/v0.4.0

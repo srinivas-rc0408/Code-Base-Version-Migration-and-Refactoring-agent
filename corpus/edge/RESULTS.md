@@ -1,6 +1,6 @@
 # Edge-case accuracy suite
 
-Agent 0.4.2 · generated 2026-12-26T06:30:12+00:00 · **39/39 cases give the expected verdict.**
+Agent 0.4.3 · generated 2026-12-26T10:01:47+00:00 · **39/39 cases give the expected verdict.**
 
 Each case asserts the verdict, the reason that produced it, and (for byte-level cases) a byte-exact match with `gold/`. Regenerate with `python -m mra.benchmark.edge`; fixtures come from `corpus/edge/_build.py`.
 

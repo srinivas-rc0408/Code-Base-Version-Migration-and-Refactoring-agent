@@ -152,6 +152,26 @@ def test_repo_and_contract_give_the_same_patch_and_leave_the_repo_alone(
     assert json.loads((mine / "report.json").read_text())["meta"]["repo_name"] == "my_project"
 
 
+@needs_docker
+def test_a_refused_run_can_be_shown_and_checked(
+    tmp_path: Path, capsys: pytest.CaptureFixture
+) -> None:
+    repo = tmp_path / "skips"
+    shutil.copytree(TASK / "old", repo)
+    skipped = "import pytest\n\n\n@pytest.mark.skip\ndef test_later():\n    pass\n"
+    (repo / "tests" / "test_later.py").write_text(skipped)
+    runs = ["--runs-dir", str(tmp_path / "runs")]
+    contract = str(TASK / "ground_truth.json")
+    args = ["run", "--repo", str(repo), "--contract", contract, "--run-id", "no", *runs]
+    assert cli.main(args) == 2
+    capsys.readouterr()
+    assert cli.main(["show", "no", *runs]) == 0
+    shown = capsys.readouterr().out
+    assert "No file was changed." in shown and "suite was not green" in shown
+    results = check_report.check(tmp_path / "runs" / "no")
+    assert [field for field, ok, _ in results if not ok] == []
+
+
 @pytest.mark.parametrize(
     ("contract", "runs", "message"),
     [

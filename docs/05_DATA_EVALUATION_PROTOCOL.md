@@ -101,7 +101,7 @@ For the datetime migration, a block earns credit when its old calls are gone
 and the corresponding replacement calls account for the change. Ambiguous
 partial blocks receive no credit until the replacements can be attributed.
 Semantic verification runs independently. The published benchmark was
-re-run with this scoring on v0.4.1 and v0.4.2, and no figure changed.
+re-run with this scoring on v0.4.1, v0.4.2 and v0.4.3, and no figure changed.
 
 ### 2.2 M2 — Post-Migration Test Pass Rate
 Precondition: $T_{\text{pre}} = T$ (suite green before migration).

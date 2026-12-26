@@ -63,7 +63,7 @@ def check(run_dir: Path) -> list[tuple[str, bool, str]]:
     out.append(
         (
             "verdict",
-            f"✓{status}" in first_page or f"✗{status}" in first_page or f"!{status}" in first_page
+            f"✓{status}" in first_page or f"✕{status}" in first_page or f"!{status}" in first_page
             if not any(o in first_page for o in others)
             else False,
             status,

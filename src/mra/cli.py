@@ -169,13 +169,16 @@ def show(run: str, runs_dir: str, open_page: bool) -> int:
         return 2
     for name, value in facts(model):
         print(f"{name + ':':<23}{value}")
-    print("Changed files:")
+    print("Changed files:" if model["changes"] else "No file was changed.")
     for change in model["changes"]:
         print(f"  {change['file']}  +{change['added']} -{change['removed']}")
     for update in model.get("docstring_updates") or []:
         print(f"  docstring of {update['name']} in {update['file']}, line {update['line']}")
     page = out_dir / "side_by_side.html"
     if not page.is_file():
+        if not model["changes"]:
+            print(*(reason["text"] for reason in model["verdict"]["reasons"]), sep="\n")
+            return 0
         print("No side-by-side page: this run is older than v0.4.3. Run the task again.")
         return 2
     print(f"Side by side:          {page}")

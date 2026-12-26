@@ -1,0 +1,7 @@
+{
+  "source_api": "datetime.utcnow",
+  "target_api": "datetime.now(timezone.utc)",
+  "call_sites": [
+    {"file": "src/pkg/core.py", "line": 8, "col": 11, "symbol": "datetime.datetime.utcnow"}
+  ]
+}

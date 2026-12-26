@@ -50,8 +50,8 @@ HUNT = ROOT / "tests/hunt"
 # commit that recorded the blind result, which later commits cannot alter.
 FROZEN_AT, BLIND_COMMIT = "f97bf67", "10ebb17"
 FROZEN07_AT, BLIND07_COMMIT = "06da274", "bcf2c90"
-# results.json as first published (P5) and as re-run on v0.4.2; the payloads must agree.
-PUBLISHED_COMMIT, RESULTS_COMMIT = "c4815e8", "d9d0345"
+# results.json as first published (P5) and as re-run on v0.4.3; the payloads must agree.
+PUBLISHED_COMMIT, RESULTS_COMMIT = "c4815e8", "59fd4e0"
 # The commit that found the vacuous leftover-container check and fixed BUG-19.
 SILENT_CHECK_COMMIT = "7fac1e6"
 TESTS = ROOT / "tests"
@@ -901,10 +901,11 @@ def main() -> int:
         check(not missing, f"{label}: {len(claims_)} figures re-derived")
         for c in missing:
             print(f"    expected in paper -> {c!r}")
-    version = re.search(r'^version = "(.+)"', (ROOT / "pyproject.toml").read_text(), re.M).group(1)
-    check(
-        f"in v{version}" in flat, f"§3/§8.3: the fixes are credited to v{version} (pyproject.toml)"
+    # The version of the last fix, which is not always the version of the package.
+    version = max(
+        re.findall(r"^\* \*\*BUG-\d+\*\* \(v([\d.]+)\)", (ROOT / "BUGS.md").read_text(), re.M)
     )
+    check(f"in v{version}" in flat, f"§3/§8.3: the fixes are credited to v{version} (BUGS.md)")
 
     scoped = "residual call sites"
     for name, text in (
