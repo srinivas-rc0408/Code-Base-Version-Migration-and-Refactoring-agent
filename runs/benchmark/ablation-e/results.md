@@ -1,6 +1,6 @@
 # Benchmark results — Tier A
 
-Generated 2026-10-02T02:01:37.406635+00:00 · 3 repeat(s) per (task, config) · mean ±spread across repeats.
+Generated 2026-12-26T05:21:52.341528+00:00 · 3 repeat(s) per (task, config) · mean ±spread across repeats.
 
 Every row is one agent configuration on one task. `baseline` is the reference (recovery on, dependency-ordered batches of 3, deterministic corrector); every other configuration changes exactly one thing about it (docs/05 §3).
 
@@ -10,16 +10,16 @@ Every (task, configuration) pair in one table — the paper's reference grid. Th
 
 | task / config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `task01_datetime / memory-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.68 ±0.09 |
-| `task01_datetime / memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.68 ±0.10 |
-| `task02_datetime_aliased / memory-off` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 3 | 11 | 0 | 0.0000 | 1.75 ±0.12 |
-| `task02_datetime_aliased / memory-warm` | 3× gave_up | 100.0 | 100.0 | 100.0 | 80.0 | 1 | 4 | 13 | 0 | 0.0000 | 2.16 ±0.02 |
-| `task03_half_migration / memory-off` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 3 | 11 | 0 | 0.0000 | 1.91 ±0.21 |
-| `task03_half_migration / memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.47 ±0.20 |
-| `task04_multimodule / memory-off` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 9 | 27 | 0 | 0.0000 | 5.96 ±0.06 |
-| `task04_multimodule / memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.09 ±0.04 |
-| `task05_signature_break / memory-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 1.80 ±0.10 |
-| `task05_signature_break / memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 1.77 ±0.09 |
+| `task01_datetime / memory-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.77 ±0.02 |
+| `task01_datetime / memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.04 |
+| `task02_datetime_aliased / memory-off` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 3 | 11 | 0 | 0.0000 | 2.00 ±0.09 |
+| `task02_datetime_aliased / memory-warm` | 3× gave_up | 100.0 | 100.0 | 100.0 | 80.0 | 1 | 4 | 13 | 0 | 0.0000 | 2.52 ±0.20 |
+| `task03_half_migration / memory-off` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 3 | 11 | 0 | 0.0000 | 2.11 ±0.01 |
+| `task03_half_migration / memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.03 |
+| `task04_multimodule / memory-off` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 9 | 27 | 0 | 0.0000 | 6.60 ±0.04 |
+| `task04_multimodule / memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.76 ±0.02 |
+| `task05_signature_break / memory-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.29 ±0.03 |
+| `task05_signature_break / memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.27 ±0.07 |
 
 ## 1b. Per task, per configuration
 
@@ -27,36 +27,36 @@ Every (task, configuration) pair in one table — the paper's reference grid. Th
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `memory-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.68 ±0.09 |
-| `memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.68 ±0.10 |
+| `memory-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.77 ±0.02 |
+| `memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.79 ±0.04 |
 
 ### task02_datetime_aliased
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `memory-off` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 3 | 11 | 0 | 0.0000 | 1.75 ±0.12 |
-| `memory-warm` | 3× gave_up | 100.0 | 100.0 | 100.0 | 80.0 | 1 | 4 | 13 | 0 | 0.0000 | 2.16 ±0.02 |
+| `memory-off` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 3 | 11 | 0 | 0.0000 | 2.00 ±0.09 |
+| `memory-warm` | 3× gave_up | 100.0 | 100.0 | 100.0 | 80.0 | 1 | 4 | 13 | 0 | 0.0000 | 2.52 ±0.20 |
 
 ### task03_half_migration
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `memory-off` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 3 | 11 | 0 | 0.0000 | 1.91 ±0.21 |
-| `memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.47 ±0.20 |
+| `memory-off` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 3 | 11 | 0 | 0.0000 | 2.11 ±0.01 |
+| `memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 1 | 9 | 0 | 0.0000 | 1.67 ±0.03 |
 
 ### task04_multimodule
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `memory-off` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 9 | 27 | 0 | 0.0000 | 5.96 ±0.06 |
-| `memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.09 ±0.04 |
+| `memory-off` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 9 | 27 | 0 | 0.0000 | 6.60 ±0.04 |
+| `memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 2 | 17 | 0 | 0.0000 | 3.76 ±0.02 |
 
 ### task05_signature_break
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `memory-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 1.80 ±0.10 |
-| `memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 1.77 ±0.09 |
+| `memory-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.29 ±0.03 |
+| `memory-warm` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.27 ±0.07 |
 
 ## 2. Ablations
 
@@ -100,7 +100,7 @@ Batch size caps how many files one EDIT touches before the suite runs again (NFR
 
 ### C. Edit model — V4-Pro vs V4-Flash
 
-**Requires a key — not run.** `memory-off-llm`, `memory-warm-llm` needs `DEEPSEEK_API_KEY`; the offline matrix above is complete without it.
+**Requires a key — not run.** `memory-off-llm`, `memory-warm-llm` needs the live provider's key (mra.toml); the offline matrix above is complete without it.
 
 Caveat for when it does run: `Router.TIER` bills a *recover* call to the pro tier whatever model serves it, so the cost column for the V4-Flash arm is an upper bound, not a quote.
 
@@ -131,6 +131,16 @@ The honesty check (docs/05, RESOURCE_PACK §2.2): what do the existing static to
 
 | task | tool | detected | \|A\| | detect recall | fixed | M1 recall after fix | suite after fix |
 |---|---|---|---|---|---|---|---|
+| task01_datetime | `ruff (DTZ)` | 1 | 1 | 100% | 0 | 0% | 5/5 passed |
+| task01_datetime | `pyupgrade` | 0 | 1 | 0% | 0 | 0% | 5/5 passed |
+| task02_datetime_aliased | `ruff (DTZ)` | 2 | 2 | 100% | 0 | 0% | 5/5 passed |
+| task02_datetime_aliased | `pyupgrade` | 0 | 2 | 0% | 0 | 0% | 5/5 passed |
+| task03_half_migration | `ruff (DTZ)` | 3 | 3 | 100% | 0 | 0% | 7/7 passed |
+| task03_half_migration | `pyupgrade` | 0 | 3 | 0% | 0 | 0% | 7/7 passed |
+| task04_multimodule | `ruff (DTZ)` | 6 | 6 | 100% | 0 | 0% | 11/11 passed |
+| task04_multimodule | `pyupgrade` | 0 | 6 | 0% | 0 | 0% | 11/11 passed |
+| task05_signature_break | `ruff (DTZ)` | 7 | 6 | 100% | 0 | 0% | 14/14 passed |
+| task05_signature_break | `pyupgrade` | 0 | 6 | 0% | 0 | 0% | 14/14 passed |
 
 `detected` counts sites the tool reported; `fixed` counts files it rewrote. A tool that reports a site but cannot rewrite it scores 0 on M1 however good its detection is — and none of them can repair the cross-file break that task03/task04 are built around, because they never edit anything.
 

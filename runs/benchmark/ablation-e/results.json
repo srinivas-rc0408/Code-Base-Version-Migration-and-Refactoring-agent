@@ -1,6 +1,6 @@
 {
   "schema": "mra:benchmark_results/1",
-  "generated_at": "2026-10-02T02:01:37.406635+00:00",
+  "generated_at": "2026-12-26T05:21:52.341528+00:00",
   "out_dir": "runs/benchmark/ablation-e",
   "repeats": 3,
   "tasks": [
@@ -18,6 +18,7 @@
       "batch_size": 3,
       "model": "deterministic",
       "memory": "off",
+      "rules": "",
       "ablation": "E",
       "note": "replay corrector, no experience store (control)"
     },
@@ -28,6 +29,7 @@
       "batch_size": 3,
       "model": "deterministic",
       "memory": "warm",
+      "rules": "",
       "ablation": "E",
       "note": "replay corrector, store pre-warmed on the edge-corpus training split"
     },
@@ -38,6 +40,7 @@
       "batch_size": 3,
       "model": "v4-pro",
       "memory": "off",
+      "rules": "",
       "ablation": "E",
       "note": "live corrective edits, no experience hints"
     },
@@ -48,18 +51,20 @@
       "batch_size": 3,
       "model": "v4-pro",
       "memory": "warm",
+      "rules": "",
       "ablation": "E",
       "note": "live corrective edits with hints from the pre-warmed store"
     }
   ],
   "live_llm_available": false,
+  "live_model": null,
   "rows": [
     {
       "config": "memory-off",
       "ablation": "E",
       "task_id": "task01_datetime",
       "repeat": 0,
-      "run_id": "memory-off-task01_datetime-r0-af8acc",
+      "run_id": "memory-off-task01_datetime-r0-e5a59d",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -75,7 +80,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 0.64,
+      "wall_clock_s": 0.76,
       "batches": [
         [
           "src/pkg/core.py"
@@ -87,6 +92,7 @@
       "fix_attempts": {},
       "failures": [],
       "stopped_at_batch": "success after batch 1/1",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -95,7 +101,7 @@
       "ablation": "E",
       "task_id": "task01_datetime",
       "repeat": 1,
-      "run_id": "memory-off-task01_datetime-r1-4dc0bb",
+      "run_id": "memory-off-task01_datetime-r1-9b925f",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -111,7 +117,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 0.66,
+      "wall_clock_s": 0.77,
       "batches": [
         [
           "src/pkg/core.py"
@@ -123,6 +129,7 @@
       "fix_attempts": {},
       "failures": [],
       "stopped_at_batch": "success after batch 1/1",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -131,7 +138,7 @@
       "ablation": "E",
       "task_id": "task01_datetime",
       "repeat": 2,
-      "run_id": "memory-off-task01_datetime-r2-f992ce",
+      "run_id": "memory-off-task01_datetime-r2-dd67ae",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -147,7 +154,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 0.73,
+      "wall_clock_s": 0.78,
       "batches": [
         [
           "src/pkg/core.py"
@@ -159,6 +166,7 @@
       "fix_attempts": {},
       "failures": [],
       "stopped_at_batch": "success after batch 1/1",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -167,7 +175,7 @@
       "ablation": "E",
       "task_id": "task02_datetime_aliased",
       "repeat": 0,
-      "run_id": "memory-off-task02_datetime_aliased-r0-baf514",
+      "run_id": "memory-off-task02_datetime_aliased-r0-1cc3e3",
       "outcome": "gave_up",
       "m1_recall": 50.0,
       "m1_precision": 100.0,
@@ -183,7 +191,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 1.82,
+      "wall_clock_s": 2.02,
       "batches": [
         [
           "src/pkg/core.py"
@@ -209,6 +217,7 @@
         }
       ],
       "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -217,7 +226,7 @@
       "ablation": "E",
       "task_id": "task02_datetime_aliased",
       "repeat": 1,
-      "run_id": "memory-off-task02_datetime_aliased-r1-5b275b",
+      "run_id": "memory-off-task02_datetime_aliased-r1-162a29",
       "outcome": "gave_up",
       "m1_recall": 50.0,
       "m1_precision": 100.0,
@@ -233,7 +242,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 1.7,
+      "wall_clock_s": 1.94,
       "batches": [
         [
           "src/pkg/core.py"
@@ -259,6 +268,7 @@
         }
       ],
       "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -267,7 +277,7 @@
       "ablation": "E",
       "task_id": "task02_datetime_aliased",
       "repeat": 2,
-      "run_id": "memory-off-task02_datetime_aliased-r2-4970d8",
+      "run_id": "memory-off-task02_datetime_aliased-r2-e26a2c",
       "outcome": "gave_up",
       "m1_recall": 50.0,
       "m1_precision": 100.0,
@@ -283,7 +293,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 1.73,
+      "wall_clock_s": 2.03,
       "batches": [
         [
           "src/pkg/core.py"
@@ -309,6 +319,7 @@
         }
       ],
       "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -317,7 +328,7 @@
       "ablation": "E",
       "task_id": "task03_half_migration",
       "repeat": 0,
-      "run_id": "memory-off-task03_half_migration-r0-1ab726",
+      "run_id": "memory-off-task03_half_migration-r0-576554",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -333,7 +344,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 2.05,
+      "wall_clock_s": 2.12,
       "batches": [
         [
           "src/pkg/core.py"
@@ -360,6 +371,7 @@
         }
       ],
       "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -368,7 +380,7 @@
       "ablation": "E",
       "task_id": "task03_half_migration",
       "repeat": 1,
-      "run_id": "memory-off-task03_half_migration-r1-b608ba",
+      "run_id": "memory-off-task03_half_migration-r1-1fe024",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -384,7 +396,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 1.84,
+      "wall_clock_s": 2.11,
       "batches": [
         [
           "src/pkg/core.py"
@@ -411,6 +423,7 @@
         }
       ],
       "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -419,7 +432,7 @@
       "ablation": "E",
       "task_id": "task03_half_migration",
       "repeat": 2,
-      "run_id": "memory-off-task03_half_migration-r2-ecee40",
+      "run_id": "memory-off-task03_half_migration-r2-dc75d6",
       "outcome": "gave_up",
       "m1_recall": 33.333333333333336,
       "m1_precision": 100.0,
@@ -435,7 +448,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 3,
-      "wall_clock_s": 1.85,
+      "wall_clock_s": 2.11,
       "batches": [
         [
           "src/pkg/core.py"
@@ -462,6 +475,7 @@
         }
       ],
       "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -470,7 +484,7 @@
       "ablation": "E",
       "task_id": "task04_multimodule",
       "repeat": 0,
-      "run_id": "memory-off-task04_multimodule-r0-f22429",
+      "run_id": "memory-off-task04_multimodule-r0-c009df",
       "outcome": "gave_up",
       "m1_recall": 66.66666666666667,
       "m1_precision": 100.0,
@@ -486,7 +500,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 9,
-      "wall_clock_s": 5.93,
+      "wall_clock_s": 6.59,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -543,6 +557,7 @@
         }
       ],
       "stopped_at_batch": "gave_up after batch 3/5",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -551,7 +566,7 @@
       "ablation": "E",
       "task_id": "task04_multimodule",
       "repeat": 1,
-      "run_id": "memory-off-task04_multimodule-r1-78c5c5",
+      "run_id": "memory-off-task04_multimodule-r1-bcf233",
       "outcome": "gave_up",
       "m1_recall": 66.66666666666667,
       "m1_precision": 100.0,
@@ -567,7 +582,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 9,
-      "wall_clock_s": 5.99,
+      "wall_clock_s": 6.63,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -624,6 +639,7 @@
         }
       ],
       "stopped_at_batch": "gave_up after batch 3/5",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -632,7 +648,7 @@
       "ablation": "E",
       "task_id": "task04_multimodule",
       "repeat": 2,
-      "run_id": "memory-off-task04_multimodule-r2-579df0",
+      "run_id": "memory-off-task04_multimodule-r2-6f60eb",
       "outcome": "gave_up",
       "m1_recall": 66.66666666666667,
       "m1_precision": 100.0,
@@ -648,7 +664,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 9,
-      "wall_clock_s": 5.96,
+      "wall_clock_s": 6.59,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -705,6 +721,7 @@
         }
       ],
       "stopped_at_batch": "gave_up after batch 3/5",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -713,7 +730,7 @@
       "ablation": "E",
       "task_id": "task05_signature_break",
       "repeat": 0,
-      "run_id": "memory-off-task05_signature_break-r0-2f398b",
+      "run_id": "memory-off-task05_signature_break-r0-bfd1b1",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -729,7 +746,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 1.86,
+      "wall_clock_s": 2.31,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -757,6 +774,7 @@
       "fix_attempts": {},
       "failures": [],
       "stopped_at_batch": "success after batch 4/4",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -765,7 +783,7 @@
       "ablation": "E",
       "task_id": "task05_signature_break",
       "repeat": 1,
-      "run_id": "memory-off-task05_signature_break-r1-5f0a37",
+      "run_id": "memory-off-task05_signature_break-r1-f9cad1",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -781,7 +799,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 1.76,
+      "wall_clock_s": 2.28,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -809,6 +827,7 @@
       "fix_attempts": {},
       "failures": [],
       "stopped_at_batch": "success after batch 4/4",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -817,7 +836,7 @@
       "ablation": "E",
       "task_id": "task05_signature_break",
       "repeat": 2,
-      "run_id": "memory-off-task05_signature_break-r2-c68b52",
+      "run_id": "memory-off-task05_signature_break-r2-548a59",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -833,7 +852,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 1.77,
+      "wall_clock_s": 2.29,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -861,6 +880,7 @@
       "fix_attempts": {},
       "failures": [],
       "stopped_at_batch": "success after batch 4/4",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -869,7 +889,7 @@
       "ablation": "E",
       "task_id": "task01_datetime",
       "repeat": 0,
-      "run_id": "memory-warm-task01_datetime-r0-54ca84",
+      "run_id": "memory-warm-task01_datetime-r0-276b96",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -885,7 +905,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 0.64,
+      "wall_clock_s": 0.78,
       "batches": [
         [
           "src/pkg/core.py"
@@ -897,6 +917,7 @@
       "fix_attempts": {},
       "failures": [],
       "stopped_at_batch": "success after batch 1/1",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -905,7 +926,7 @@
       "ablation": "E",
       "task_id": "task01_datetime",
       "repeat": 1,
-      "run_id": "memory-warm-task01_datetime-r1-b76561",
+      "run_id": "memory-warm-task01_datetime-r1-f89b8d",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -921,7 +942,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 0.65,
+      "wall_clock_s": 0.81,
       "batches": [
         [
           "src/pkg/core.py"
@@ -933,6 +954,7 @@
       "fix_attempts": {},
       "failures": [],
       "stopped_at_batch": "success after batch 1/1",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -941,7 +963,7 @@
       "ablation": "E",
       "task_id": "task01_datetime",
       "repeat": 2,
-      "run_id": "memory-warm-task01_datetime-r2-fb4376",
+      "run_id": "memory-warm-task01_datetime-r2-1dd860",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -957,7 +979,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 0.74,
+      "wall_clock_s": 0.77,
       "batches": [
         [
           "src/pkg/core.py"
@@ -969,6 +991,7 @@
       "fix_attempts": {},
       "failures": [],
       "stopped_at_batch": "success after batch 1/1",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -977,7 +1000,7 @@
       "ablation": "E",
       "task_id": "task02_datetime_aliased",
       "repeat": 0,
-      "run_id": "memory-warm-task02_datetime_aliased-r0-f9cb5e",
+      "run_id": "memory-warm-task02_datetime_aliased-r0-adfa48",
       "outcome": "gave_up",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -993,7 +1016,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 4,
-      "wall_clock_s": 2.17,
+      "wall_clock_s": 2.46,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1021,6 +1044,7 @@
         }
       ],
       "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
       "memory_hints": 1,
       "hint_chars": 285
     },
@@ -1029,7 +1053,7 @@
       "ablation": "E",
       "task_id": "task02_datetime_aliased",
       "repeat": 1,
-      "run_id": "memory-warm-task02_datetime_aliased-r1-ec6786",
+      "run_id": "memory-warm-task02_datetime_aliased-r1-02a439",
       "outcome": "gave_up",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1045,7 +1069,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 4,
-      "wall_clock_s": 2.15,
+      "wall_clock_s": 2.45,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1073,6 +1097,7 @@
         }
       ],
       "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
       "memory_hints": 1,
       "hint_chars": 285
     },
@@ -1081,7 +1106,7 @@
       "ablation": "E",
       "task_id": "task02_datetime_aliased",
       "repeat": 2,
-      "run_id": "memory-warm-task02_datetime_aliased-r2-285633",
+      "run_id": "memory-warm-task02_datetime_aliased-r2-278f2e",
       "outcome": "gave_up",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1097,7 +1122,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 4,
-      "wall_clock_s": 2.16,
+      "wall_clock_s": 2.65,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1125,6 +1150,7 @@
         }
       ],
       "stopped_at_batch": "gave_up after batch 1/2",
+      "rules_fired": 0,
       "memory_hints": 1,
       "hint_chars": 285
     },
@@ -1133,7 +1159,7 @@
       "ablation": "E",
       "task_id": "task03_half_migration",
       "repeat": 0,
-      "run_id": "memory-warm-task03_half_migration-r0-38321f",
+      "run_id": "memory-warm-task03_half_migration-r0-08db88",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1149,7 +1175,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 1,
-      "wall_clock_s": 1.59,
+      "wall_clock_s": 1.67,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1169,6 +1195,7 @@
       },
       "failures": [],
       "stopped_at_batch": "success after batch 2/2",
+      "rules_fired": 0,
       "memory_hints": 1,
       "hint_chars": 285
     },
@@ -1177,7 +1204,7 @@
       "ablation": "E",
       "task_id": "task03_half_migration",
       "repeat": 1,
-      "run_id": "memory-warm-task03_half_migration-r1-fe7bff",
+      "run_id": "memory-warm-task03_half_migration-r1-50ce29",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1193,7 +1220,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 1,
-      "wall_clock_s": 1.42,
+      "wall_clock_s": 1.69,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1213,6 +1240,7 @@
       },
       "failures": [],
       "stopped_at_batch": "success after batch 2/2",
+      "rules_fired": 0,
       "memory_hints": 1,
       "hint_chars": 285
     },
@@ -1221,7 +1249,7 @@
       "ablation": "E",
       "task_id": "task03_half_migration",
       "repeat": 2,
-      "run_id": "memory-warm-task03_half_migration-r2-a098a8",
+      "run_id": "memory-warm-task03_half_migration-r2-ae53f0",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1237,7 +1265,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 1,
-      "wall_clock_s": 1.39,
+      "wall_clock_s": 1.66,
       "batches": [
         [
           "src/pkg/core.py"
@@ -1257,6 +1285,7 @@
       },
       "failures": [],
       "stopped_at_batch": "success after batch 2/2",
+      "rules_fired": 0,
       "memory_hints": 1,
       "hint_chars": 285
     },
@@ -1265,7 +1294,7 @@
       "ablation": "E",
       "task_id": "task04_multimodule",
       "repeat": 0,
-      "run_id": "memory-warm-task04_multimodule-r0-9c4c86",
+      "run_id": "memory-warm-task04_multimodule-r0-980325",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1281,7 +1310,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 2,
-      "wall_clock_s": 3.08,
+      "wall_clock_s": 3.77,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -1313,6 +1342,7 @@
       },
       "failures": [],
       "stopped_at_batch": "success after batch 5/5",
+      "rules_fired": 0,
       "memory_hints": 2,
       "hint_chars": 570
     },
@@ -1321,7 +1351,7 @@
       "ablation": "E",
       "task_id": "task04_multimodule",
       "repeat": 1,
-      "run_id": "memory-warm-task04_multimodule-r1-0eae60",
+      "run_id": "memory-warm-task04_multimodule-r1-549042",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1337,7 +1367,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 2,
-      "wall_clock_s": 3.12,
+      "wall_clock_s": 3.76,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -1369,6 +1399,7 @@
       },
       "failures": [],
       "stopped_at_batch": "success after batch 5/5",
+      "rules_fired": 0,
       "memory_hints": 2,
       "hint_chars": 570
     },
@@ -1377,7 +1408,7 @@
       "ablation": "E",
       "task_id": "task04_multimodule",
       "repeat": 2,
-      "run_id": "memory-warm-task04_multimodule-r2-4b162b",
+      "run_id": "memory-warm-task04_multimodule-r2-933ed4",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1393,7 +1424,7 @@
       "cost_usd": 0.0,
       "recovery_used": true,
       "corrections": 2,
-      "wall_clock_s": 3.08,
+      "wall_clock_s": 3.75,
       "batches": [
         [
           "src/pkg/clock.py"
@@ -1425,6 +1456,7 @@
       },
       "failures": [],
       "stopped_at_batch": "success after batch 5/5",
+      "rules_fired": 0,
       "memory_hints": 2,
       "hint_chars": 570
     },
@@ -1433,7 +1465,7 @@
       "ablation": "E",
       "task_id": "task05_signature_break",
       "repeat": 0,
-      "run_id": "memory-warm-task05_signature_break-r0-37cfc3",
+      "run_id": "memory-warm-task05_signature_break-r0-08b646",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1449,7 +1481,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 1.81,
+      "wall_clock_s": 2.31,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -1477,6 +1509,7 @@
       "fix_attempts": {},
       "failures": [],
       "stopped_at_batch": "success after batch 4/4",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -1485,7 +1518,7 @@
       "ablation": "E",
       "task_id": "task05_signature_break",
       "repeat": 1,
-      "run_id": "memory-warm-task05_signature_break-r1-d2cac2",
+      "run_id": "memory-warm-task05_signature_break-r1-a484e6",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1501,7 +1534,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 1.79,
+      "wall_clock_s": 2.24,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -1529,6 +1562,7 @@
       "fix_attempts": {},
       "failures": [],
       "stopped_at_batch": "success after batch 4/4",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     },
@@ -1537,7 +1571,7 @@
       "ablation": "E",
       "task_id": "task05_signature_break",
       "repeat": 2,
-      "run_id": "memory-warm-task05_signature_break-r2-b789a0",
+      "run_id": "memory-warm-task05_signature_break-r2-d8237a",
       "outcome": "success",
       "m1_recall": 100.0,
       "m1_precision": 100.0,
@@ -1553,7 +1587,7 @@
       "cost_usd": 0.0,
       "recovery_used": false,
       "corrections": 0,
-      "wall_clock_s": 1.72,
+      "wall_clock_s": 2.27,
       "batches": [
         [
           "src/pkg/timebase.py"
@@ -1581,6 +1615,7 @@
       "fix_attempts": {},
       "failures": [],
       "stopped_at_batch": "success after batch 4/4",
+      "rules_fired": 0,
       "memory_hints": 0,
       "hint_chars": 0
     }
@@ -1589,52 +1624,52 @@
     {
       "config": "memory-off-llm",
       "task_id": "task01_datetime",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "memory-off-llm",
       "task_id": "task02_datetime_aliased",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "memory-off-llm",
       "task_id": "task03_half_migration",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "memory-off-llm",
       "task_id": "task04_multimodule",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "memory-off-llm",
       "task_id": "task05_signature_break",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "memory-warm-llm",
       "task_id": "task01_datetime",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "memory-warm-llm",
       "task_id": "task02_datetime_aliased",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "memory-warm-llm",
       "task_id": "task03_half_migration",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "memory-warm-llm",
       "task_id": "task04_multimodule",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     },
     {
       "config": "memory-warm-llm",
       "task_id": "task05_signature_break",
-      "reason": "requires DEEPSEEK_API_KEY"
+      "reason": "requires a live key"
     }
   ],
   "aggregates": [
@@ -1665,8 +1700,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 0.6766666666666667,
-      "wall_clock_s_spread": 0.08999999999999997
+      "wall_clock_s_mean": 0.77,
+      "wall_clock_s_spread": 0.020000000000000018
     },
     {
       "config": "memory-off",
@@ -1695,8 +1730,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 1.75,
-      "wall_clock_s_spread": 0.1200000000000001
+      "wall_clock_s_mean": 1.9966666666666668,
+      "wall_clock_s_spread": 0.08999999999999986
     },
     {
       "config": "memory-off",
@@ -1725,8 +1760,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 1.9133333333333333,
-      "wall_clock_s_spread": 0.20999999999999974
+      "wall_clock_s_mean": 2.1133333333333333,
+      "wall_clock_s_spread": 0.010000000000000231
     },
     {
       "config": "memory-off",
@@ -1755,8 +1790,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 5.96,
-      "wall_clock_s_spread": 0.0600000000000005
+      "wall_clock_s_mean": 6.603333333333333,
+      "wall_clock_s_spread": 0.040000000000000036
     },
     {
       "config": "memory-off",
@@ -1785,8 +1820,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 1.7966666666666669,
-      "wall_clock_s_spread": 0.10000000000000009
+      "wall_clock_s_mean": 2.2933333333333334,
+      "wall_clock_s_spread": 0.03000000000000025
     },
     {
       "config": "memory-warm",
@@ -1815,8 +1850,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 0.6766666666666667,
-      "wall_clock_s_spread": 0.09999999999999998
+      "wall_clock_s_mean": 0.7866666666666667,
+      "wall_clock_s_spread": 0.040000000000000036
     },
     {
       "config": "memory-warm",
@@ -1845,8 +1880,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 2.16,
-      "wall_clock_s_spread": 0.020000000000000018
+      "wall_clock_s_mean": 2.52,
+      "wall_clock_s_spread": 0.19999999999999973
     },
     {
       "config": "memory-warm",
@@ -1875,8 +1910,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 1.4666666666666668,
-      "wall_clock_s_spread": 0.20000000000000018
+      "wall_clock_s_mean": 1.6733333333333331,
+      "wall_clock_s_spread": 0.030000000000000027
     },
     {
       "config": "memory-warm",
@@ -1905,8 +1940,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 3.0933333333333337,
-      "wall_clock_s_spread": 0.040000000000000036
+      "wall_clock_s_mean": 3.76,
+      "wall_clock_s_spread": 0.020000000000000018
     },
     {
       "config": "memory-warm",
@@ -1935,8 +1970,8 @@
       "m3_steps_spread": 0,
       "cost_usd_mean": 0.0,
       "cost_usd_spread": 0.0,
-      "wall_clock_s_mean": 1.7733333333333334,
-      "wall_clock_s_spread": 0.09000000000000008
+      "wall_clock_s_mean": 2.2733333333333334,
+      "wall_clock_s_spread": 0.06999999999999984
     }
   ],
   "experience_warmup": {
@@ -2057,7 +2092,159 @@
     "contracts": [
       "datetime.utcnow -> datetime.now(timezone.utc)"
     ],
-    "bytes": 12288
+    "bytes": 28672,
+    "candidates": []
   },
-  "baselines": []
+  "baselines": [
+    {
+      "task_id": "task01_datetime",
+      "ground_truth_sites": 1,
+      "tools": [
+        {
+          "tool": "ruff (DTZ)",
+          "detected": 1,
+          "detect_recall": 100.0,
+          "detect_precision": 100.0,
+          "fixed_files": 0,
+          "m1_recall_after_fix": 0.0,
+          "sites_remaining": 1,
+          "suite_after_fix": "5/5 passed",
+          "suite_green": true,
+          "can_repair_cross_file_break": false
+        },
+        {
+          "tool": "pyupgrade",
+          "detected": 0,
+          "detect_recall": 0.0,
+          "detect_precision": 0.0,
+          "fixed_files": 0,
+          "m1_recall_after_fix": 0.0,
+          "sites_remaining": 1,
+          "suite_after_fix": "5/5 passed",
+          "suite_green": true,
+          "can_repair_cross_file_break": false
+        }
+      ]
+    },
+    {
+      "task_id": "task02_datetime_aliased",
+      "ground_truth_sites": 2,
+      "tools": [
+        {
+          "tool": "ruff (DTZ)",
+          "detected": 2,
+          "detect_recall": 100.0,
+          "detect_precision": 100.0,
+          "fixed_files": 0,
+          "m1_recall_after_fix": 0.0,
+          "sites_remaining": 2,
+          "suite_after_fix": "5/5 passed",
+          "suite_green": true,
+          "can_repair_cross_file_break": false
+        },
+        {
+          "tool": "pyupgrade",
+          "detected": 0,
+          "detect_recall": 0.0,
+          "detect_precision": 0.0,
+          "fixed_files": 0,
+          "m1_recall_after_fix": 0.0,
+          "sites_remaining": 2,
+          "suite_after_fix": "5/5 passed",
+          "suite_green": true,
+          "can_repair_cross_file_break": false
+        }
+      ]
+    },
+    {
+      "task_id": "task03_half_migration",
+      "ground_truth_sites": 3,
+      "tools": [
+        {
+          "tool": "ruff (DTZ)",
+          "detected": 3,
+          "detect_recall": 100.0,
+          "detect_precision": 100.0,
+          "fixed_files": 0,
+          "m1_recall_after_fix": 0.0,
+          "sites_remaining": 3,
+          "suite_after_fix": "7/7 passed",
+          "suite_green": true,
+          "can_repair_cross_file_break": false
+        },
+        {
+          "tool": "pyupgrade",
+          "detected": 0,
+          "detect_recall": 0.0,
+          "detect_precision": 0.0,
+          "fixed_files": 0,
+          "m1_recall_after_fix": 0.0,
+          "sites_remaining": 3,
+          "suite_after_fix": "7/7 passed",
+          "suite_green": true,
+          "can_repair_cross_file_break": false
+        }
+      ]
+    },
+    {
+      "task_id": "task04_multimodule",
+      "ground_truth_sites": 6,
+      "tools": [
+        {
+          "tool": "ruff (DTZ)",
+          "detected": 6,
+          "detect_recall": 100.0,
+          "detect_precision": 100.0,
+          "fixed_files": 0,
+          "m1_recall_after_fix": 0.0,
+          "sites_remaining": 6,
+          "suite_after_fix": "11/11 passed",
+          "suite_green": true,
+          "can_repair_cross_file_break": false
+        },
+        {
+          "tool": "pyupgrade",
+          "detected": 0,
+          "detect_recall": 0.0,
+          "detect_precision": 0.0,
+          "fixed_files": 0,
+          "m1_recall_after_fix": 0.0,
+          "sites_remaining": 6,
+          "suite_after_fix": "11/11 passed",
+          "suite_green": true,
+          "can_repair_cross_file_break": false
+        }
+      ]
+    },
+    {
+      "task_id": "task05_signature_break",
+      "ground_truth_sites": 6,
+      "tools": [
+        {
+          "tool": "ruff (DTZ)",
+          "detected": 7,
+          "detect_recall": 100.0,
+          "detect_precision": 85.71428571428571,
+          "fixed_files": 0,
+          "m1_recall_after_fix": 0.0,
+          "sites_remaining": 6,
+          "suite_after_fix": "14/14 passed",
+          "suite_green": true,
+          "can_repair_cross_file_break": false
+        },
+        {
+          "tool": "pyupgrade",
+          "detected": 0,
+          "detect_recall": 0.0,
+          "detect_precision": 0.0,
+          "fixed_files": 0,
+          "m1_recall_after_fix": 0.0,
+          "sites_remaining": 6,
+          "suite_after_fix": "14/14 passed",
+          "suite_green": true,
+          "can_repair_cross_file_break": false
+        }
+      ]
+    }
+  ]
 }

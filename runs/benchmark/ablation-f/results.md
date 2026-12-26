@@ -1,6 +1,6 @@
 # Benchmark results — Tier A
 
-Generated 2026-10-04T02:58:53.075506+00:00 · 3 repeat(s) per (task, config) · mean ±spread across repeats.
+Generated 2026-12-26T05:24:11.679604+00:00 · 3 repeat(s) per (task, config) · mean ±spread across repeats.
 
 Every row is one agent configuration on one task. `baseline` is the reference (recovery on, dependency-ordered batches of 3, deterministic corrector); every other configuration changes exactly one thing about it (docs/05 §3).
 
@@ -10,16 +10,16 @@ Every (task, configuration) pair in one table — the paper's reference grid. Th
 
 | task / config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `task01_datetime / rules-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 1.52 ±0.05 |
-| `task01_datetime / rules-on` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 1.49 ±0.11 |
-| `task02_datetime_aliased / rules-off` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 3 | 11 | 0 | 0.0000 | 3.68 ±0.22 |
-| `task02_datetime_aliased / rules-on` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 3 | 11 | 0 | 0.0000 | 3.75 ±0.24 |
-| `task03_half_migration / rules-off` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 3 | 11 | 0 | 0.0000 | 3.64 ±0.38 |
-| `task03_half_migration / rules-on` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 3 | 11 | 0 | 0.0000 | 3.81 ±0.17 |
-| `task04_multimodule / rules-off` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 9 | 27 | 0 | 0.0000 | 10.14 ±0.59 |
-| `task04_multimodule / rules-on` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 9 | 27 | 0 | 0.0000 | 10.23 ±0.17 |
-| `task05_signature_break / rules-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 4.01 ±0.10 |
-| `task05_signature_break / rules-on` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 4.06 ±0.19 |
+| `task01_datetime / rules-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.81 ±0.05 |
+| `task01_datetime / rules-on` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.03 |
+| `task02_datetime_aliased / rules-off` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 3 | 11 | 0 | 0.0000 | 2.06 ±0.56 |
+| `task02_datetime_aliased / rules-on` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 3 | 11 | 0 | 0.0000 | 1.86 ±0.03 |
+| `task03_half_migration / rules-off` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 3 | 11 | 0 | 0.0000 | 2.00 ±0.23 |
+| `task03_half_migration / rules-on` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 3 | 11 | 0 | 0.0000 | 1.92 ±0.04 |
+| `task04_multimodule / rules-off` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 9 | 27 | 0 | 0.0000 | 5.45 ±0.44 |
+| `task04_multimodule / rules-on` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 9 | 27 | 0 | 0.0000 | 5.36 ±0.21 |
+| `task05_signature_break / rules-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.22 ±0.07 |
+| `task05_signature_break / rules-on` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.24 ±0.06 |
 
 ## 1b. Per task, per configuration
 
@@ -27,36 +27,36 @@ Every (task, configuration) pair in one table — the paper's reference grid. Th
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `rules-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 1.52 ±0.05 |
-| `rules-on` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 1.49 ±0.11 |
+| `rules-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.81 ±0.05 |
+| `rules-on` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 5 | 0 | 0.0000 | 0.78 ±0.03 |
 
 ### task02_datetime_aliased
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `rules-off` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 3 | 11 | 0 | 0.0000 | 3.68 ±0.22 |
-| `rules-on` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 3 | 11 | 0 | 0.0000 | 3.75 ±0.24 |
+| `rules-off` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 3 | 11 | 0 | 0.0000 | 2.06 ±0.56 |
+| `rules-on` | 3× gave_up | 50.0 | 100.0 | 66.7 | 80.0 | 1 | 3 | 11 | 0 | 0.0000 | 1.86 ±0.03 |
 
 ### task03_half_migration
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `rules-off` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 3 | 11 | 0 | 0.0000 | 3.64 ±0.38 |
-| `rules-on` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 3 | 11 | 0 | 0.0000 | 3.81 ±0.17 |
+| `rules-off` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 3 | 11 | 0 | 0.0000 | 2.00 ±0.23 |
+| `rules-on` | 3× gave_up | 33.3 | 100.0 | 50.0 | 85.7 | 1 | 3 | 11 | 0 | 0.0000 | 1.92 ±0.04 |
 
 ### task04_multimodule
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `rules-off` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 9 | 27 | 0 | 0.0000 | 10.14 ±0.59 |
-| `rules-on` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 9 | 27 | 0 | 0.0000 | 10.23 ±0.17 |
+| `rules-off` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 9 | 27 | 0 | 0.0000 | 5.45 ±0.44 |
+| `rules-on` | 3× gave_up | 66.7 | 100.0 | 80.0 | 72.7 | 3 | 9 | 27 | 0 | 0.0000 | 5.36 ±0.21 |
 
 ### task05_signature_break
 
 | config | outcome | M1 recall | M1 prec | M1 F1 | M2 % | regr | corr | steps | tokens | cost $ | wall s |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `rules-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 4.01 ±0.10 |
-| `rules-on` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 4.06 ±0.19 |
+| `rules-off` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.22 ±0.07 |
+| `rules-on` | 3× success | 100.0 | 100.0 | 100.0 | 100.0 | 0 | 0 | 11 | 0 | 0.0000 | 2.24 ±0.06 |
 
 ## 2. Ablations
 
@@ -100,7 +100,7 @@ Batch size caps how many files one EDIT touches before the suite runs again (NFR
 
 ### C. Edit model — V4-Pro vs V4-Flash
 
-**Requires a key — not run.** `rules-off-llm`, `rules-on-llm` needs `DEEPSEEK_API_KEY`; the offline matrix above is complete without it.
+**Requires a key — not run.** `rules-off-llm`, `rules-on-llm` needs the live provider's key (mra.toml); the offline matrix above is complete without it.
 
 Caveat for when it does run: `Router.TIER` bills a *recover* call to the pro tier whatever model serves it, so the cost column for the V4-Flash arm is an upper bound, not a quote.
 
