@@ -21,6 +21,8 @@ import uuid
 from pathlib import Path
 from typing import Any, Literal
 
+from mra.sandbox.workspace import run_path
+
 Phase = Literal["pre", "post", "recovery"]
 
 #: Where the input tree, its writable copy, and the output dir live *inside* the
@@ -65,6 +67,18 @@ NETWORK_ERROR = re.compile(
     r"nodename nor servname|gaierror|ConnectionRefused|Errno -3|Errno 101",
     re.I,
 )
+
+
+def sandbox_error(report: dict[str, Any]) -> dict[str, Any] | None:
+    """The synthetic failure emitted when the sandbox never ran pytest."""
+    return next(
+        (
+            failure
+            for failure in report.get("failures", [])
+            if failure.get("nodeid") == "<sandbox>" and failure.get("exc_type") == "SandboxError"
+        ),
+        None,
+    )
 
 
 def needs_network(report: dict[str, Any]) -> list[str]:
@@ -260,7 +274,7 @@ class SandboxRunner:
         """
         repo = Path(repo)
         run_id = run_id or uuid.uuid4().hex[:12]
-        out_dir = self.runs_dir / run_id
+        out_dir = run_path(self.runs_dir, run_id)
         out_dir.mkdir(parents=True, exist_ok=True)
 
         # Every run of one run_id shares this directory. A suite killed by the
@@ -291,6 +305,8 @@ class SandboxRunner:
                 # The runtime itself wedged; stop the container so it cannot outlive us.
                 subprocess.run([self.runtime, "kill", name], capture_output=True, check=False)
                 timed_out = True
+                stderr = str(exc)
+            except (FileNotFoundError, PermissionError) as exc:
                 stderr = str(exc)
             finished = True
         finally:

@@ -162,6 +162,8 @@ mra report <run_id>               # rebuild a run's report from its artifacts
 
 Outputs land in `runs/<run_id>/`: the unified `migration.patch`, `trajectory.json`,
 `metrics.json`, and the normalized `test_report.json`.
+Use a fresh run ID with `python -m mra.run` to keep earlier artifacts. `mra run`
+can reuse an ID for a run it created, and `mra report` can rebuild its report.
 
 `corpus/tierA/task04_multimodule` is the multi-batch fixture: seven modules (6 call sites), an
 import cycle that has to be migrated atomically, and a break that only appears
@@ -182,7 +184,8 @@ only the live-model case.
 `mra run` ends every run — including a crashed one — with a verdict, a PDF and a
 terminal summary (exit code 0 GREEN, 1 YELLOW, 2 RED):
 
-- **RED** — the pre-migration suite was not green (or collected no tests), the run
+- **RED** — the sandbox could not start, the pre-migration suite was red or empty (a skipped
+  or xfailed test counts as not passed, so such a repo is refused before any edit), the run
   crashed or gave up, the final suite has failures/errors/collection errors, a
   test file was touched, `migration.patch` fails `git apply --check` on a fresh
   checkout, or the token budget / wall-clock limit was exceeded.
@@ -190,15 +193,17 @@ terminal summary (exit code 0 GREEN, 1 YELLOW, 2 RED):
   including star imports and bare references it skips by design), precision
   < 100 against ground truth, a semantic check failed, new ruff findings versus
   the pre-migration baseline (rules the target API itself triggers are exempted
-  by the contract's `expected_lint` and listed as such), an unparseable file, or
-  an edited file whose changed lines no test executed (coverage.py, in the sandbox).
+  by the contract's `expected_lint` and listed as such), an unparseable file,
+  an edited file whose changed lines no test executed (coverage.py, in the sandbox),
+  or missing verification evidence.
 - **GREEN** — none of the above.
 
 `runs/<run_id>/<Repo>_MigrationReport_v<version>_<YYYYMMDD-HHMM>.pdf` is at most 14
 pages (summary, repository map + dependency graph, plan, timeline, changes,
 verification, metrics charts, issues with recommended actions, final banner);
-overflow is cut in the order diff excerpts → timeline → file rows, and
-`report.json` beside it holds everything untruncated. The report is a pure
+overflow is cut in the order diff excerpts → timeline → file rows. If the detailed
+layout still exceeds the cap, the PDF shows the verdict and points to `report.json`
+for the full detail. The report is a pure
 function of the run directory (`state.db`, `verification.json`, metrics, patch),
 so `mra report <run_id>` reproduces it text-for-text: the footer prints the run's
 *recorded* completion time from `run_meta.json`, and only the one "Report

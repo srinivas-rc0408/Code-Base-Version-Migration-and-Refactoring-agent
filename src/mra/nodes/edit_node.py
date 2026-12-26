@@ -11,9 +11,9 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-import libcst as cst
 from libcst.codemod import CodemodContext
 
+from mra.analysis.call_sites import exports_of, parse_repo
 from mra.codemods.datetime_utcnow import ConvertUtcnowCommand
 
 
@@ -30,14 +30,27 @@ def apply_codemod(
     already be the writable copy — never the corpus source.
     """
     repo = Path(repo)
+    root = repo.resolve()
     changed: list[str] = []
+    if not call_sites:
+        return changed
+    parsed, _ = parse_repo(repo)
+    exports = exports_of(repo, parsed)
     for relative in sorted(call_sites):
         path = repo / relative
-        source = path.read_bytes()
+        if not path.resolve().is_relative_to(root):
+            raise ValueError(f"codemod target is outside the repository: {relative}")
+        tree, package = parsed[path]
+        source = tree.bytes
         sites = {(site["line"], site["col"]) for site in call_sites[relative]}
-        command = command_type(CodemodContext(filename=str(path)), sites=sites)
+        command = command_type(
+            CodemodContext(
+                filename=str(path), full_package_name=package, scratch={"exports": exports}
+            ),
+            sites=sites,
+        )
         # transform_module (not _impl) also runs the scheduled AddImportsVisitor.
-        migrated = command.transform_module(cst.parse_module(source)).bytes
+        migrated = command.transform_module(tree).bytes
         if migrated != source:
             path.write_bytes(migrated)
             changed.append(relative)

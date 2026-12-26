@@ -38,14 +38,15 @@ codemod that re-resolved names on its own would edit a shadowed
 
 from __future__ import annotations
 
+import re
 import sys
 
 import libcst as cst
 from libcst.codemod import VisitorBasedCodemodCommand
 from libcst.codemod.visitors import AddImportsVisitor
-from libcst.metadata import PositionProvider
+from libcst.metadata import ImportAssignment, ParentNodeProvider, PositionProvider, ScopeProvider
 
-from mra.analysis.call_sites import bindings_of, dotted_path
+from mra.analysis.call_sites import bindings_of, canonical, dotted_path
 
 #: The symbol this codemod migrates, as the analyzer resolves it.
 TARGET = "datetime.datetime.utcnow"
@@ -69,7 +70,6 @@ EXPECTED_LINT = ["UP017"]
 FORBIDDEN_PATTERNS = [r"tzinfo\s*=\s*None", r"\.(?:utc)?timetuple\(\)"]
 
 #: What each binding form resolves to, and what it implies about imports.
-_CLASS_BINDING = "datetime.datetime"  # from datetime import datetime [as d]
 _MODULE_BINDING = "datetime"  # import datetime [as dt]
 
 
@@ -87,7 +87,7 @@ class ConvertUtcnowCommand(VisitorBasedCodemodCommand):
     """
 
     DESCRIPTION = "Replace datetime.utcnow() with datetime.now(timezone.utc)."
-    METADATA_DEPENDENCIES = (PositionProvider,)
+    METADATA_DEPENDENCIES = (ParentNodeProvider, PositionProvider, ScopeProvider)
 
     def __init__(self, context, sites: set[tuple[int, int]] | None = None) -> None:
         super().__init__(context)
@@ -99,10 +99,22 @@ class ConvertUtcnowCommand(VisitorBasedCodemodCommand):
     def transform_module_impl(self, tree: cst.Module) -> cst.Module:
         # Bindings are collected up front rather than during traversal, so a
         # call inside a function defined above the import still resolves.
-        self.bindings = bindings_of(tree)
+        self.bindings = bindings_of(tree, self.context.full_package_name or "")
+        self.timezone_name = "timezone"
+        identifiers = set(re.findall(r"\b\w+\b", tree.code))
+        if "timezone" in identifiers:
+            # A pre-existing name must keep its original meaning.
+            self.timezone_name = "_mra_timezone"
+            while self.timezone_name in identifiers:
+                self.timezone_name += "_"
         self.needs_timezone = False
         tree = super().transform_module_impl(tree)
-        if self.needs_timezone and self.bindings.get("timezone") != "datetime.timezone":
+        if self.needs_timezone:
+            if self.timezone_name != "timezone":
+                AddImportsVisitor.add_needed_import(
+                    self.context, "datetime", "timezone", asname=self.timezone_name
+                )
+                return tree
             inserter = _InsertTimezone()
             tree = tree.visit(inserter)
             if not inserter.done:
@@ -113,18 +125,49 @@ class ConvertUtcnowCommand(VisitorBasedCodemodCommand):
                     tree = placed
         return tree
 
+    def _timezone_in_scope(self, call: cst.Call) -> bool:
+        scope = self.get_metadata(ScopeProvider, call, None)
+        if scope is None:
+            return False
+        assignments = scope["timezone"]
+        start = self.get_metadata(PositionProvider, call).start
+        for assignment in assignments:
+            if not isinstance(assignment, ImportAssignment) or {
+                name.name for name in assignment.get_qualified_names_for("timezone")
+            } != {"datetime.timezone"}:
+                return False
+            line = self.get_metadata(ParentNodeProvider, assignment.node)
+            block = self.get_metadata(ParentNodeProvider, line)
+            if not isinstance(block, cst.Module) and not (
+                isinstance(block, cst.IndentedBlock)
+                and isinstance(self.get_metadata(ParentNodeProvider, block), cst.FunctionDef)
+            ):
+                return False  # A conditional import may never have executed.
+            binding = self.get_metadata(PositionProvider, assignment.node).start
+            if (binding.line, binding.column) >= (start.line, start.column):
+                return False
+        return bool(assignments)
+
     def _form(self, original: cst.Call, head: cst.Name, attributes: list[str]) -> str | None:
         """``"class"`` / ``"module"`` binding of a call to migrate, or None to leave it."""
         if self.sites is not None:
             start = self.get_metadata(PositionProvider, original).start
             if (start.line, start.column) not in self.sites:
                 return None
-            # The analyzer already resolved it; the call's shape says which form.
-            return {1: "class", 2: "module"}.get(len(attributes))
         base = self.bindings.get(head.value)
-        if base is None or ".".join([base, *attributes]) not in TARGETS:
+        if self.sites is not None and "exports" not in self.context.scratch:
+            # Standalone callers supply resolved positions without a repo index.
+            return "module" if base == _MODULE_BINDING and len(attributes) == 2 else "class"
+        if base is None:
             return None
-        return {_CLASS_BINDING: "class", _MODULE_BINDING: "module"}.get(base)
+        exports = self.context.scratch.get("exports")
+        if canonical(".".join([base, *attributes]), exports) not in TARGETS:
+            return None
+        # Only a receiver reached directly through the real datetime module
+        # guarantees that its sibling timezone is available under this head.
+        if canonical(base, exports) == _MODULE_BINDING and len(attributes) == 2:
+            return "module"
+        return "class"
 
     def leave_Call(self, original_node: cst.Call, updated_node: cst.Call) -> cst.BaseExpression:
         flattened = dotted_path(updated_node.func)
@@ -144,9 +187,12 @@ class ConvertUtcnowCommand(VisitorBasedCodemodCommand):
         # whitespace, comments and the original spelling all survive (FR-5).
         new_func = updated_node.func.with_changes(attr=cst.Name(_RENAMES[method]))
         if form == "class":
-            # `datetime` here is the class; timezone has to be imported.
-            self.needs_timezone = True
-            timezone = cst.Attribute(value=cst.Name("timezone"), attr=cst.Name("utc"))
+            # Reuse the existing import only where the call can actually see it.
+            name = "timezone"
+            if not self._timezone_in_scope(original_node):
+                self.needs_timezone = True
+                name = self.timezone_name
+            timezone = cst.Attribute(value=cst.Name(name), attr=cst.Name("utc"))
         else:
             # `dt.timezone` rides the import that is already there.
             timezone = cst.Attribute(
@@ -154,11 +200,36 @@ class ConvertUtcnowCommand(VisitorBasedCodemodCommand):
                 attr=cst.Name("utc"),
             )
         self.edits.append(f"{head.value}.{'.'.join(attributes)} -> {_RENAMES[method]}(...)")
-        args = [
-            *(a.with_changes(comma=cst.MaybeSentinel.DEFAULT) for a in updated_node.args),
-            cst.Arg(value=timezone),
-        ]
-        return updated_node.with_changes(func=new_func, args=args)
+        return updated_node.with_changes(func=new_func, args=_timezone_args(updated_node, timezone))
+
+
+def _timezone_args(call: cst.Call, timezone: cst.Attribute) -> list[cst.Arg]:
+    """Keep comments on the existing timestamp argument when appending the zone."""
+    tz = cst.Arg(value=timezone)
+    if not call.args:
+        return [tz]
+    (timestamp,) = call.args
+    comma = timestamp.comma
+    tail = (
+        comma.whitespace_after if isinstance(comma, cst.Comma) else timestamp.whitespace_after_arg
+    )
+    if not isinstance(tail, cst.ParenthesizedWhitespace):
+        return [timestamp.with_changes(comma=cst.MaybeSentinel.DEFAULT), tz]
+
+    start = call.whitespace_before_args
+    indent = start.last_line if isinstance(start, cst.ParenthesizedWhitespace) else tail.last_line
+    separator = cst.Comma(whitespace_after=tail.with_changes(last_line=indent))
+    closing = tail.with_changes(
+        first_line=cst.TrailingWhitespace(newline=tail.first_line.newline), empty_lines=[]
+    )
+    if isinstance(comma, cst.Comma):
+        tz = tz.with_changes(comma=cst.Comma(whitespace_after=closing))
+    else:
+        tz = tz.with_changes(whitespace_after_arg=closing)
+    return [
+        timestamp.with_changes(comma=separator, whitespace_after_arg=cst.SimpleWhitespace("")),
+        tz,
+    ]
 
 
 class _InsertTimezone(cst.CSTTransformer):
@@ -246,14 +317,16 @@ def _place_timezone_import(tree: cst.Module) -> cst.Module | None:
         body.insert(imports[-1] + 1, new)
         return tree.with_changes(body=body)
     following = body[later]
+    leading = following.leading_lines
     previous = [i for i in imports if i < later]
     if not previous or _import_key(body[previous[-1]])[0] != new_key[0]:
-        # First of its section: it takes over the separating blank lines/comments.
-        new = new.with_changes(leading_lines=following.leading_lines)
-    if _import_key(following)[0] != new_key[0]:
-        following = following.with_changes(leading_lines=[cst.EmptyLine()])
-    else:
-        following = following.with_changes(leading_lines=[])
+        # Take the separating whitespace while keeping comments on their import.
+        split = next((i for i, line in enumerate(leading) if line.comment), len(leading))
+        new = new.with_changes(leading_lines=leading[:split])
+        leading = leading[split:]
+    if _import_key(following)[0] != new_key[0] and (not leading or leading[0].comment):
+        leading = (cst.EmptyLine(), *leading)
+    following = following.with_changes(leading_lines=leading)
     body[later : later + 1] = [new, following]
     return tree.with_changes(body=body)
 

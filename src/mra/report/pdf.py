@@ -38,6 +38,7 @@ from reportlab.lib.enums import TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
+from reportlab.pdfbase.cidfonts import UnicodeCIDFont
 from reportlab.pdfbase.pdfmetrics import registerFont, stringWidth
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
@@ -50,6 +51,9 @@ from reportlab.platypus import (
     Table,
     TableStyle,
 )
+from reportlab.platypus.doctemplate import LayoutError
+
+from mra.metrics.m2 import comparable_counts
 
 MAX_PAGES = 14
 GRAPH_NODE_CAP = 30
@@ -57,6 +61,8 @@ GRAPH_NODE_CAP = 30
 FONT, BOLD, MONO, GLYPHS = "Helvetica", "Helvetica-Bold", "Courier", "MRAGlyphs"
 #: U+2713, U+2715, U+2192 only (fonts/DejaVu-LICENSE.txt). Embedded, never referenced.
 registerFont(TTFont(GLYPHS, Path(__file__).with_name("fonts") / "DejaVuSans-symbols.ttf"))
+UNICODE_FONT = "STSong-Light"
+registerFont(UnicodeCIDFont(UNICODE_FONT))
 INK = colors.black
 #: Strong colour (rules, banner edge, diff +/-), dark text, and light fill per status.
 STATUS_HEX = {"GREEN": "#1E7B34", "YELLOW": "#B7791F", "RED": "#B42318"}
@@ -150,8 +156,21 @@ def status_label(status: str, size: float | None = None) -> str:
     return f'<font name="{font}"{sized}>{glyph}</font> {status}'
 
 
+def _text_font(value: str, default: str) -> str:
+    try:
+        value.encode("cp1252")
+    except UnicodeEncodeError:
+        return UNICODE_FONT
+    return default
+
+
 def _p(text: Any, style: ParagraphStyle = BODY) -> Paragraph:
-    return Paragraph(escape(str(text)), style)
+    value = str(text)
+    face = _text_font(value, style.fontName)
+    markup = escape(value)
+    if face != style.fontName:
+        markup = f'<font name="{face}">{markup}</font>'
+    return Paragraph(markup, style)
 
 
 def _more(hidden: int) -> list[Any]:
@@ -264,6 +283,7 @@ def stamp(when: datetime, zone: str | None = None) -> str:
 
 def _summary(model: dict[str, Any], generated: str) -> list[Any]:
     meta, m, llm = model["meta"], model["metrics"], model["llm"]
+    checks = model["verification"]
     providers = (
         ", ".join(f"{p['provider']} ({p['model']}): {p['calls']} call(s)" for p in llm["providers"])
         or "none — deterministic path, no LLM calls"
@@ -282,7 +302,7 @@ def _summary(model: dict[str, Any], generated: str) -> list[Any]:
         ("Run id", meta.get("run_id")),
         (
             "Run started",
-            stamp(datetime.fromisoformat(meta["started_at"]), meta.get("completed_tz"))
+            stamp(datetime.fromisoformat(meta["started_at"]))
             if meta.get("started_at")
             else "not recorded",
         ),
@@ -298,7 +318,9 @@ def _summary(model: dict[str, Any], generated: str) -> list[Any]:
         ],
         [
             "M2 pass rate / regressions",
-            f"{m['m2_pass_rate']:.1f}% / {m['m2_regressions']}" if m else "—",
+            f"{m['m2_pass_rate']:.1f}% / {m['m2_regressions']}"
+            if m and comparable_counts(checks["pre"]["total"], checks["post"]["total"])
+            else "Unavailable",
         ],
         [
             "M3 tokens / steps / cost",
@@ -368,7 +390,12 @@ def _graph_figure(graph: dict[str, Any]) -> list[Any]:
         )
         drawing.add(
             String(
-                x + 5, y - 2.5, node.rsplit("/", 1)[-1], fontName=FONT, fontSize=6, fillColor=INK
+                x + 5,
+                y - 2.5,
+                node.rsplit("/", 1)[-1],
+                fontName=_text_font(node, FONT),
+                fontSize=6,
+                fillColor=INK,
             )
         )
     note = f"Filled: changed by the migration. Showing {len(keep)} of {len(nodes)} files" + (
@@ -436,6 +463,8 @@ def _timeline(model: dict[str, Any], limits: dict[str, int]) -> list[Any]:
 
 def _diff_line(line: str) -> Paragraph:
     text = escape(line).replace(" ", "&nbsp;") or "&nbsp;"
+    if _text_font(line, MONO) == UNICODE_FONT:
+        text = f'<font name="{UNICODE_FONT}">{text}</font>'
     if line.startswith("+"):
         text = f'<font color="{ADD_HEX}">{text}</font>'
     elif line.startswith("-"):
@@ -557,7 +586,7 @@ def _verification(model: dict[str, Any]) -> list[Any]:
 
 
 def _metrics(model: dict[str, Any]) -> list[Any]:
-    series = model["series"]["tests_per_step"]
+    series = [point for point in model["series"]["tests_per_step"] if point[2] > 0]
     flow: list[Any] = [_p("Metrics", H1)]
     if series:
         drawing = Drawing(WIDTH, 60 * mm)
@@ -588,6 +617,8 @@ def _metrics(model: dict[str, Any]) -> list[Any]:
             )
         )
         flow.append(drawing)
+    else:
+        flow.append(_p("No test results were recorded."))
     by_role = model["series"]["tokens_by_role"]
     if by_role:
         height = 30 + 14 * len(by_role)
@@ -605,7 +636,7 @@ def _metrics(model: dict[str, Any]) -> list[Any]:
         drawing.add(String(0, height - 10, "Tokens by role / provider", fontName=FONT, fontSize=8))
         flow.append(drawing)
     else:
-        flow.append(_p("Tokens by role / provider: no LLM calls — deterministic run, 0 tokens."))
+        flow.append(_p("No LLM calls recorded (0 tokens)."))
     return flow
 
 
@@ -779,14 +810,29 @@ def _build(model: dict[str, Any], limits: dict[str, int], generated: str) -> tup
         ),
         creator="mra report",
     )
-    doc.build(_story(model, limits, generated), canvasmaker=_canvas_maker(model))
+    if limits.get("summary_only"):
+        story = [
+            _p("Migration report", TITLE),
+            banner(model),
+            _p(f"Run {str(run_id)[:100]}"),
+            _p(f"Report generated {generated}", SMALL),
+            _p("Full details and verification evidence are in report.json.", BODY),
+        ]
+    else:
+        story = _story(model, limits, generated)
+    doc.build(story, canvasmaker=_canvas_maker(model))
     return buffer.getvalue(), doc.page
 
 
 def render(model: dict[str, Any], generated: str) -> tuple[bytes, int, dict[str, int]]:
     """``(pdf bytes, pages, truncation applied)`` — the first ladder level that fits."""
     for limits in LADDER:
-        data, pages = _build(model, limits, generated)
+        try:
+            data, pages = _build(model, limits, generated)
+        except LayoutError:
+            continue
         if pages <= MAX_PAGES:
             return data, pages, limits
-    raise RuntimeError(f"report exceeds {MAX_PAGES} pages even at the last truncation level")
+    limits = {"summary_only": 1}
+    data, pages = _build(model, limits, generated)
+    return data, pages, limits

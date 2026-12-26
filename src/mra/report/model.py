@@ -12,9 +12,12 @@ from __future__ import annotations
 import json
 from collections import defaultdict
 from pathlib import Path
+from sqlite3 import DatabaseError
 from typing import Any
 
+from mra.models.privacy import redact_secrets
 from mra.nodes.correct_node import classify_offline, is_test_path
+from mra.recovery import is_green
 from mra.report.evidence import parse_patch
 from mra.verdict import exempted_lint, headline, new_lint, verdict
 
@@ -26,6 +29,23 @@ def _json(path: Path) -> Any:
         return json.loads(path.read_text())
     except (OSError, ValueError):
         return None
+
+
+def _json_object(path: Path) -> dict[str, Any] | None:
+    data = _json(path)
+    return data if isinstance(data, dict) else None
+
+
+def _test_summary(data: Any) -> dict[str, Any] | None:
+    if not isinstance(data, dict):
+        return None
+    counts = (data.get(key) for key in ("total", "passed", "failed", "errors"))
+    if any(type(count) is not int or count < 0 for count in counts):
+        return None
+    failures = data.get("failures", [])
+    if not isinstance(failures, list) or any(not isinstance(item, dict) for item in failures):
+        return None
+    return data if data["passed"] <= data["total"] else None
 
 
 def _from_state_db(db: Path, run_id: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -48,18 +68,27 @@ def _from_state_db(db: Path, run_id: str) -> tuple[dict[str, Any], list[dict[str
 def load_run(out_dir: Path | str) -> dict[str, Any]:
     """Every artifact the verdict and the report read, keyed as :func:`verdict` expects."""
     out_dir = Path(out_dir)
-    meta = _json(out_dir / "run_meta.json") or {}
-    state, trajectory = _from_state_db(out_dir / "state.db", meta.get("run_id", ""))
+    meta = _json_object(out_dir / "run_meta.json")
+    if not meta or not isinstance(meta.get("run_id"), str) or not meta["run_id"]:
+        raise ValueError(f"Invalid run_meta.json in {out_dir}. Expected a run ID.")
+    evidence = _json_object(out_dir / "verification.json") or {}
+    try:
+        state, trajectory = _from_state_db(out_dir / "state.db", meta.get("run_id", ""))
+    except DatabaseError as exc:
+        state, trajectory = {}, []
+        evidence.setdefault("errors", {})["state.db"] = f"{type(exc).__name__}: {exc}"
     if not trajectory:
         trajectory = _json(out_dir / "trajectory.json") or []
     # The final suite: the file run_migration writes last, else the checkpointed
     # state. A crash can leave the *pre* report under that name; it never counts.
-    candidates = [_json(out_dir / "test_report.json"), state.get("last_test_report")]
+    candidates = (
+        _test_summary(_json(out_dir / "test_report.json")),
+        _test_summary(state.get("last_test_report")),
+    )
     post = next((r for r in candidates if r and r.get("phase") != "pre"), None)
     patch_path = out_dir / "migration.patch"
     # A latin-1 source makes a non-UTF-8 patch; undecodable bytes become U+FFFD here.
     patch = patch_path.read_text(errors="replace") if patch_path.is_file() else ""
-    evidence = _json(out_dir / "verification.json") or {}
     return {
         "meta": meta,
         "state": state,
@@ -70,9 +99,9 @@ def load_run(out_dir: Path | str) -> dict[str, Any]:
         "crash": meta.get("crash_summary") or meta.get("crash"),
         "refused": meta.get("refused"),
         "edited_files": sum(1 for f in parse_patch(patch) if not is_test_path(f)),
-        "pre_report": _json(out_dir / "test_report_pre.json"),
+        "pre_report": _test_summary(_json(out_dir / "test_report_pre.json")),
         "post_report": post,
-        "metrics": _json(out_dir / "metrics.json"),
+        "metrics": _json_object(out_dir / "metrics.json"),
         "tamper": sorted(f for f in parse_patch(patch) if is_test_path(f)),
         "rejected_tamper": sorted(
             {
@@ -219,7 +248,11 @@ def _changes(patch: dict[str, dict[str, Any]], state: dict[str, Any]) -> list[di
             "added": p["added"],
             "removed": p["removed"],
             "sites": len(sites.get(file, [])),
-            "excerpt": (p["hunks"][0] if p["hunks"] else [])[:EXCERPT_LINES],
+            "excerpt": (
+                redact_secrets("\n".join(p["hunks"][0]))[0].splitlines()[:EXCERPT_LINES]
+                if p["hunks"]
+                else []
+            ),
         }
         for file, p in sorted(patch.items())
     ]
@@ -284,7 +317,11 @@ def _checks(a: dict[str, Any]) -> list[dict[str, Any]]:
     semantic = evidence.get("semantic") or []
     apply = evidence.get("apply_check")
     cov_files = coverage.get("files") or {}
-    cold = sorted(f for f, c in cov_files.items() if c["changed"] and not c["executed"])
+    cold = sorted(
+        f
+        for f, c in cov_files.items()
+        if c["changed"] and not set(c["changed"]).intersection(c["executed"])
+    )
     tampered = a["tamper"] + a["rejected_tamper"]
 
     def row(check: str, passed: bool | None, text: str) -> dict[str, Any]:
@@ -293,15 +330,12 @@ def _checks(a: dict[str, Any]) -> list[dict[str, Any]]:
     return [
         row(
             "Pre-migration suite green, >= 1 test",
-            bool(pre)
-            and pre.get("total", 0) > 0
-            and not pre.get("failed")
-            and not pre.get("errors"),
+            bool(pre) and is_green(pre),
             f"{pre.get('passed', 0)}/{pre.get('total', 0)} passed",
         ),
         row(
             "Final suite green",
-            bool(post) and not post.get("failed") and not post.get("errors"),
+            is_green(post, pre.get("total")) if post else None,
             f"{post.get('passed', 0)}/{post.get('total', 0)} passed, {post.get('errors', 0)} errors"
             if post
             else "no final suite run",
@@ -318,7 +352,7 @@ def _checks(a: dict[str, Any]) -> list[dict[str, Any]]:
         ),
         row(
             "No residual sites (re-run MAP)",
-            not residual.get("sites") and not residual.get("skipped"),
+            (not residual.get("sites") and not residual.get("skipped")) if residual else None,
             f"{len(residual.get('sites', []))} call(s), {len(residual.get('skipped', []))} "
             f"skipped by design"
             if residual
@@ -326,8 +360,10 @@ def _checks(a: dict[str, Any]) -> list[dict[str, Any]]:
         ),
         row(
             "Every file parsed",
-            not residual.get("unparseable"),
-            ", ".join(residual.get("unparseable", [])) or "all parsed",
+            not residual.get("unparseable") if residual else None,
+            (", ".join(residual.get("unparseable", [])) or "all parsed")
+            if residual
+            else "not checked",
         ),
         row(
             "Semantic checks",

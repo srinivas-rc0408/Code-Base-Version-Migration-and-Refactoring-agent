@@ -33,7 +33,6 @@ from mra.analysis.call_sites import find_in_repo
 from mra.codemods.datetime_utcnow import TARGETS
 from mra.nodes.edit_node import apply_codemod
 from tests.hunt import repogen
-from tests.hunt.conftest import bug
 
 FIXTURES = Path(__file__).parent / "fixtures"
 EXAMPLES = settings().max_examples  # from the profile loaded in conftest
@@ -134,7 +133,12 @@ def check_invariants(spec: dict) -> None:
             removed = _imports(files[relative]) - _imports(after)
             assert not removed, f"{relative}: imports removed {removed}"
             if repogen.needs_timezone_import(module):
-                assert added == Counter({("datetime", "timezone", None): 1}), (
+                alias = (
+                    "_mra_timezone"
+                    if any(b["name"] == "timezone" for b in module["bindings"])
+                    else None
+                )
+                assert added == Counter({("datetime", "timezone", alias): 1}), (
                     f"{relative}: expected exactly `timezone` imported, got {dict(added)}\n{after}"
                 )
             else:
@@ -172,7 +176,6 @@ def test_fuzz_core_styles(spec: dict) -> None:
     _checked("fuzz_core_styles", spec)
 
 
-@bug("BUG-01", "class reached through an in-repo module gets `compat.timezone.utc`")
 @settings(FUZZ, max_examples=max(1, EXAMPLES // 5))
 @given(repogen.repo_specs(styles=(*repogen.CORE_STYLES, "reexport_attr")))
 def test_fuzz_with_module_attribute_reexport(spec: dict) -> None:
@@ -180,7 +183,6 @@ def test_fuzz_with_module_attribute_reexport(spec: dict) -> None:
     _checked("fuzz_with_module_attribute_reexport", spec)
 
 
-@bug("BUG-02", "alias named `timezone` is clobbered by the inserted timezone import")
 @settings(FUZZ, max_examples=max(1, EXAMPLES // 5))
 @given(repogen.repo_specs(styles=("from_alias",), extra_aliases=("timezone",)))
 def test_fuzz_alias_named_timezone(spec: dict) -> None:
@@ -194,6 +196,5 @@ def _fixture_specs() -> list[Path]:
 
 @pytest.mark.parametrize("spec_path", _fixture_specs(), ids=lambda p: p.parent.name)
 def test_saved_fixtures_replay(spec_path: Path) -> None:
-    """Every saved shrunk example still reproduces (each is a logged bug)."""
-    with pytest.raises(AssertionError):
-        check_invariants(json.loads(spec_path.read_text()))
+    """Every historical minimal reproduction now migrates and runs correctly."""
+    check_invariants(json.loads(spec_path.read_text()))

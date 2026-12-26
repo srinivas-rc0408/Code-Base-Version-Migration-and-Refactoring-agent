@@ -1,22 +1,24 @@
-# BUGS — v0.3.0 bug hunt (find only, nothing fixed)
+# BUGS — v0.3.0 bug hunt, fixed in v0.4.0 and v0.4.1
+
+**Status: 20 found, 20 fixed, 0 open** (10 fixed in v0.4.0, 10 in v0.4.1).
 
 Hunted on 2026-10-06 against the v0.3.0 working tree (`src/mra/` as checked out, including the
 uncommitted consequence-repair changes; `src/mra/` was not modified by the hunt).
 
-Every bug below is reproduced by a test under `tests/hunt/`, marked
+Each bug was reproduced by a test under `tests/hunt/`, initially marked
 `xfail(strict=True, reason="BUG-NN: …")`. The hunt runs in the default `pytest` run with a small
 hypothesis profile; `HYPOTHESIS_PROFILE=hunt` runs the full 500-example hunt:
 
 ```bash
 uv pip install --python .venv/bin/python -e '.[dev]'                   # pins hypothesis + mutmut
-HYPOTHESIS_PROFILE=hunt .venv/bin/python -m pytest tests/hunt -m 'not live' -q  # incl. slow; all xfail = all open
-.venv/bin/python -m pytest tests/hunt/<file>::<test> --runxfail        # see one bug fail
+HYPOTHESIS_PROFILE=hunt .venv/bin/python -m pytest tests/hunt -m 'not live' -q  # incl. slow; an xfail = an open bug
+.venv/bin/python -m pytest tests/hunt/<file>::<test> --runxfail        # see an open bug fail
 tests/hunt/mutation/run.sh                                             # mutation testing (section 8)
 ```
 
 When a fix lands, its strict xfail turns into a failure: remove the marker and keep the test.
 
-## Counts
+## Original hunt counts
 
 | Severity | Count | | Category | Count |
 |---|---|---|---|---|
@@ -54,9 +56,47 @@ with no tests; `.env` contents never reached a prompt or an artifact.
 
 * **BUG-19** (v0.4.0): when an interrupted run's cleanup `rm -f` finds nothing, it retries for up to 5 s until `rm -f` reports a removal, so a container the daemon finishes creating after the first `rm -f` is still removed. A daemon slower than 5 s could still leave one. Pinned by `test_env_faults.py::test_interrupt_removes_a_container_the_daemon_creates_late` (commit 7fac1e6, which also fixed `test_ctrl_c_mid_batch`'s leftover filter: it matched `^mra-intr$`, which no per-invocation container name can match, so the check was vacuous).
 
+* **BUG-01** (v0.4.1): the codemod resolves re-exported datetime classes before choosing the timezone expression.
+* **BUG-02** (v0.4.1): the codemod uses a distinct import name when `timezone` is already bound.
+* **BUG-03** (v0.4.1): malformed residual replies count as rejected attempts and leave the source intact.
+* **BUG-06** (v0.4.1): the reversal guard detects newly introduced deprecated calls even when removals leave the total unchanged. The residual regressions verify that all attempts are counted and rejected edits leave the original tree intact.
+* **BUG-08** (v0.4.1): the RED verdict reports sandbox startup failures with the runtime's diagnostic.
+* **BUG-13** (v0.4.1): diff excerpts in JSON and PDF reports redact recognized secrets.
+* **BUG-14** (v0.4.1): the CLI exits with a concise error when the output path cannot be written.
+* **BUG-15** (v0.4.1): the analyzer skips links that leave the repo, and the codemod refuses to write to a target outside it. Links that stay inside the repo are still followed.
+* **BUG-16** (v0.4.1): the PDF uses a Unicode-capable fallback for filenames outside its default font's encoding. Regression fixtures cover Cyrillic and Chinese filenames.
+* **BUG-20** (v0.4.1): the PDF formats the start timestamp using its own UTC zone.
+
 **Matrix re-run on v0.4.0** (2026-10-29, the 11 offline configs, no provider key): results.json scientific payload identical (165/165) rows, every field except `wall_clock_s`, `run_id` and the post-P5 `rules_fired` (0 in every row); 55/55 aggregates equal on the compared fields.
 
+## Root causes
+
+| ID | Root cause |
+|---|---|
+| BUG-01 | The codemod guessed the binding form from the number of attributes in the call, not from what the name resolves to. |
+| BUG-02 | The codemod always imported the name `timezone` without checking whether the module already used it. |
+| BUG-03 | Residual mode did not catch the parser's exception, so one malformed reply escaped the recovery loop. |
+| BUG-04 | Residual mode accepted any text that parses as Python as the whole new file. |
+| BUG-05 | The providers never read `finish_reason`, so a cut-off reply looked complete. |
+| BUG-06 | The reversal guard compared the number of old-API calls, not which calls they were. |
+| BUG-07 | The skip-directory rule was matched against the absolute path, including folders above the repo. |
+| BUG-08 | A sandbox that could not start was recorded as an ordinary failing pre-migration suite. |
+| BUG-09 | The user's `.git` was copied into the run, so "first commit" meant the user's history. |
+| BUG-10 | Nothing locked a run id, so a second run deleted the first run's directory. |
+| BUG-11 | `shutil.copytree` followed symbolic links out of the input repo. |
+| BUG-12 | The redaction patterns missed common secret formats (Bearer, dict keys, Stripe, Hugging Face, URL passwords). |
+| BUG-13 | Redaction ran on prompts only, never on the diff excerpts copied into the report. |
+| BUG-14 | The CLI did not handle an `OSError` from creating the output directory. |
+| BUG-15 | The file finder and the codemod never checked that a linked file resolves inside the repo. |
+| BUG-16 | The PDF used only fonts with a Latin (cp1252) encoding. |
+| BUG-17 | The per-file Changes table had no row limit in the report's truncation steps. |
+| BUG-18 | `docker run --rm` does not remove a container that was created but never started. |
+| BUG-19 | Cleanup tried to remove the container once, before the Docker daemon had finished creating it. |
+| BUG-20 | The start time (UTC) was printed with the time-zone label of the completion time (local). |
+
 ## Bugs (sorted by severity)
+
+The **Actual** text describes the behaviour before the fix.
 
 | ID | Category | Severity | Reproduction | Expected vs actual |
 |---|---|---|---|---|
@@ -75,7 +115,7 @@ with no tests; `.env` contents never reached a prompt or an artifact.
 | BUG-08 | env-fault | medium | `test_env_faults.py::test_docker_daemon_stopped_is_named_as_such` (stub `docker` that prints "Cannot connect to the Docker daemon…" and exits 125). | **Expected** RED naming the sandbox / docker daemon. **Actual** RED `precondition`: "The pre-migration suite was not green… Make the original suite pass" — it blames the user's tests; the daemon message is only in `test_report_pre.json`. (A missing runtime binary is reported as `crashed: FileNotFoundError`, which is at least accurate.) |
 | BUG-13 | security | medium | `test_security.py::test_fake_key_never_reaches_a_report`: a key on the line above an edited call. | **Expected** secrets never appear in a log / trajectory / report. **Actual** diff excerpts are copied unredacted into `report.json` and the PDF (the key is diff context). `migration.patch` itself is excluded from this check as the deliverable. `.env` content did not leak. |
 | BUG-14 | env-fault | low | `test_env_faults.py::test_read_only_output_dir_fails_cleanly` | **Expected** a one-line error and a non-zero exit. **Actual** `PermissionError` traceback from `out_dir.mkdir` inside `run_with_report`'s `finally` (exit 1). |
-| BUG-19 | env-fault | low | Residual of the BUG-18 fix; no test (a timing race between the runtime client and the daemon). | **Expected** an interrupted run never leaves `mra-<run_id>` behind. **Actual** `SandboxRunner.run` removes the container (`rm -f`) once the interrupted client has exited, but if the daemon finishes *creating* the container after that `rm -f`, a Created container can still survive and block that `--run-id` (RED `precondition`). Very unlikely; the default run id is a fresh uuid. Retrying the removal after a short wait would close it. |
+| BUG-19 | env-fault | low | Residual of the BUG-18 fix (a timing race between the runtime client and the daemon): `test_env_faults.py::test_interrupt_removes_a_container_the_daemon_creates_late`. | **Expected** an interrupted run never leaves `mra-<run_id>` behind. **Actual** `SandboxRunner.run` removes the container (`rm -f`) once the interrupted client has exited, but if the daemon finishes *creating* the container after that `rm -f`, a Created container can still survive and block that `--run-id` (RED `precondition`). Very unlikely; the default run id is a fresh uuid. Retrying the removal after a short wait would close it. |
 | BUG-02 | codemod | low | `test_fuzz_codemod.py::test_fuzz_alias_named_timezone`; fixture `tests/hunt/fixtures/fuzz_alias_named_timezone/` (`from datetime import datetime as timezone; timezone.utcnow()`). | **Expected** a working rewrite (e.g. `timezone.now(datetime.timezone.utc)` via a fresh import name). **Actual** `timezone.now(timezone.utc)` + `from datetime import timezone`, which rebinds the alias → `AttributeError: type object 'datetime.timezone' has no attribute 'now'`. |
 | BUG-15 | security | low | `test_security.py::test_codemod_on_a_symlinked_file_does_not_write_outside` | **Expected** `find_in_repo` / `apply_codemod` do not follow a symlinked file out of the repo. **Actual** they read and **write through** the link, modifying the outside file. Not reachable from `mra run` today (the run copy is dereferenced, see BUG-11), but `locate`/`reversal` and any direct caller share these functions. |
 | BUG-16 | report | low | `test_report_robustness.py::test_non_ascii_paths_are_legible[src/пакет/модуль.py\|src/包/模块_时间.py]` | **Expected** non-ASCII paths legible in the PDF. **Actual** Latin-1 paths render (`módulo_ñandú` passes), but Cyrillic and CJK characters are not in Helvetica/WinAnsi and disappear from the text (`модуль`, `模块_时间` absent). report.json is correct. |
@@ -83,7 +123,9 @@ with no tests; `.env` contents never reached a prompt or an artifact.
 
 ## 8. Mutation testing — surviving mutants
 
-MUTATION_RESULTS
+Last run 2026-10-28, on the code before the v0.4.0 fixes and not repeated since: 457 mutants survived, listed in
+`tests/hunt/mutation/survivors.txt` (diffs in `survivors_diff.txt`). A survivor is a small code change no test
+noticed: a gap in the tests, not a known bug.
 
 ## Notes on method
 

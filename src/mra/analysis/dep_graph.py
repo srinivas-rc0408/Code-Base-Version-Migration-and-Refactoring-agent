@@ -38,10 +38,13 @@ def python_files(repo: Path | str) -> list[Path]:
     ``build/`` or ``venv/`` directory is still scanned.
     """
     repo = Path(repo)
+    root = repo.resolve()
     return sorted(
         path
         for path in repo.rglob("*.py")
-        if not any(
+        if path.is_file()
+        and (not path.is_symlink() or path.resolve().is_relative_to(root))
+        and not any(
             part in SKIP_DIRS or part.endswith(".egg-info") for part in path.relative_to(repo).parts
         )
     )

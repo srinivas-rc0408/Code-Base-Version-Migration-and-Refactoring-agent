@@ -285,13 +285,13 @@ rewrites in a `FILE: <path>` header, and that file must be in scope.
 
 **The anti-reversal guard.** Every corrective patch, in either mode, is checked
 before it is written. A patch is rejected unapplied, and still counts as an
-attempt, if it raises the number of residual call sites in its file or adds a
-match for one of the contract's `forbidden_patterns`. Those patterns are
+attempt, if it adds a deprecated call to its file or adds a match for one of the contract's `forbidden_patterns`. Those patterns are
 migration-specific: the datetime contract forbids `tzinfo=None` and
 `timetuple()` / `utctimetuple()`, the edits that make an aware value naive
-again, and any other migration gets an empty list. The residual check counts
-sites, so a patch that removes one deprecated call and adds another passes it
-(BUG-06, open; §9).
+again, and any other migration gets an empty list. The check compares which
+call sites survive on unchanged lines, not how many there are, so a patch that
+removes one deprecated call and adds another is rejected too (BUG-06, fixed in
+v0.4.1).
 
 <!-- SOURCE: commit 06da274 (v0.3.0) message; docs/03_SRS.md revision 0.3 (§4.1
      contract.forbidden_patterns); src/mra/nodes/correct_node.py consequence_scope() and reversal();
@@ -1294,11 +1294,12 @@ green.
 A find-only bug hunt was run against v0.3.0, with property-based fuzzing of the
 codemod, metamorphic tests (renamed, reordered and relocated trees, other line
 endings), hostile model replies, environment faults and security probes. It
-found **20** bugs: 2 critical, 6 high, 6 medium and 6 low. Each is reproduced
+found **20** bugs: 2 critical, 6 high, 6 medium and 6 low. Each was reproduced
 by a strict-xfail test under `tests/hunt/`, so a fix turns its marker into a
 failure and cannot go unnoticed. **All 8 critical and high bugs are fixed in
-v0.4.0** (§3.5), and so are BUG-18 (medium) and BUG-19 (low); 5 medium and 5 low
-remain open (§9).
+v0.4.0** (§3.5), and so are BUG-18 (medium) and BUG-19 (low). The
+remaining 5 medium and 5 low bugs are fixed in v0.4.1. No logged defects remain
+open (§9).
 
 <!-- SOURCE: BUGS.md — the bug table (20 rows; severity column: critical 2, high 6, medium 6,
      low 6) and the "Fixed" list; open bugs = the strict xfails left in tests/hunt/ (bug("BUG-NN")),
@@ -1416,25 +1417,15 @@ full rather than distributed through the paper.
         results/RESULTS.md "The guard against this task's wrong fixes" (strip tzinfo rejected; slice
         and literal +00:00 format accepted). -->
 
-8. **Open bugs.** Of the 20 bugs the hunt found (§8.3), 5 medium and 5 low
-   are open, each pinned by a strict xfail. Medium: BUG-01 (a class reached
-   through an in-repo module gets a broken `timezone` reference), BUG-03 (an
-   unparseable residual reply ends the run instead of costing one attempt),
-   BUG-06 (the residual-count guard accepts a net-zero reintroduction),
-   BUG-08 (a stopped Docker daemon is reported as a red pre-migration suite)
-   and BUG-13 (a secret in diff context reaches `report.json` and the PDF).
-   Low: BUG-02 (an alias named `timezone` is clobbered), BUG-14 (a read-only
-   runs directory ends in a traceback), BUG-15 (the codemod writes through a
-   symlinked file when called directly), BUG-16 (Cyrillic and CJK paths
-   vanish from the PDF) and BUG-20 (the PDF labels the UTC start time with the
-   local zone name).
-   <!-- SOURCE: BUGS.md bug table (severity per ID) and "Fixed" list; the bug("BUG-NN") strict
-        xfail markers in tests/hunt/, re-derived by verify_paper.py. -->
+8. **Open bugs.** All bugs from the hunt are fixed as of v0.4.1 (§8.3). No
+   logged defects are open. That means no known bug, not no bug: the hunt
+   covers only what its generators and fault cases reach.
+   <!-- SOURCE: BUGS.md bug table and "Fixed" list, re-derived by verify_paper.py. -->
 
 9. **Report size.** The PDF report is capped at 14 pages. The truncation
-   ladder fits a 1,000-file run into exactly 14, so a larger run can still
-   exceed the cap, and then it gets no PDF.
-   <!-- SOURCE: src/mra/report/pdf.py MAX_PAGES = 14 and the RuntimeError after the last ladder
+   ladder fits a 1,000-file run into exactly 14 pages. If the detailed layout
+   exceeds the cap, the PDF shows the verdict and refers to the full JSON report.
+   <!-- SOURCE: src/mra/report/pdf.py MAX_PAGES = 14 and the summary fallback after the last ladder
         level; BUGS.md BUG-17 fix (500 files → 12 pages, 1,000 → 14). -->
 
 10. **The run lock is POSIX only.** The per-run lock uses `fcntl.flock`, which

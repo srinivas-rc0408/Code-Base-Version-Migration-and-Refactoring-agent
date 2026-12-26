@@ -60,7 +60,7 @@ def changed_paths(repo_path: Path | str, against: str = "HEAD") -> list[str]:
     """
     repo = _repo(repo_path)
     repo.git.add("-AN")
-    return [line for line in repo.git.diff("--name-only", against).splitlines() if line]
+    return [line for line in repo.git.diff("--name-only", "-z", against).split("\0") if line]
 
 
 def diff(repo_path: Path | str, against: str = "HEAD") -> str:

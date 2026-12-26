@@ -254,3 +254,35 @@ def test_utcfromtimestamp_is_part_of_the_family(tmp_path: Path) -> None:
         },
     )
     assert _found(repo, family(TARGET)) == [("m.py", 2), ("m.py", 3)]
+
+
+@pytest.mark.parametrize(
+    ("first", "recall", "precision"),
+    [
+        ("first = datetime.now(timezone.utc)", 50.0, 100.0),
+        ("first = datetime.utcnow()  # unchanged API", 0.0, 0.0),
+        ("first = None", 0.0, 0.0),
+    ],
+)
+def test_m1_requires_a_replacement_at_the_changed_site(
+    tmp_path: Path, first: str, recall: float, precision: float
+) -> None:
+    from mra.analysis.call_sites import find_in_repo
+    from mra.metrics import source_tree
+    from mra.metrics.m1 import score_migration
+
+    old, new = tmp_path / "old", tmp_path / "new"
+    old.mkdir()
+    new.mkdir()
+    (old / "m.py").write_text(
+        "from datetime import datetime\nfirst = datetime.utcnow()\nsecond = datetime.utcnow()\n"
+    )
+    (new / "m.py").write_text(
+        f"from datetime import datetime, timezone\n{first}\nsecond = datetime.utcnow()\n"
+    )
+    sites = flat_sites(find_in_repo(old, TARGET))
+
+    result = score_migration(old, new, source_tree(old), source_tree(new), sites, sites)
+
+    assert result["recall"] == recall
+    assert result["precision"] == precision

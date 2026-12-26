@@ -328,6 +328,8 @@ def render_module(module: dict) -> tuple[str, list[tuple[str, str]]]:
             if item["ctx"] == "ternary":
                 body.append(f"h_v{k}_flag = True")
             lines, calls = _site_block(k, item["ctx"], old)
+            if any(b["name"] == "timezone" for b in module["bindings"]):
+                new = new.replace("timezone.utc", "_mra_timezone.utc")
             sites.append((old, new))
         else:
             lines, calls = _decoy_block(k, item["ctx"], binding)

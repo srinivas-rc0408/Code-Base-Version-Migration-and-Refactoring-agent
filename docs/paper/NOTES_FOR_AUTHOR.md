@@ -83,9 +83,8 @@ gives the sentence as it stands, the correct fact, and the source for it.
    (`nvidia/nemotron-3-super-120b-a12b`) is no longer served to this account,
    so "the live-model arms" can only be done on a different model, and no live
    result in the paper can be repeated on the same one. The list also leaves
-   out three items that are now open: consequence repair measured on more than
-   one task; re-running `task06` with consequence repair; and the 5 medium + 5
-   low open bugs.
+   out two items that are now open: consequence repair measured on more than
+   one task and re-running `task06` with consequence repair.
    *Source:* `runs/benchmark/live/evidence/GOLD_CHECK.md` "Model availability
    (2026-10-29)" (provider 404 "Not found for account"); paper §9 items 4, 7
    and 8; `BUGS.md`.
