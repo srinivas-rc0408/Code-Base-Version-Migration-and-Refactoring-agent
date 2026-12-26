@@ -268,6 +268,13 @@ under a module import the timezone is already reachable through the existing
 binding. Adding the import there would be an unnecessary edit, which is
 precisely the precision failure `task02` was built to catch (§4).
 
+Up to v0.4.2 a migrated function could keep a docstring that said it returns a naive
+datetime. Since v0.4.3 the codemod updates that sentence with the call, in the wording the
+gold trees use, and lists the change apart from the call sites, so M1 does not count it. It
+does this only when every `return` of the function is a rewritten call. The migrated source
+then equals `gold/` byte for byte on four of the five tasks. On `task04` one line differs,
+because the pinned gold tree itself kept the old sentence.
+
 This split is a correctness and a cost decision. A codemod is exact,
 reproducible, and costs zero tokens against M3; the model is reserved for
 genuinely ambiguous edits and for failure recovery. It is also the constraint
@@ -275,7 +282,8 @@ that shapes the corpus: because the agent runs one fixed codemod, a migration
 that changes a *first-party* function's arity is not expressible in this
 system, and the corpus reflects that (§4.3, §9).
 
-<!-- SOURCE: src/mra/codemods/datetime_utcnow.py module docstring; CLAUDE.md golden rule 5. -->
+<!-- SOURCE: src/mra/codemods/datetime_utcnow.py module docstring; CLAUDE.md golden rule 5;
+     tests/test_docstrings.py::test_final_source_tree_equals_gold. -->
 
 ## 3.4 The verifier and the sandbox
 

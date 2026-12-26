@@ -34,10 +34,18 @@ Given the analyzer's sites, only those exact positions are rewritten: the
 analyzer is the one resolver (shadowing, re-exports, relative imports), and a
 codemod that re-resolved names on its own would edit a shadowed
 ``datetime.utcnow()`` the analyzer had rightly rejected.
+
+A function that returned the naive value may say so in its docstring. That
+sentence becomes false, so it is updated with the call, in the wording the gold
+trees use ("naive datetime" -> "timezone-aware datetime"). Only a function whose
+every ``return`` is a rewritten call qualifies: anywhere else the docstring may
+be describing another value, and the codemod cannot know.
+``MRA_SYNC_DOCSTRINGS=0`` turns this off.
 """
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 
@@ -73,6 +81,62 @@ FORBIDDEN_PATTERNS = [r"tzinfo\s*=\s*None", r"\.(?:utc)?timetuple\(\)"]
 _MODULE_BINDING = "datetime"  # import datetime [as dt]
 
 
+#: "naive datetime", "naive UTC", "naive UTC datetime": the one word gold rewrites.
+_NAIVE = re.compile(r"(?<![-\w*])([Nn])aive(?= (?:UTC|datetime)\b)")
+#: A sentence with one of these may be about an argument or draw a contrast.
+_NOT_THE_RETURN_VALUE = re.compile(
+    r"\b(aware|not|never|unlike|than|instead|if|args?|arguments?|param\w*|convert\w*|takes?"
+    r"|accept\w*|given|from)\b",
+    re.IGNORECASE,
+)
+_SENTENCE = re.compile(r"(?:[^.\n]|\n(?!\s*\n))+")
+#: ponytail: a fixed width, not the project's own line-length setting. A longer
+#: line could fail that project's linter, so the docstring is left as it was.
+_MAX_DOCSTRING_LINE = 88
+
+
+def sync_docstring(literal: str, column: int) -> str:
+    """The docstring literal with its description of the return value made true."""
+
+    def sentence(match: re.Match[str]) -> str:
+        text = match.group()
+        about_return = match.start() == first or re.search(r"\breturns?\b", text, re.IGNORECASE)
+        if not about_return or _NOT_THE_RETURN_VALUE.search(text):
+            return text
+        return _NAIVE.sub(lambda m: ("T" if m[1] == "N" else "t") + "imezone-aware", text)
+
+    summary = _SENTENCE.search(literal)
+    first = summary.start() if summary else -1
+    updated = _SENTENCE.sub(sentence, literal)
+    for number, (old, new) in enumerate(zip(literal.split("\n"), updated.split("\n"), strict=True)):
+        if old != new and len(new) + (0 if number else column) > _MAX_DOCSTRING_LINE:
+            return literal
+    return updated
+
+
+class _Returns(cst.CSTVisitor):
+    """The values one function returns itself, nested functions excluded."""
+
+    def __init__(self) -> None:
+        self.values: list[cst.BaseExpression | None] = []
+        self.generator = False
+
+    def visit_FunctionDef(self, node: cst.FunctionDef) -> bool:
+        return False
+
+    def visit_Lambda(self, node: cst.Lambda) -> bool:
+        return False
+
+    def visit_ClassDef(self, node: cst.ClassDef) -> bool:
+        return False
+
+    def visit_Yield(self, node: cst.Yield) -> None:
+        self.generator = True
+
+    def visit_Return(self, node: cst.Return) -> None:
+        self.values.append(node.value)
+
+
 def family(target: str) -> tuple[str, ...]:
     """The symbols a run for ``target`` migrates and audits."""
     return TARGETS if target in TARGETS else (target,)
@@ -95,6 +159,8 @@ class ConvertUtcnowCommand(VisitorBasedCodemodCommand):
         self.sites = sites
         #: repo-facing record of what changed, for the trajectory.
         self.edits: list[str] = []
+        self.rewritten: set[int] = set()
+        self.sync_docstrings = os.environ.get("MRA_SYNC_DOCSTRINGS", "1") != "0"
 
     def transform_module_impl(self, tree: cst.Module) -> cst.Module:
         # Bindings are collected up front rather than during traversal, so a
@@ -199,8 +265,37 @@ class ConvertUtcnowCommand(VisitorBasedCodemodCommand):
                 value=cst.Attribute(value=cst.Name(head.value), attr=cst.Name("timezone")),
                 attr=cst.Name("utc"),
             )
+        self.rewritten.add(id(original_node))
         self.edits.append(f"{head.value}.{'.'.join(attributes)} -> {_RENAMES[method]}(...)")
         return updated_node.with_changes(func=new_func, args=_timezone_args(updated_node, timezone))
+
+    def leave_FunctionDef(
+        self, original_node: cst.FunctionDef, updated_node: cst.FunctionDef
+    ) -> cst.FunctionDef:
+        block = original_node.body
+        if not self.sync_docstrings or not isinstance(block, cst.IndentedBlock):
+            return updated_node
+        returns = _Returns()
+        block.visit(returns)
+        if (
+            returns.generator
+            or not returns.values
+            or any(id(value) not in self.rewritten for value in returns.values)
+        ):
+            return updated_node
+        line = block.body[0]
+        if not isinstance(line, cst.SimpleStatementLine) or not isinstance(line.body[0], cst.Expr):
+            return updated_node
+        literal = line.body[0].value
+        if not isinstance(literal, cst.SimpleString) or "b" in literal.prefix.lower():
+            return updated_node
+        column = self.get_metadata(PositionProvider, literal).start.column
+        synced = sync_docstring(literal.value, column)
+        if synced == literal.value:
+            return updated_node
+        self.edits.append(f"docstring of {original_node.name.value}")
+        # ``literal`` is original source: the traversal only rewrote calls, never this string.
+        return updated_node.with_deep_changes(updated_node.body.body[0].body[0].value, value=synced)
 
 
 def _timezone_args(call: cst.Call, timezone: cst.Attribute) -> list[cst.Arg]:

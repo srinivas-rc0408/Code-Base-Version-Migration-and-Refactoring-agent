@@ -449,6 +449,7 @@ def build_model(a: dict[str, Any]) -> dict[str, Any]:
             if e["node"] == "CORRECT" and e["detail"].get("rule")
         ],
         "changes": _changes(patch, state),
+        "docstring_updates": evidence.get("docstring_updates") or [],
         "verification": {
             "pre": {k: (pre or {}).get(k) for k in ("total", "passed", "failed", "errors")},
             "post": {k: (post or {}).get(k) for k in ("total", "passed", "failed", "errors")},

@@ -40,6 +40,7 @@ The MRA is a **long-horizon agent built as an explicit state machine (LangGraph 
 1. **MAP** — statically analyses the repo (`libcst`) and builds a dependency/call graph (`networkx`), finding every affected call site *before* editing.
 2. **PLAN** — topologically orders the edits into safe batches (no circular regressions).
 3. **EDIT** — applies deterministic edits as `libcst` codemods; uses an LLM only for ambiguous ones.
+   A docstring that said the function returns a *naive* datetime is updated with the call.
 4. **TEST** — runs `pytest` + `ruff` inside an isolated Docker sandbox, capturing structured results.
 5. **CORRECT** — on failure, parses the trace, locates the broken contract, patches it, and re-tests until green (or a retry ceiling is hit).
 

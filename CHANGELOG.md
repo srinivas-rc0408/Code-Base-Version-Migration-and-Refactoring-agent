@@ -3,6 +3,16 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [Semantic Versioning](https://semver.org/). The bugs are described in [BUGS.md](BUGS.md).
 
+## [Unreleased]
+
+No published result changed.
+
+### Fixed
+
+- A migrated function no longer keeps a docstring saying it returns a naive datetime. The change is
+  in the patch, in `report.json` (`docstring_updates`) and in the PDF, and is not counted in M1.
+  `MRA_SYNC_DOCSTRINGS=0` restores the v0.4.2 output byte for byte.
+
 ## [0.4.2] - 2026-12-26
 
 A privacy fix release, with a complete draft of the paper. No published figure changed.
