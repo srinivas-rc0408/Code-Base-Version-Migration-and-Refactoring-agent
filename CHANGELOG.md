@@ -3,6 +3,25 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow
 [Semantic Versioning](https://semver.org/). The bugs are described in [BUGS.md](BUGS.md).
 
+## [Unreleased]
+
+### Security
+
+- **A call to a local model could leave the machine** through `HTTP_PROXY`/`ALL_PROXY` or a
+  redirect, even under `MRA_PRIVACY=local-only`, with unredacted code in it. Local providers are now
+  called directly (BUG-22).
+
+### Fixed
+
+- `MRA_PRIVACY=local-only` wins over a key in `.env` in the benchmark and edge runners: live rows
+  are skipped and `--live` refuses to start. Before, the benchmark crashed; no prompt was sent
+  (BUG-21).
+
+### Changed
+
+- `python -m mra.benchmark` runs the published matrix by default. Ablations E and F need
+  `--configs`. The offline command is now `MRA_PRIVACY=local-only python -m mra.benchmark`.
+
 ## [0.4.1] - 2026-12-26
 
 A bug-fix release. All 20 bugs found by the v0.3.0 bug hunt are now fixed.

@@ -163,7 +163,8 @@ def live_model(roles: Roles | None = None) -> dict[str, str]:
     """The one provider + model a live benchmark may use, or ValueError.
 
     A benchmark compares runs, so every role must resolve to the same single
-    endpoint: no second model, no fallback link to switch to mid-run.
+    endpoint: no second model, no fallback link to switch to mid-run. A remote
+    endpoint under ``local-only`` is a :class:`PrivacyError`, whatever key is set.
     """
     roles = load_roles() if roles is None else roles
     missing = [role for role in ROLES if not roles.get(role)]
@@ -176,15 +177,20 @@ def live_model(roles: Roles | None = None) -> dict[str, str]:
             f"mra.toml gives {sorted(served)}"
         )
     [(name, model, base_url)] = served
+    if privacy_mode() == "local-only" and not is_local(base_url):
+        raise PrivacyError(
+            f"MRA_PRIVACY=local-only: live rows would call {name} ({host_of(base_url)})"
+        )
     return {"provider": name, "model": model, "base_url": base_url or ""}
 
 
 def live_ready(roles: Roles | None = None) -> bool:
-    """True when the configured live provider exists and has a usable key."""
+    """True when the live provider exists, has a key and is allowed by ``MRA_PRIVACY``."""
+    privacy_mode()  # a mistyped MRA_PRIVACY is an error here too, not "no live rows"
     try:
         roles = load_roles() if roles is None else roles
         live_model(roles)
-    except ValueError:
+    except (ValueError, PrivacyError):
         return False
     return all(chain[0].provider.available for chain in roles.values())
 

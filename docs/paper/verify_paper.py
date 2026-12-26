@@ -44,6 +44,7 @@ BLIND = ROOT / "corpus/blind/task06_scheduler"
 BLIND07 = ROOT / "corpus/blind/task07_cache"
 GOLD_CHECK_MD = ROOT / "runs/benchmark/live/evidence/GOLD_CHECK.md"
 BUGS_MD = ROOT / "BUGS.md"
+README = ROOT / "README.md"
 HUNT = ROOT / "tests/hunt"
 # Each blind claim is checked over history: src/ unchanged from the freeze to the
 # commit that recorded the blind result, which later commits cannot alter.
@@ -555,6 +556,12 @@ def bug_hunt(lines: list[str]) -> tuple[dict[str, list[str]], list[str]]:
         f"{i} has a strict xfail but BUGS.md lists it fixed" for i in sorted(marked - set(open_))
     ]
     problems += [f"{i} ({severity[i]}) is not fixed" for i in severe if i not in fixed]
+    status = f"{len(severity)} found, {len(fixed)} fixed"
+    problems += [
+        f"{p.name} does not say '{status}'"
+        for p in (BUGS_MD, README)
+        if status not in p.read_text()
+    ]
     a, b = section(lines, "# 9. Limitations", "# 10. Conclusion")
     item = " ".join(lines[a:b])
     item = item[item.index("**Open bugs.**") : item.index("**Report size.**")]

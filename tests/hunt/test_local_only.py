@@ -20,7 +20,7 @@ from mra import cli
 from mra.benchmark import edge, runner
 from mra.models import PrivacyError, Router, live_ready, load_roles
 from mra.models.providers import AnthropicProvider, OpenAICompatibleProvider
-from tests.hunt.conftest import TIER_A, bug, needs_docker
+from tests.hunt.conftest import TIER_A, needs_docker
 
 ROLES = ("edit", "recover", "summarize", "classify")
 
@@ -92,7 +92,6 @@ def test_mra_run(outbound: list[str], tmp_path: Path, flags: list[str]) -> None:
     assert outbound == []
 
 
-@bug("BUG-21", "live_ready() ignores local-only, so the benchmark starts live rows and aborts")
 def test_benchmark_skips_live_rows(outbound: list[str], tmp_path: Path) -> None:
     live = [c for c in runner.CONFIGS if c.requires_key]
     results = runner.run_matrix(
@@ -102,7 +101,6 @@ def test_benchmark_skips_live_rows(outbound: list[str], tmp_path: Path) -> None:
     assert outbound == []
 
 
-@bug("BUG-21", "live_model() accepts a remote provider under local-only")
 def test_edge_runner_live_mode(outbound: list[str], tmp_path: Path) -> None:
     """--live refuses to start; the default (fake or codemod corrector) never reads mra.toml."""
     with pytest.raises(PrivacyError):
@@ -141,7 +139,6 @@ def _listen(seen: list[str], name: str, redirect: str = "") -> str:
     return f"http://127.0.0.1:{server.server_port}"
 
 
-@bug("BUG-22", "calls to a local provider follow HTTP_PROXY and redirects off the machine")
 @pytest.mark.parametrize("kind", ["openai-compatible", "anthropic"])
 @pytest.mark.parametrize("route", ["proxy", "redirect"])
 def test_a_local_call_goes_only_to_the_local_server(

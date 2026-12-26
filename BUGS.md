@@ -1,6 +1,6 @@
-# BUGS — v0.3.0 bug hunt, fixed in v0.4.0 and v0.4.1
+# BUGS — v0.3.0 bug hunt and follow-up checks, fixed in v0.4.0 to v0.4.2
 
-**Status: 22 found, 20 fixed, 2 open** (10 fixed in v0.4.0, 10 in v0.4.1).
+**Status: 22 found, 22 fixed, 0 open** (10 fixed in v0.4.0, 10 in v0.4.1, 2 in v0.4.2).
 
 Hunted on 2026-10-06 against the v0.3.0 working tree (`src/mra/` as checked out, including the
 uncommitted consequence-repair changes; `src/mra/` was not modified by the hunt).
@@ -18,15 +18,15 @@ tests/hunt/mutation/run.sh                                             # mutatio
 
 When a fix lands, its strict xfail turns into a failure: remove the marker and keep the test.
 
-## Original hunt counts
+## Counts (hunt and follow-up checks)
 
 | Severity | Count | | Category | Count |
 |---|---|---|---|---|
-| critical | 2 | | security | 4 |
-| high | 6 | | hostile-reply | 4 |
-| medium | 6 | | codemod | 2 |
-| low | 6 | | env-fault | 6 |
-| **total** | **20** | | path-handling | 1 |
+| critical | 2 | | security | 5 |
+| high | 7 | | hostile-reply | 4 |
+| medium | 7 | | codemod | 2 |
+| low | 6 | | env-fault | 7 |
+| **total** | **22** | | path-handling | 1 |
 | | | | report | 3 |
 | | | | determinism | 0 |
 
@@ -66,6 +66,9 @@ with no tests; `.env` contents never reached a prompt or an artifact.
 * **BUG-15** (v0.4.1): the analyzer skips links that leave the repo, and the codemod refuses to write to a target outside it. Links that stay inside the repo are still followed.
 * **BUG-16** (v0.4.1): the PDF uses a Unicode-capable fallback for filenames outside its default font's encoding. Regression fixtures cover Cyrillic and Chinese filenames.
 * **BUG-20** (v0.4.1): the PDF formats the start timestamp using its own UTC zone.
+
+* **BUG-21** (v0.4.2): `live_model()` refuses a remote provider under `local-only`, whatever key is set, and `live_ready()` is then false. The benchmark skips its live rows and `--live` refuses to start.
+* **BUG-22** (v0.4.2): a provider with a local URL is called directly. Its HTTP client ignores the proxy variables and does not follow redirects, for both SDKs and in every privacy mode.
 
 **Matrix re-run on v0.4.1** (2026-12-26, same 11 offline configs): again (165/165) rows and 55/55 aggregates equal to the
 published ones; ablations E and F equal in 30/30 rows each; edge suite 39/39.

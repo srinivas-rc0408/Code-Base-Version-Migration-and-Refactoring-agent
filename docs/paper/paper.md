@@ -344,7 +344,8 @@ in code. Under `MRA_PRIVACY=local-only` the router admits only loopback and
 private-network hosts and raises `PrivacyError` before a socket opens or a DNS
 lookup happens. The rule covers fallbacks too, so a failed local provider never
 hands the prompt to a remote one, and a role whose chain is entirely remote is
-refused when the router is constructed, before any I/O. Remote calls have
+refused when the router is constructed, before any I/O. A local provider is
+called directly: proxy variables and redirects are ignored (BUG-22, §8.3). Remote calls have
 secret-shaped strings redacted before sending. None of this is on the offline
 path that produced §7.
 
@@ -1294,15 +1295,18 @@ green.
 
 A find-only bug hunt was run against v0.3.0, with property-based fuzzing of the
 codemod, metamorphic tests (renamed, reordered and relocated trees, other line
-endings), hostile model replies, environment faults and security probes. It
-found **20** bugs: 2 critical, 6 high, 6 medium and 6 low. Each was reproduced
+endings), hostile model replies, environment faults and security probes. The hunt
+and the checks that followed it found **22** bugs: 2 critical, 7 high, 7 medium and 6 low. Each was reproduced
 by a strict-xfail test under `tests/hunt/`, so a fix turns its marker into a
-failure and cannot go unnoticed. **All 8 critical and high bugs are fixed in
-v0.4.0** (§3.5), and so are BUG-18 (medium) and BUG-19 (low). The
-remaining 5 medium and 5 low bugs are fixed in v0.4.1. No logged defects remain
-open (§9).
+failure and cannot go unnoticed. **All 9 critical and high bugs are fixed in
+v0.4.2**: 8 of them, with BUG-18 (medium) and BUG-19 (low), in v0.4.0 (§3.5), and
+5 medium and 5 low bugs in v0.4.1. The last two were found while checking the
+local-only mode. BUG-21 (medium) made the benchmark start its live rows under
+`local-only` when a key was present; the router refused each call, so nothing was
+sent. BUG-22 (high) let a call to a *local* model leave the machine through a
+proxy variable or a redirect, unredacted. No logged defects remain open (§9).
 
-<!-- SOURCE: BUGS.md — the bug table (20 rows; severity column: critical 2, high 6, medium 6,
+<!-- SOURCE: BUGS.md — the bug table (22 rows; severity column: critical 2, high 7, medium 7,
      low 6) and the "Fixed" list; open bugs = the strict xfails left in tests/hunt/ (bug("BUG-NN")),
      re-derived by verify_paper.py. -->
 
@@ -1418,7 +1422,7 @@ full rather than distributed through the paper.
         results/RESULTS.md "The guard against this task's wrong fixes" (strip tzinfo rejected; slice
         and literal +00:00 format accepted). -->
 
-8. **Open bugs.** All bugs from the hunt are fixed as of v0.4.1 (§8.3). No
+8. **Open bugs.** All bugs from the hunt are fixed as of v0.4.2 (§8.3). No
    logged defects are open. That means no known bug, not no bug: the hunt
    covers only what its generators and fault cases reach.
    <!-- SOURCE: BUGS.md bug table and "Fixed" list, re-derived by verify_paper.py. -->

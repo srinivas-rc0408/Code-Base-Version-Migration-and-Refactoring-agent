@@ -16,13 +16,15 @@ class OpenAICompatibleProvider(KeyedProvider):
     @property
     def client(self):
         if self._client is None:
-            from openai import OpenAI  # lazy: the deterministic path never imports it
+            # Lazy: the deterministic path never imports the SDK.
+            from openai import DefaultHttpxClient, OpenAI
 
             # The SDK refuses an empty key; a keyless local server ignores this one.
             self._client = OpenAI(
                 api_key=self.api_key or "not-needed",
                 base_url=self.base_url,
                 timeout=self.timeout_s,
+                http_client=DefaultHttpxClient(**self.http_options),
                 max_retries=0,  # KeyedProvider._with_keys owns retries
             )
         return self._client
